@@ -10,6 +10,7 @@
   {% render 'base' %}
   <script src="{{ 'tirpa.js' | asset_url }}" defer></script>
   {{ content_for_header }}
+  <noscript><style>.demo,.videos__outils,.clip__lecture,.clip__son,.clip__fil{display:none}</style></noscript>
 </head>
 <body class="page-{{ request.page_type | handleize }}">
   <a class="evitement" href="#contenu">{{ 'general.contenu' | t }}</a>

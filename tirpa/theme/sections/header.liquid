@@ -17,7 +17,7 @@
   {%- endif -%}
 {%- endcapture -%}
 {%- if section.settings.annonce != blank -%}
-  <p class="annonce">{{ section.settings.annonce | escape }}</p>
+  <aside class="annonce" aria-label="Livraison et retour">{{ section.settings.annonce | escape }}</aside>
 {%- endif -%}
 <header class="entete">
   <div class="entete__barre">

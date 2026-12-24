@@ -123,14 +123,16 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .clip__cadre{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#22272b;transition:box-shadow .3s}
 .clip.actif .clip__cadre{box-shadow:0 0 0 3px var(--jaune)}
 .clip video{width:100%;height:100%;object-fit:cover}
-.clip__lecture{position:absolute;inset:0;display:grid;place-items:center;color:var(--encre)}
-.clip__lecture .icone{width:64px;height:64px;padding:19px;border-radius:14px;background:var(--jaune);transition:opacity .2s,transform .25s var(--sortie)}
+.clip__lecture{position:absolute;inset:0;color:var(--jaune)}
+.clip__lecture .icone,.clip__son{position:absolute;bottom:16px;width:52px;height:52px;padding:15px;border-radius:14px;background:var(--encre);box-shadow:0 0 0 2px var(--blanc);transition:background-color .15s}
+.clip__lecture .icone{left:14px}
 .clip__lecture .icone+.icone,.clip.joue .clip__lecture .icone:first-child{display:none}
-.clip.joue .clip__lecture .icone+.icone{display:block;position:absolute;left:10px;top:10px;width:46px;height:46px;padding:14px;border-radius:12px;background:rgb(20 23 26/.78);color:var(--blanc)}
+.clip.joue .clip__lecture .icone+.icone{display:block}
 .clip__lecture:focus-visible{outline-offset:-6px;border-radius:18px}
-.clip__son{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgb(20 23 26/.78);color:var(--blanc)}
+.clip__son{right:14px;color:var(--blanc)}
 .clip__son .icone{width:22px}
 .clip__son[aria-pressed=false] .icone+.icone,.clip__son[aria-pressed=true] .icone:first-child{display:none}
+@media(hover:hover){.clip__lecture:hover .icone,.clip__son:hover{background:#2c3338}}
 .clip__fil{position:absolute;inset:auto 0 0;height:4px;background:rgb(255 255 255/.25)}
 .clip__fil i{display:block;height:100%;background:var(--orange);transform-origin:0 0;transform:scaleX(0)}
 .clip.casse .clip__lecture,.clip.casse .clip__son,.clip.casse .clip__fil{display:none}
@@ -211,6 +213,15 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .tableau thead tr>:nth-child(2){border-radius:14px 14px 0 0}
 .tableau tbody tr:last-child>*{border-bottom:0}
 .tableau tbody tr:last-child>:nth-child(2){border-radius:0 0 14px 14px}
+@media(max-width:749px){
+  .tableau--face table{display:block;min-width:0}
+  .tableau--face :is(thead,tbody){display:block}
+  .tableau--face tr{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0 6px;padding-bottom:14px}
+  .tableau--face td:empty{display:none}
+  .tableau--face :is(td,thead th){padding:10px;border:0;font-size:.9375rem;line-height:1.35}
+  .tableau--face tbody th{grid-column:1/-1;padding:0 0 6px;border:0}
+  .tableau--face tr>:nth-child(2){border-radius:10px!important}
+}
 .tableau--clair{margin-top:28px}
 .tableau--clair table{min-width:min(100%,460px)}
 .tableau--tailles td{white-space:nowrap}
@@ -421,6 +432,10 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
   .pied__haut{grid-template-columns:1fr 1.4fr}
   .honnete__cadre{margin-top:-8vw}
 }
+@media(min-width:990px) and (max-width:1279px){
+  .tailles{grid-template-columns:repeat(3,1fr)}
+  .demo .demo__reglages{grid-template-columns:1fr}
+}
 @media(min-width:990px){
   .entete__barre{height:72px;padding-inline:var(--marge)}
   .entete__menu{display:none}
@@ -441,6 +456,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
   .attache__grille{grid-template-columns:5fr 7fr;gap:clamp(40px,5vw,88px);align-items:center}
   .demo__reglages{grid-template-columns:1fr 1fr;gap:18px 30px;align-items:end}
   .demo__dit{grid-column:1/-1;min-height:1.6em;font-size:1.25rem}
+  .final__texte .titre{font-size:min(5.1vw,5.6rem)}
   .perso__grille{grid-template-columns:7fr 5fr;gap:clamp(30px,4vw,72px)}
   .perso{padding-block:clamp(40px,5vw,72px)}
   .perso__vue{margin:0 0 0 calc(var(--marge)*-1)}
@@ -455,7 +471,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
   .final__grille{grid-template-columns:5fr 7fr;align-items:end}
   .final__texte{padding-bottom:clamp(60px,8vw,120px)}
   .final__texte{position:relative;z-index:1}
-  .final__photo{width:55vw;margin:0 0 -1vw -1vw}
+  .final__photo{width:min(55vw,820px);margin:0 0 -1vw -1vw}
   .final{padding-top:clamp(40px,5vw,72px)}
   .produit{padding-top:34px}
   .produit__grille{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4.4vw,76px)}
