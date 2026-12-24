@@ -476,9 +476,9 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
   .produit{padding-top:34px}
   .produit__grille{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4.4vw,76px)}
   .galerie{margin-inline:0;position:sticky;top:106px;align-self:start}
-  .galerie__piste{border-radius:22px;max-height:calc(100svh - 230px)}
-  .galerie__vue{aspect-ratio:auto;height:min(calc(100svh - 230px),52vw)}
-  .galerie__vue .vue--harnais,.galerie__vue .vue--face,.galerie__vue .vue--pack,.galerie__vue .vue--laisse,.galerie__vue .vue--plaque{width:min(100%,calc(100svh - 230px))}
+  .galerie__piste{border-radius:22px;max-height:max(440px,calc(100svh - 230px))}
+  .galerie__vue{aspect-ratio:auto;height:min(max(440px,calc(100svh - 230px)),52vw)}
+  .galerie__vue .vue--harnais,.galerie__vue .vue--face,.galerie__vue .vue--pack,.galerie__vue .vue--laisse,.galerie__vue .vue--plaque{width:min(100%,max(440px,calc(100svh - 230px)))}
   .galerie__vignettes{padding-inline:0}
   .galerie__vignettes button{flex-basis:80px;height:80px}
   .barre-achat{display:none}

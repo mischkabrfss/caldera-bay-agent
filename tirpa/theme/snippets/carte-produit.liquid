@@ -1,6 +1,10 @@
 {%- comment -%} Carte produit des listes. @param produit {%- endcomment -%}
 {%- liquid
   assign vue = ''
+  assign apercu = false
+  if produit.featured_media.alt contains 'Aperçu'
+    assign apercu = true
+  endif
   if produit.tags contains 'personnalisable'
     assign vue = 'harnais'
   elsif produit.tags contains 'laisse'
@@ -12,7 +16,7 @@
 <li class="carte">
   <a href="{{ produit.url }}">
     <span class="carte__photo">
-      {%- if produit.featured_media != blank -%}
+      {%- if produit.featured_media != blank and vue == blank or produit.featured_media != blank and apercu == false -%}
         {{ produit.featured_media | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 990px) 30vw, 90vw', loading: 'lazy' }}
       {%- elsif vue != blank -%}
         {% render 'vue', type: vue, sizes: '(min-width: 990px) 30vw, 90vw' %}

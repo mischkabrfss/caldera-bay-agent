@@ -30,17 +30,24 @@
     assign vues = ''
   endif
   assign vues = vues | split: ','
+  assign photos = 0
+  for media in product.media
+    unless media.alt contains 'Aperçu'
+      assign photos = photos | plus: 1
+    endunless
+  endfor
   assign position = 0
 -%}
 <t-produit class="produit" data-url="{{ product.url }}">
   <div class="page produit__grille">
     <div class="galerie" data-galerie>
       <ul class="galerie__piste" role="list" tabindex="0" aria-label="Photos du produit">
-        {%- if product.media.size > 0 -%}
+        {%- if photos > 0 or vues.size == 0 and product.media.size > 0 -%}
           {%- if perso and section.settings.apercu -%}
             <li class="galerie__vue" data-vue="harnais">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: true %}</li>
           {%- endif -%}
           {%- for media in product.media -%}
+            {%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}
             <li class="galerie__vue" data-vue="{{ media.id }}">
               {%- case media.media_type -%}
                 {%- when 'image' -%}
@@ -64,10 +71,10 @@
         {%- endif -%}
       </ul>
       <div class="galerie__vignettes" data-vignettes>
-        {%- if product.media.size > 0 -%}
+        {%- if photos > 0 or vues.size == 0 and product.media.size > 0 -%}
           {%- if perso and section.settings.apercu -%}<button type="button" data-va="harnais" aria-label="Aperçu avec le prénom">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '84px' %}</button>{%- endif -%}
-          {%- if product.media.size > 1 or perso -%}
-            {%- for media in product.media -%}<button type="button" data-va="{{ media.id }}" aria-label="Photo {{ forloop.index }}">{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
+          {%- if photos > 1 or perso or photos == 0 and product.media.size > 1 -%}
+            {%- for media in product.media -%}{%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}<button type="button" data-va="{{ media.id }}" aria-label="Photo {{ forloop.index }}">{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
           {%- endif -%}
         {%- elsif vues.size > 1 -%}
           {%- for vue in vues -%}<button type="button" data-va="{{ vue }}" aria-label="Photo {{ forloop.index }}">{% render 'vue', type: vue, couleur: couleur, sizes: '84px' %}</button>{%- endfor -%}
@@ -149,7 +156,7 @@
       <ul class="promesses" role="list">
         <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
         <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
-        <li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? On vous renvoie la bonne</span></li>
+        {%- if perso -%}<li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? On vous renvoie la bonne</span></li>{%- endif -%}
       </ul>
       <div class="plis">
         {%- for block in section.blocks -%}
