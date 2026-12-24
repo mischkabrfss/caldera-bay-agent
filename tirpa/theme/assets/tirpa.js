@@ -290,6 +290,10 @@
     }
   });
   document.addEventListener('change', (e) => { const l = e.target.matches?.('[data-quantite]') && e.target.closest('[data-ligne]'); if (l) change(l, Math.max(0, parseInt(e.target.value, 10) || 0)); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.matches?.('[data-pack-tel],[data-quantite]')) return;
+    e.preventDefault(); if (e.target.matches('[data-pack-tel]')) $('[data-pack-prendre]', e.target.closest('[data-pack-offre]')).click(); else e.target.blur();
+  });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
   /* Fiche produit */
