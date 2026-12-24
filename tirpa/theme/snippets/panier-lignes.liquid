@@ -63,7 +63,7 @@
           {%- assign ecart = pack_prix | minus: item.final_price -%}
           <div class="ligne__pack" data-pack-offre data-id="{{ pack_id }}" data-prenom="{{ prenom | escape }}">
             <p><strong>Ajouter la laisse et la plaque avec votre numéro, {% render 'prix', centimes: ecart %} de plus ?</strong></p>
-            <span class="ligne__pack-saisie"><input class="champ" type="tel" inputmode="tel" maxlength="17" placeholder="06 12 34 56 78" aria-label="Votre numéro pour la deuxième plaque" data-pack-tel><button class="bouton bouton--clair" type="button" data-pack-prendre>Passer au pack</button></span>
+            <span class="ligne__pack-saisie"><input class="champ" type="tel" inputmode="tel" maxlength="17" placeholder="06 39 98 12 34" aria-label="Votre numéro pour la deuxième plaque" data-pack-tel><button class="bouton bouton--clair" type="button" data-pack-prendre>Passer au pack</button></span>
           </div>
         {%- endif -%}
       {%- endif -%}

@@ -27,7 +27,7 @@
   };
   const ecrit = (t, texte) => { if (t.textContent !== texte) t.textContent = texte; ajuste(t); };
   const peintTextes = (zone = document) => {
-    $$('[data-plaque]', zone).forEach((t) => ecrit(t, t.dataset.plaque === 'prenom' ? etat.prenom.trim() || 'NALA' : t.dataset.plaque === 'tel' ? etat.tel || '06 12 34 56 78' : t.textContent));
+    $$('[data-plaque]', zone).forEach((t) => ecrit(t, t.dataset.plaque === 'prenom' ? etat.prenom.trim() || 'NALA' : t.dataset.plaque === 'tel' ? etat.tel || '06 39 98 12 34' : t.textContent));
     $$('[data-champ=prenom]', zone).forEach((c) => {
       if (c !== document.activeElement && c.value !== etat.prenom) c.value = etat.prenom;
       const n = c.parentNode.querySelector('[data-compte]'); if (n) n.textContent = c.value.length;
