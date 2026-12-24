@@ -1,0 +1,26 @@
+{%- comment -%} Carte produit des listes. @param produit {%- endcomment -%}
+{%- liquid
+  assign vue = ''
+  if produit.tags contains 'personnalisable'
+    assign vue = 'harnais'
+  elsif produit.tags contains 'laisse'
+    assign vue = 'laisse'
+  elsif produit.tags contains 'plaque'
+    assign vue = 'plaque'
+  endif
+-%}
+<li class="carte">
+  <a href="{{ produit.url }}">
+    <span class="carte__photo">
+      {%- if produit.featured_media != blank -%}
+        {{ produit.featured_media | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 990px) 30vw, 90vw', loading: 'lazy' }}
+      {%- elsif vue != blank -%}
+        {% render 'vue', type: vue, sizes: '(min-width: 990px) 30vw, 90vw' %}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </span>
+    <span class="carte__nom">{{ produit.title | escape }}</span>
+    <span class="carte__prix">{% if produit.price_varies %}À partir de {% endif %}{% render 'prix', centimes: produit.price_min %}</span>
+  </a>
+</li>

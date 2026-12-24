@@ -1,0 +1,7 @@
+{%- assign harnais = settings.harnais | default: all_products['harnais-tirpa'] -%}
+<div class="vide">
+  <span class="vide__plaque" aria-hidden="true">{% render 'vue', type: 'plaque', sizes: '260px' %}</span>
+  <p><strong>Rien ici pour l’instant.</strong></p>
+  <p>Écrivez son prénom, le reste prend une minute.</p>
+  <a class="bouton" href="{{ harnais.url | default: routes.all_products_collection_url }}">Créer son harnais</a>
+</div>

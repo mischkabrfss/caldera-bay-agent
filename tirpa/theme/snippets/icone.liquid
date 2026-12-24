@@ -1,0 +1,24 @@
+{%- comment -%} Icônes au trait. @param nom {%- endcomment -%}
+<svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- case nom -%}
+  {%- when 'panier' -%}<path d="M5 8h14l-1.2 12H6.2zM9 8V7a3 3 0 0 1 6 0v1"/>
+  {%- when 'compte' -%}<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/>
+  {%- when 'recherche' -%}<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>
+  {%- when 'menu' -%}<path d="M3 7h18M3 12h18M3 17h12"/>
+  {%- when 'fermer' -%}<path d="M5 5l14 14M19 5 5 19"/>
+  {%- when 'son' -%}<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+  {%- when 'muet' -%}<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>
+  {%- when 'lecture' -%}<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>
+  {%- when 'pause' -%}<path d="M8 5v14M16 5v14" stroke-width="3.5"/>
+  {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+  {%- when 'moins' -%}<path d="M5 12h14"/>
+  {%- when 'coche' -%}<path d="m4 12.5 5 5L20 6.5"/>
+  {%- when 'croix' -%}<path d="M6 6l12 12M18 6 6 18"/>
+  {%- when 'suivant' -%}<path d="M4 12h16M14 6l6 6-6 6"/>
+  {%- when 'precedent' -%}<path d="M20 12H4M10 6l-6 6 6 6"/>
+  {%- when 'regle' -%}<path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4" stroke-width="1.8"/>
+  {%- when 'camion' -%}<path d="M2 6h12v10H2zM14 10h4.5L22 13.5V16h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>
+  {%- when 'retour' -%}<path d="M4 9h11a5 5 0 0 1 0 10H8M8 5 4 9l4 4"/>
+  {%- when 'bouclier' -%}<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2.2 2.2L15.5 10"/>
+{%- endcase -%}
+</svg>

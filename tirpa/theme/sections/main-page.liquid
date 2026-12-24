@@ -1,0 +1,16 @@
+{%- capture titre_fourni -%}{% render 'infos-titre', page: page.handle %}{%- endcapture -%}
+{%- assign titre_fourni = titre_fourni | strip -%}
+<article class="page interieur interieur--texte">
+  <h1 class="titre">{{ page.title | escape }}</h1>
+  {%- if page.content != blank -%}
+    <div class="texte">{{ page.content }}</div>
+  {%- endif -%}
+  {%- if titre_fourni != blank -%}
+    {%- if page.content == blank or page.handle == 'contact' or page.handle == 'retractation' or page.handle == 'guide-des-tailles' -%}
+      {% render 'infos', page: page.handle %}
+    {%- endif -%}
+  {%- endif -%}
+</article>
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}

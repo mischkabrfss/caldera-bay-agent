@@ -1,0 +1,19 @@
+<div class="texte">
+  <h2>Livraison</h2>
+  <p>La livraison en {{ settings.zone | escape }} est comprise dans le prix affiché.{% if settings.tout_compris %} Les droits de douane et la TVA aussi : vous n’avez rien à payer au livreur.{% else %} Si des droits de douane s’appliquent, ils sont indiqués avant le paiement.{% endif %}</p>
+  <p data-delai-phrase>Comptez entre {{ settings.delai_min }} et {{ settings.delai_max }} jours après votre commande. Ce délai comprend la préparation de la plaque et le transport.</p>
+  <p>{{ settings.origine | escape }} Vous recevez un numéro de suivi par e-mail dès le départ du colis.</p>
+  <p>Le colis n’est pas arrivé à la date limite ? Écrivez-nous : nous cherchons, puis nous renvoyons ou remboursons.</p>
+  <h2>La taille ne va pas</h2>
+  <p>Vous avez 30 jours. Renvoyez le harnais, essayé mais jamais porté en promenade, et nous vous envoyons la bonne taille. Vous payez le retour, nous payons le nouvel envoi. Gardez la plaque : elle se fixe sur toutes les tailles.</p>
+  <h2>Vous changez d’avis</h2>
+  <p>Vous avez 14 jours après la réception, sans donner de raison. La loi nous permettrait de refuser les articles personnalisés ; nous les reprenons quand même.</p>
+  <ol>
+    <li>Remplissez la page <a href="{% render 'lien-page', page: 'retractation' %}">Renoncer au contrat ici</a>.</li>
+    <li>Renvoyez le harnais dans les 14 jours, avec sa plaque. Le retour est à votre charge.</li>
+    <li>Nous remboursons tout le prix payé, livraison standard comprise, sur le même moyen de paiement, dans les 14 jours, dès que le harnais ou la preuve d’envoi nous parvient.</li>
+  </ol>
+  <p>{% if settings.adresse_retour != blank %}Adresse de retour :<br>{{ settings.adresse_retour | escape | newline_to_br }}{% else %}Nous vous envoyons l’adresse de retour par e-mail, avec la marche à suivre.{% endif %}</p>
+  <h2>Un défaut, une erreur de prénom</h2>
+  <p>Envoyez-nous une photo. Si la faute vient de nous ou du produit, nous remplaçons ou remboursons, frais de retour compris. La garantie légale dure deux ans.</p>
+</div>

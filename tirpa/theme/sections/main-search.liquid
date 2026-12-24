@@ -1,0 +1,25 @@
+<section class="page interieur">
+  <h1 class="titre">Rechercher</h1>
+  <form class="demande demande--recherche" action="{{ routes.search_url }}" method="get" role="search">
+    <div class="demande__champ"><label class="champ__libelle" for="recherche">Que cherchez-vous ?</label><input class="champ" id="recherche" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Harnais, laisse, taille" enterkeyhint="search"></div>
+    <button class="bouton" type="submit">Rechercher</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 12 -%}
+      <p class="chapeau">{% if search.results_count == 0 %}Aucun résultat pour « {{ search.terms | escape }} ». Essayez « harnais » ou « laisse ».{% elsif search.results_count == 1 %}Un résultat pour « {{ search.terms | escape }} ».{% else %}{{ search.results_count }} résultats pour « {{ search.terms | escape }} ».{% endif %}</p>
+      <ul class="cartes" role="list">
+        {%- for resultat in search.results -%}
+          {%- if resultat.object_type == 'product' -%}
+            {% render 'carte-produit', produit: resultat %}
+          {%- else -%}
+            <li class="carte carte--texte"><a href="{{ resultat.url }}"><span class="carte__nom">{{ resultat.title | escape }}</span><span>{{ resultat.content | strip_html | truncatewords: 24 }}</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {% render 'pages-suite', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Recherche", "settings": [] }
+{% endschema %}

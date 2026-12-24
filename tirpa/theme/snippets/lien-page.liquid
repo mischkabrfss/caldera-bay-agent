@@ -1,0 +1,9 @@
+{%- comment -%} Adresse d'une page d'information : la vraie page Shopify si elle existe, sinon la version du thème. @param page {%- endcomment -%}
+{%- liquid
+  assign lien = pages[page].url
+  if lien != blank
+    echo lien
+  else
+    echo routes.root_url | append: '?view=' | append: page
+  endif
+-%}

@@ -1,0 +1,59 @@
+<section class="attache bande" id="attache">
+  <div class="page attache__grille">
+    <div class="attache__texte">
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="texte">{{ section.settings.texte }}</div>
+    </div>
+    <t-attache class="demo">
+      <svg class="demo__scene" viewBox="96 70 720 340" role="img" aria-label="Vue de dessus : une personne et son chien, reliés par la laisse">
+        <rect class="demo__chemin" x="0" y="120" width="900" height="240"/>
+        <path class="demo__pointille" d="M0 240H900" data-sol/>
+        <g data-marcheur>
+          <ellipse cx="-8" cy="-26" rx="21" ry="11" class="d-chaussure"/><ellipse cx="18" cy="27" rx="21" ry="11" class="d-chaussure"/>
+          <path d="M4 44C26 60 44 56 64 42" class="d-bras"/>
+          <rect x="-26" y="-60" width="50" height="120" rx="25" class="d-manteau"/>
+          <path d="M-24-34C-10-26-10 26-24 34" class="d-pli"/>
+          <circle cx="66" cy="41" r="10" class="d-peau"/>
+          <circle r="28" class="d-cheveux"/><path d="M8-26A28 28 0 0 1 8 26C20 14 20-14 8-26Z" class="d-peau"/>
+        </g>
+        <g data-chien>
+          <g data-queue><path d="M-112 0C-140-6-160-24-190-14" class="d-queue"/><path d="M-172-20C-180-18-186-16-192-13" class="d-queue d-queue--bout"/></g>
+          <ellipse cx="70" cy="-44" rx="18" ry="10" class="d-blanc"/><ellipse cx="82" cy="44" rx="18" ry="10" class="d-blanc"/>
+          <ellipse cx="-84" cy="-42" rx="17" ry="10" class="d-blanc"/><ellipse cx="-70" cy="42" rx="17" ry="10" class="d-blanc"/>
+          <path d="M-120 0C-120-34-98-43-70-42-40-40-26-33 0-34 24-36 36-45 60-43 86-40 98-28 116-20V20C98 28 86 40 60 43 36 45 24 36 0 34-26 33-40 40-70 42-98 43-120 34-120 0Z" class="d-fauve"/>
+          <path d="M-52-40C-44-18-44 18-52 40-60 41-68 42-74 42-64 20-64-20-74-42-68-42-60-41-52-40Z" class="d-blanc"/>
+          <path d="M84-36C100-28 108-22 118-19V19C108 22 100 28 84 36 92 14 92-14 84-36Z" class="d-blanc"/>
+          <path d="M-6-34C22-37 38-45 60-43 76-41 86-36 94-31 101-10 101 10 94 31 86 36 76 41 60 43 38 45 22 37-6 34 0 12 0-12-6-34Z" class="d-harnais"/>
+          <path d="M-2-33C4-12 4 12-2 33M90-33C97-11 97 11 90 33" class="d-lisere"/>
+          <path d="M12-37 56-44V-34L14-29ZM12 37 56 44V34L14 29Z" class="d-plaque"/>
+          <rect x="14" y="-7" width="56" height="14" rx="7" class="d-poignee"/>
+          <circle cx="4" cy="0" r="8" class="d-anneau"/><circle cx="103" cy="25" r="8" class="d-anneau"/>
+          <path d="M116-24C108-46 122-56 138-47 146-40 142-28 134-22ZM116 24C108 46 122 56 138 47 146 40 142 28 134 22Z" class="d-oreille"/>
+          <path d="M112 0C112-24 126-32 144-31 164-29 172-17 190-13 200-10 204-5 204 0 204 5 200 10 190 13 172 17 164 29 144 31 126 32 112 24 112 0Z" class="d-fauve"/>
+          <path d="M120-5C146-9 160-14 186-13 199-10 204-5 204 0 204 5 199 10 186 13 160 14 146 9 120 5Z" class="d-blanc"/>
+          <ellipse cx="200" cy="0" rx="6" ry="7" class="d-truffe"/>
+        </g>
+        <path data-laisse class="d-laisse"/><path data-laisse class="d-laisse d-laisse--ame"/>
+      </svg>
+      <div class="demo__reglages">
+        <fieldset class="bascule">
+          <legend>Où accrochez-vous la laisse ?</legend>
+          <label><input type="radio" name="attache-{{ section.id }}" value="dos" checked><span>Dans le dos</span></label>
+          <label><input type="radio" name="attache-{{ section.id }}" value="poitrail"><span>Sur le poitrail</span></label>
+        </fieldset>
+        <label class="glissiere"><span>Faites-le tirer</span><input type="range" min="0" max="100" value="0" data-tirer></label>
+        <p class="demo__dit" role="status" data-dit>Laisse détendue : personne ne force.</p>
+      </div>
+    </t-attache>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Dos ou poitrail",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Tout se joue à l’endroit où vous accrochez la laisse" },
+    { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Dans le dos, elle lui donne un appui : il pousse dans le harnais et vous suivez, comme derrière un chien de traîneau.</p><p>Sur le poitrail, elle le fait pivoter vers vous dès qu’il tire. Tirer ne le fait plus avancer.</p><p>Le harnais aide, l’éducation fait le reste. Comptez quelques promenades, avec une récompense chaque fois que la laisse se détend.</p>" }
+  ],
+  "presets": [{ "name": "Dos ou poitrail" }]
+}
+{% endschema %}

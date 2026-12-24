@@ -1,0 +1,302 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tirpa",
+    "theme_version": "1.0.0",
+    "theme_author": "Tirpa",
+    "theme_documentation_url": "https://help.shopify.com/fr/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/fr"
+  },
+  {
+    "name": "Couleurs et icône",
+    "settings": [
+      {
+        "type": "color",
+        "id": "jaune",
+        "label": "Jaune (haut de page, boutons sur fond sombre)",
+        "default": "#D9F24A"
+      },
+      {
+        "type": "color",
+        "id": "encre",
+        "label": "Encre (textes, boutons, pied de page)",
+        "default": "#14171A"
+      },
+      {
+        "type": "color",
+        "id": "orange",
+        "label": "Orange (laisse, détails)",
+        "default": "#FF6A1A"
+      },
+      {
+        "type": "color",
+        "id": "gris",
+        "label": "Gris clair (fonds)",
+        "default": "#EEF2F1"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Icône du site",
+        "info": "Carré de 96 px minimum. Laissez vide pour garder le T de Tirpa."
+      },
+      {
+        "type": "image_picker",
+        "id": "image_partage",
+        "label": "Image affichée quand on partage un lien",
+        "info": "1200 × 630 px. Laissez vide pour garder celle du thème."
+      }
+    ]
+  },
+  {
+    "name": "Produits",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Laissez vide : le thème retrouve seul les produits du fichier tirpa-produits.csv."
+      },
+      {
+        "type": "product",
+        "id": "harnais",
+        "label": "Harnais"
+      },
+      {
+        "type": "product",
+        "id": "laisse",
+        "label": "Laisse"
+      },
+      {
+        "type": "product",
+        "id": "plaque",
+        "label": "Plaque supplémentaire"
+      }
+    ]
+  },
+  {
+    "name": "Livraison et retours",
+    "settings": [
+      {
+        "type": "range",
+        "id": "delai_min",
+        "label": "Livraison : au plus tôt",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "unit": "j",
+        "default": 8,
+        "info": "Jours entre la commande et l’arrivée. Ces délais doivent être vrais : la loi l’impose."
+      },
+      {
+        "type": "range",
+        "id": "delai_max",
+        "label": "Livraison : au plus tard",
+        "min": 2,
+        "max": 45,
+        "step": 1,
+        "unit": "j",
+        "default": 18
+      },
+      {
+        "type": "text",
+        "id": "zone",
+        "label": "Pays livrés sans supplément",
+        "default": "France métropolitaine"
+      },
+      {
+        "type": "checkbox",
+        "id": "tout_compris",
+        "label": "Douane et TVA comprises, rien à payer au livreur",
+        "default": true,
+        "info": "À décocher si votre fournisseur ne prend pas ces frais en charge."
+      },
+      {
+        "type": "textarea",
+        "id": "origine",
+        "label": "D’où part le colis",
+        "default": "Les harnais sont personnalisés par notre atelier partenaire, en Chine, puis expédiés directement chez vous."
+      },
+      {
+        "type": "textarea",
+        "id": "adresse_retour",
+        "label": "Adresse pour les retours",
+        "info": "Vide : le client la reçoit par e-mail après sa demande."
+      }
+    ]
+  },
+  {
+    "name": "Tailles",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "tailles",
+        "label": "Une taille par ligne : nom | tour mini | tour maxi | poids",
+        "default": "XS | 36 | 50 | 3,5 à 7,5 kg\nS | 50 | 60 | 7 à 13 kg\nM | 55 | 65 | 12 à 23 kg\nL | 65 | 80 | 23 à 29 kg\nXL | 70 | 90 | 28 à 40 kg\nXXL | 90 | 120 | 40 kg et plus",
+        "info": "Tour de poitrine en centimètres. Les noms doivent être ceux des variantes du produit."
+      }
+    ]
+  },
+  {
+    "name": "Aperçu du prénom",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Vos vraies photos du harnais, plaque vide, une par couleur. Sans photo, le thème garde les siennes."
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_noir",
+        "label": "Harnais noir"
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_orange",
+        "label": "Harnais orange"
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_rouge",
+        "label": "Harnais rouge"
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_bleu",
+        "label": "Harnais bleu"
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_vert",
+        "label": "Harnais vert"
+      },
+      {
+        "type": "text",
+        "id": "plaque_position",
+        "label": "Place de la plaque sur la photo",
+        "default": "37.2 | 39.6 | 26 | 7 | -4.5",
+        "info": "Centre gauche % | centre haut % | largeur % | rotation ° | inclinaison °"
+      }
+    ]
+  },
+  {
+    "name": "Informations légales",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "À remplir avant d’ouvrir. Mentions légales, CGV et formulaires se complètent tout seuls."
+      },
+      {
+        "type": "text",
+        "id": "societe",
+        "label": "Nom et prénom, ou nom de la société"
+      },
+      {
+        "type": "text",
+        "id": "forme",
+        "label": "Statut",
+        "info": "Exemple : entrepreneur individuel (EI), ou SAS au capital de 1 000 €."
+      },
+      {
+        "type": "textarea",
+        "id": "adresse",
+        "label": "Adresse"
+      },
+      {
+        "type": "text",
+        "id": "siret",
+        "label": "SIRET"
+      },
+      {
+        "type": "text",
+        "id": "rne",
+        "label": "Inscription au RCS ou au RNE"
+      },
+      {
+        "type": "text",
+        "id": "tva",
+        "label": "TVA",
+        "default": "TVA non applicable, article 293 B du CGI"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "E-mail du service client"
+      },
+      {
+        "type": "text",
+        "id": "telephone",
+        "label": "Téléphone"
+      },
+      {
+        "type": "text",
+        "id": "directeur",
+        "label": "Directeur de la publication"
+      },
+      {
+        "type": "text",
+        "id": "mediateur",
+        "label": "Médiateur de la consommation",
+        "info": "Obligatoire. Nom et adresse postale."
+      },
+      {
+        "type": "url",
+        "id": "mediateur_url",
+        "label": "Site du médiateur"
+      },
+      {
+        "type": "textarea",
+        "id": "producteur",
+        "label": "Fabricant et responsable dans l’UE",
+        "info": "Obligatoire pour un produit fabriqué hors de l’UE : noms, adresses postales et e-mails."
+      },
+      {
+        "type": "text",
+        "id": "cgv_date",
+        "label": "Date des conditions de vente",
+        "default": "décembre 2026"
+      },
+      {
+        "type": "textarea",
+        "id": "hebergeur",
+        "label": "Hébergeur",
+        "default": "Shopify Inc., 151 O’Connor Street, Ground floor, Ottawa, Ontario K2P 2L8, Canada. Téléphone : +1 613 241 2828."
+      },
+      {
+        "type": "image_picker",
+        "id": "notice_ue",
+        "label": "Notice européenne sur la garantie légale",
+        "info": "Le fichier officiel en français, sans le modifier. Il s’affiche sur la fiche produit."
+      },
+      {
+        "type": "checkbox",
+        "id": "images_ia",
+        "label": "Signaler que les images d’ambiance sont faites avec une IA",
+        "default": true,
+        "info": "À décocher quand toutes les photos seront les vôtres."
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      {
+        "type": "url",
+        "id": "tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "youtube",
+        "label": "YouTube"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+<section class="page interieur">
+  <h1 class="titre">{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="cartes" role="list">
+      {%- for article in blog.articles -%}
+        <li class="carte"><a href="{{ article.url }}">
+          {%- if article.image -%}<span class="carte__photo carte__photo--large">{{ article.image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 990px) 30vw, 90vw', loading: 'lazy' }}</span>{%- endif -%}
+          <span class="carte__nom">{{ article.title | escape }}</span>
+          <span>{{ article.excerpt_or_content | strip_html | truncatewords: 26 }}</span>
+        </a></li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pages-suite', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

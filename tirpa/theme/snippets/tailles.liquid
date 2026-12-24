@@ -1,0 +1,13 @@
+{%- comment -%} Tableau des tailles, depuis les réglages du thème. {%- endcomment -%}
+{%- assign lignes = settings.tailles | newline_to_br | split: '<br />' -%}
+<div class="tableau tableau--clair" tabindex="0" role="region" aria-label="Tableau des tailles">
+  <table>
+    <thead><tr><th scope="col">Taille</th><th scope="col">Tour de poitrine</th><th scope="col">Poids, à titre indicatif</th></tr></thead>
+    <tbody>
+      {%- for ligne in lignes -%}
+        {%- assign t = ligne | strip | split: '|' -%}
+        {%- if t.size > 2 -%}<tr><th scope="row">{{ t[0] | strip | escape }}</th><td>{{ t[1] | strip | escape }} à {{ t[2] | strip | escape }} cm</td><td>{{ t[3] | strip | escape }}</td></tr>{%- endif -%}
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

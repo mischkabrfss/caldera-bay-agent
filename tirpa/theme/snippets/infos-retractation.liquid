@@ -1,0 +1,35 @@
+<div class="texte">
+  <p>Vous avez 14 jours après la réception de votre colis pour changer d’avis, sans donner de raison. Deux étapes, et c’est gratuit.</p>
+  {%- if shop.customer_accounts_enabled -%}<p>Vous avez un compte ? Vous pouvez aussi le faire depuis <a href="{{ routes.account_url }}">vos commandes</a>.</p>{%- endif -%}
+</div>
+{%- form 'contact', id: 'retractation', class: 'formulaire', data-retractation: '' -%}
+  {%- if form.posted_successfully? -%}
+    <div class="reussite" role="status" data-recu>
+      <p><strong>Votre rétractation est envoyée.</strong></p>
+      <p data-recu-texte>Nous vous adressons un accusé de réception par e-mail, avec la marche à suivre pour le retour.</p>
+      <p><button class="bouton bouton--clair" type="button" data-telecharger hidden>Télécharger mon accusé de réception</button></p>
+    </div>
+  {%- else -%}
+    {%- if form.errors -%}<p class="erreur" role="alert">La demande n’est pas partie. Vérifiez votre adresse e-mail, puis réessayez.</p>{%- endif -%}
+    <input type="hidden" name="contact[Objet]" value="RÉTRACTATION">
+    <input type="hidden" name="contact[Date et heure]" value="{{ 'now' | date: '%d/%m/%Y %H:%M' }}" data-heure>
+    <div data-etape="1">
+      <p><label class="champ__libelle" for="r-nom">Vos nom et prénom</label><input class="champ" id="r-nom" name="contact[Nom]" type="text" autocomplete="name" required value="{{ customer.name | escape }}"></p>
+      <p><label class="champ__libelle" for="r-commande">Votre numéro de commande</label><input class="champ" id="r-commande" name="contact[Commande]" type="text" required placeholder="#1001"></p>
+      <p><label class="champ__libelle" for="r-articles">Les articles concernés</label><input class="champ" id="r-articles" name="contact[Articles]" type="text" placeholder="Toute la commande"></p>
+      <p><label class="champ__libelle" for="r-email">L’e-mail où recevoir l’accusé de réception</label><input class="champ" id="r-email" name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></p>
+      <button class="bouton" type="button" data-continuer hidden>Renoncer au contrat ici</button>
+    </div>
+    <div data-etape="2">
+      <div class="recapitulatif" data-recapitulatif hidden></div>
+      <textarea name="contact[body]" hidden data-corps>Je vous informe par la présente de ma décision de me rétracter du contrat portant sur la commande indiquée ci-dessus.</textarea>
+      <button class="bouton" type="submit">Confirmer la rétractation</button>
+      <button class="lien" type="button" data-corriger hidden>Corriger</button>
+    </div>
+  {%- endif -%}
+{%- endform -%}
+<div class="texte">
+  <h2>Et ensuite ?</h2>
+  <p>Renvoyez le harnais et sa plaque dans les 14 jours. Le retour est à votre charge. Nous remboursons tout le prix payé dans les 14 jours, dès que le colis ou la preuve d’envoi nous parvient.</p>
+  <p>Vous préférez écrire ? Une phrase claire {% if settings.email != blank %}à <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a> {% endif %}suffit, ou le formulaire en bas de nos <a href="{% render 'lien-page', page: 'cgv' %}">conditions de vente</a>.</p>
+</div>

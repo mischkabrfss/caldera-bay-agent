@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "perdu": {
+      "type": "main-404",
+      "settings": {}
+    }
+  },
+  "order": [
+    "perdu"
+  ]
+}

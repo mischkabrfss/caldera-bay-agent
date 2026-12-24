@@ -1,0 +1,12 @@
+{%- assign harnais = settings.harnais | default: all_products['harnais-tirpa'] -%}
+<section class="jaune perdu">
+  <div class="page perdu__cadre">
+    <h1 class="titre titre--grand">Cette page a filé.</h1>
+    <p class="chapeau">Elle n’avait sans doute pas de harnais. Reprenons depuis le début.</p>
+    <p class="perdu__liens"><a class="bouton" href="{{ harnais.url | default: routes.all_products_collection_url }}">Voir le harnais</a><a class="bouton bouton--clair" href="{{ routes.root_url }}">Retour à l’accueil</a></p>
+    <div class="perdu__chien">{% render 'vue', type: 'chien', sizes: '(min-width: 990px) 44vw, 90vw' %}</div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Page introuvable", "settings": [] }
+{% endschema %}

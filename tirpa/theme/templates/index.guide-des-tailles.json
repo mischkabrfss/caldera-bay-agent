@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "infos": {
+      "type": "main-infos",
+      "settings": {
+        "page": "guide-des-tailles"
+      }
+    }
+  },
+  "order": [
+    "infos"
+  ]
+}

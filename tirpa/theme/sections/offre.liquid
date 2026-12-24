@@ -1,0 +1,61 @@
+{%- liquid
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign laisse = settings.laisse | default: all_products['laisse-tirpa']
+  assign plaque = settings.plaque | default: all_products['plaque-tirpa']
+  assign lien = harnais.url | default: routes.all_products_collection_url
+  assign v_seul = harnais.variants | where: 'option1', 'Harnais seul' | first
+  assign v_pack = harnais.variants | where: 'option1', 'Pack Balade' | first
+  assign p_seul = v_seul.price | default: 3490
+  assign p_pack = v_pack.price | default: 5490
+  assign p_laisse = laisse.price | default: 2490
+  assign p_plaque = plaque.price | default: 690
+  assign p_separe = p_seul | plus: p_laisse | plus: p_plaque
+-%}
+<section class="offre bande" id="formules">
+  <div class="page">
+    <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+    <p class="chapeau">{{ section.settings.texte }}</p>
+    <div class="offre__grille">
+      <article class="formule">
+        <div class="formule__vue">{% render 'vue', type: 'harnais', sizes: '(min-width: 990px) 34vw, 90vw' %}</div>
+        <div class="formule__texte">
+          <h3>Harnais seul</h3>
+          <p class="formule__prix">{% render 'prix', centimes: p_seul %}</p>
+          <ul class="liste" role="list">
+            <li>{% render 'icone', nom: 'coche' %}<span>Le harnais, dans la couleur de votre choix</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>Une plaque à son prénom</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>La livraison en France</span></li>
+          </ul>
+          <a class="bouton bouton--clair" href="{{ lien }}?formule=harnais">Choisir le harnais seul</a>
+        </div>
+      </article>
+      <article class="formule formule--pack">
+        <div class="formule__vue">{% render 'vue', type: 'pack', sizes: '(min-width: 990px) 50vw, 90vw' %}</div>
+        <div class="formule__texte">
+          <h3>Pack Balade <span class="conseil">{{ section.settings.conseil | escape }}</span></h3>
+          <p class="formule__prix">{% render 'prix', centimes: p_pack %}</p>
+          <ul class="liste" role="list">
+            <li>{% render 'icone', nom: 'coche' %}<span>Le harnais et sa plaque à son prénom</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>La laisse assortie, <strong>{% render 'prix', centimes: p_laisse %}</strong> seule</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>Une deuxième plaque avec votre numéro, <strong>{% render 'prix', centimes: p_plaque %}</strong> seule</span></li>
+          </ul>
+          <a class="bouton" href="{{ lien }}?formule=pack">Choisir le Pack Balade</a>
+          {%- if p_separe > p_pack -%}
+            <p class="note">Les trois achetés un par un : {% render 'prix', centimes: p_separe %}.</p>
+          {%- endif -%}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Les deux formules",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Deux formules, aucun faux rabais" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Pas de compte à rebours, pas de prix barré gonflé." },
+    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" }
+  ],
+  "presets": [{ "name": "Les deux formules" }]
+}
+{% endschema %}

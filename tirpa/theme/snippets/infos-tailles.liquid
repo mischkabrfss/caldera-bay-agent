@@ -1,0 +1,12 @@
+{%- assign harnais = settings.harnais | default: all_products['harnais-tirpa'] -%}
+{% render 'taille-aide', id: 'tour-guide' %}
+{% render 'tailles' %}
+<div class="texte">
+  <h2>Entre deux tailles</h2>
+  <p>Prenez la plus grande, puis resserrez les sangles. Deux doigts doivent passer entre le harnais et le poil, partout.</p>
+  <h2>Un chiot qui grandit</h2>
+  <p>Mesurez-le le jour de la commande. Un harnais trop grand laisse passer une patte, un harnais trop petit frotte sous les aisselles.</p>
+  <h2>Le poids ne suffit pas</h2>
+  <p>Un whippet et un bouledogue peuvent peser pareil sans avoir la même poitrine. Fiez-vous au mètre ruban.</p>
+</div>
+<p class="article__suite"><a class="bouton" href="{{ harnais.url | default: routes.all_products_collection_url }}">Créer son harnais</a></p>

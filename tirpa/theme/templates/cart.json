@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "panier": {
+      "type": "main-cart",
+      "settings": {}
+    }
+  },
+  "order": [
+    "panier"
+  ]
+}

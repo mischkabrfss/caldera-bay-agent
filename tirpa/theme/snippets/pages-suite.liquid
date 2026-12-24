@@ -1,0 +1,8 @@
+{%- comment -%} Pages précédente et suivante. @param paginate {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="suite" aria-label="Pages">
+    {%- if paginate.previous -%}<a class="bouton bouton--clair" rel="prev" href="{{ paginate.previous.url }}">Page précédente</a>{%- endif -%}
+    <span>{{ paginate.current_page }} sur {{ paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="bouton bouton--clair" rel="next" href="{{ paginate.next.url }}">Page suivante</a>{%- endif -%}
+  </nav>
+{%- endif -%}

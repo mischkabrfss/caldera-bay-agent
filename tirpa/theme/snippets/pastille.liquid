@@ -1,0 +1,5 @@
+{%- comment -%} Une couleur à choisir. @param nom ; @param valeur ; @param coche ; @param position {%- endcomment -%}
+<label class="pastille pastille--{{ valeur | handleize }}" title="{{ valeur | escape }}">
+  <input type="radio" name="{{ nom }}" value="{{ valeur | escape }}" data-champ="couleur" {% if position %}data-option="{{ position }}"{% endif %} {% if coche %}checked{% endif %}>
+  <span class="cache">{{ valeur | escape }}</span>
+</label>

@@ -1,0 +1,241 @@
+{
+  "sections": {
+    "produit": {
+      "type": "main-product",
+      "blocks": {
+        "volet1": {
+          "type": "volet",
+          "settings": {
+            "titre": "Dans le colis",
+            "texte": "<p><strong>Harnais seul :</strong> le harnais et une plaque à son prénom.</p><p><strong>Pack Balade :</strong> le harnais, la laisse assortie, une plaque à son prénom et une plaque avec votre numéro.</p>",
+            "cible": "harnais"
+          }
+        },
+        "volet2": {
+          "type": "volet",
+          "settings": {
+            "titre": "Matière et entretien",
+            "texte": "<p>Maille respirante rembourrée, sangles en nylon, boucles en plastique, anneaux en métal, liseré réfléchissant. Lavage à la main, séchage à l’air libre, plaques retirées.</p>",
+            "cible": "harnais"
+          }
+        },
+        "volet3": {
+          "type": "volet",
+          "settings": {
+            "titre": "Livraison, échange et retour",
+            "texte": "<p>Livraison comprise en France, avec un numéro de suivi. 30 jours pour changer de taille, 14 jours pour changer d’avis, même avec un prénom. Le retour est à votre charge.</p>",
+            "cible": "tous"
+          }
+        },
+        "volet4": {
+          "type": "volet",
+          "settings": {
+            "titre": "Bien l’utiliser",
+            "texte": "<p>Vérifiez les boucles, les coutures et les anneaux avant chaque sortie. Le harnais sert à la promenade : il ne remplace pas une attache en voiture et n’est pas fait pour la traction sportive. La poignée retient, elle ne soulève pas. Retirez-le quand votre chien est seul.</p>",
+            "cible": "harnais"
+          }
+        }
+      },
+      "block_order": [
+        "volet1",
+        "volet2",
+        "volet3",
+        "volet4"
+      ],
+      "settings": {}
+    },
+    "attache": {
+      "type": "attache",
+      "settings": {}
+    },
+    "videos": {
+      "type": "videos",
+      "blocks": {
+        "clip1": {
+          "type": "clip",
+          "settings": {
+            "titre": "Il tire, vous suivez",
+            "texte": "Pourquoi un harnais classique ne change rien.",
+            "fichier": "video-1"
+          }
+        },
+        "clip2": {
+          "type": "clip",
+          "settings": {
+            "titre": "Son prénom, sa couleur",
+            "texte": "Cinq coloris, douze lettres.",
+            "fichier": "video-2"
+          }
+        },
+        "clip3": {
+          "type": "clip",
+          "settings": {
+            "titre": "Perdu ? Un numéro suffit",
+            "texte": "La deuxième plaque, même la nuit.",
+            "fichier": "video-3"
+          }
+        },
+        "clip4": {
+          "type": "clip",
+          "settings": {
+            "titre": "Dos ou poitrail ?",
+            "texte": "Le même chien, deux résultats.",
+            "fichier": "video-4"
+          }
+        },
+        "clip5": {
+          "type": "clip",
+          "settings": {
+            "titre": "La bonne taille en 30 secondes",
+            "texte": "Un mètre ruban suffit.",
+            "fichier": "video-5"
+          }
+        },
+        "clip6": {
+          "type": "clip",
+          "settings": {
+            "titre": "Du XS au XXL",
+            "texte": "Le même harnais pour toute la bande.",
+            "fichier": "video-6"
+          }
+        }
+      },
+      "block_order": [
+        "clip1",
+        "clip2",
+        "clip3",
+        "clip4",
+        "clip5",
+        "clip6"
+      ],
+      "settings": {}
+    },
+    "honnete": {
+      "type": "honnete",
+      "blocks": {
+        "oui1": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il réduit la traction quand la laisse est accrochée au poitrail."
+          }
+        },
+        "oui2": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il laisse le cou libre."
+          }
+        },
+        "oui3": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il se voit le soir grâce à son liseré réfléchissant."
+          }
+        },
+        "oui4": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il porte son prénom et, avec le Pack Balade, votre numéro."
+          }
+        },
+        "non1": {
+          "type": "non",
+          "settings": {
+            "texte": "Il n’éduque pas votre chien à votre place."
+          }
+        },
+        "non2": {
+          "type": "non",
+          "settings": {
+            "texte": "Il n’est pas prévu pour la voiture, le canicross ou le traîneau."
+          }
+        },
+        "non3": {
+          "type": "non",
+          "settings": {
+            "texte": "Sa poignée sert à retenir, pas à soulever."
+          }
+        },
+        "non4": {
+          "type": "non",
+          "settings": {
+            "texte": "Il se retire quand le chien est seul."
+          }
+        }
+      },
+      "block_order": [
+        "oui1",
+        "oui2",
+        "oui3",
+        "oui4",
+        "non1",
+        "non2",
+        "non3",
+        "non4"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question1": {
+          "type": "question",
+          "settings": {
+            "question": "Il va vraiment arrêter de tirer ?",
+            "reponse": "<p>Il tirera moins dès que la laisse est accrochée au poitrail, parce que tirer le fait pivoter au lieu d’avancer. Pour qu’il apprenne à marcher à côté de vous, ajoutez quelques minutes d’exercice par jour et des récompenses.</p>"
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "question": "Comment choisir la taille ?",
+            "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>"
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "question": "D’où vient-il ?",
+            "reponse": "<p>De Chine, où notre atelier partenaire fabrique les harnais et personnalise les plaques à la commande. Nous préférons vous le dire : c’est ce qui explique le prix, et le délai.</p>"
+          }
+        },
+        "question5": {
+          "type": "question",
+          "settings": {
+            "question": "Et si la taille ne va pas ?",
+            "reponse": "<p>Vous avez 30 jours pour l’échanger. Renvoyez le harnais sans l’avoir porté en promenade, nous vous envoyons la bonne taille à nos frais. Gardez la plaque, elle va sur toutes les tailles.</p>"
+          }
+        },
+        "question6": {
+          "type": "question",
+          "settings": {
+            "question": "Je peux le rendre même avec un prénom ?",
+            "reponse": "<p>Oui, pendant 14 jours après la réception. La loi permet de refuser les articles personnalisés, nous les reprenons quand même. Vous payez le retour, nous remboursons toute la commande.</p>"
+          }
+        },
+        "question8": {
+          "type": "question",
+          "settings": {
+            "question": "Comment le laver ?",
+            "reponse": "<p>Retirez les plaques, lavez le harnais à la main à l’eau tiède avec un savon doux, puis laissez-le sécher à l’air libre.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question1",
+        "question2",
+        "question4",
+        "question5",
+        "question6",
+        "question8"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "produit",
+    "attache",
+    "videos",
+    "honnete",
+    "faq"
+  ]
+}

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Texte de la plaque, posé sur une photo.
+  @param x, y, l : centre et largeur en % de la photo ; @param r, i : rotation et inclinaison
+  @param role : 'prenom' ou 'tel' suivent la saisie, 'fixe' garde son texte ; @param texte ; @param max : largeur utile du texte (sur 533)
+{%- endcomment -%}
+<svg class="plaque" viewBox="0 0 533 253" aria-hidden="true" focusable="false" style="left:{{ x }}%;top:{{ y }}%;width:{{ l }}%;--r:{{ r | default: 0 }}deg;--i:{{ i | default: 0 }}deg">
+  <text x="266" y="130" data-plaque="{{ role | default: 'prenom' }}" data-max="{{ max | default: 440 }}" data-base="{% if role contains 'tel' %}84{% else %}{{ base | default: 150 }}{% endif %}" style="font-size:{% if role contains 'tel' %}66{% else %}{{ base | default: 150 }}{% endif %}px">{{ texte | default: 'NALA' }}</text>
+</svg>

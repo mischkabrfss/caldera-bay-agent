@@ -1,0 +1,48 @@
+{%- liquid
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lien_harnais = harnais.url | default: routes.all_products_collection_url
+  assign accueil = routes.root_url
+-%}
+{%- capture liens -%}
+  {%- if section.settings.menu != blank -%}
+    {%- for lien in section.settings.menu.links -%}
+      <li><a href="{{ lien.url }}" {% if lien.active %}aria-current="page"{% endif %}>{{ lien.title | escape }}</a></li>
+    {%- endfor -%}
+  {%- else -%}
+    <li><a href="{{ lien_harnais }}" {% if harnais.url != blank and product.handle == harnais.handle %}aria-current="page"{% endif %}>Le harnais</a></li>
+    <li><a href="{{ accueil }}#attache">Comment ça marche</a></li>
+    <li><a href="{% render 'lien-page', page: 'guide-des-tailles' %}" {% if template.suffix == 'guide-des-tailles' or page.handle == 'guide-des-tailles' %}aria-current="page"{% endif %}>Les tailles</a></li>
+    <li><a href="{{ accueil }}#questions">Questions</a></li>
+    <li><a href="{% render 'lien-page', page: 'contact' %}" {% if template.suffix == 'contact' or page.handle == 'contact' %}aria-current="page"{% endif %}>Nous écrire</a></li>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if section.settings.annonce != blank -%}
+  <p class="annonce">{{ section.settings.annonce | escape }}</p>
+{%- endif -%}
+<header class="entete">
+  <div class="entete__barre">
+    <button class="outil entete__menu" type="button" data-ouvre="menu" aria-haspopup="dialog">{% render 'icone', nom: 'menu' %}<span class="cache">Menu</span></button>
+    <a class="logo" href="{{ accueil }}" {% if request.page_type == 'index' and template.suffix == blank %}aria-current="page"{% endif %}>Tirpa.<span class="cache"> Accueil</span></a>
+    <nav class="entete__nav" aria-label="Menu principal"><ul role="list">{{ liens }}</ul></nav>
+    <div class="entete__outils">
+      <a class="outil entete__cherche" href="{{ routes.search_url }}">{% render 'icone', nom: 'recherche' %}<span class="cache">Rechercher</span></a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="outil" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icone', nom: 'compte' %}<span class="cache">Mon compte</span></a>
+      {%- endif -%}
+      <a class="outil" href="{{ routes.cart_url }}" data-panier>{% render 'icone', nom: 'panier' %}<span class="cache">Panier</span><span class="outil__nombre" data-panier-nombre {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+<dialog class="volet volet--gauche" id="menu" aria-label="Menu">
+  <div class="volet__tete"><span class="logo">Tirpa.</span><button class="outil" type="button" data-ferme>{% render 'icone', nom: 'fermer' %}<span class="cache">Fermer</span></button></div>
+  <nav aria-label="Menu mobile"><ul class="volet__liens" role="list">{{ liens }}<li><a href="{{ routes.search_url }}">Rechercher</a></li></ul></nav>
+</dialog>
+{% schema %}
+{
+  "name": "En-tête",
+  "settings": [
+    { "type": "text", "id": "annonce", "label": "Bandeau du haut", "default": "Livraison comprise en France · Retour 14 jours" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Laissez vide pour garder le menu du thème, déjà réglé." }
+  ]
+}
+{% endschema %}

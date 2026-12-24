@@ -1,0 +1,10 @@
+{%- comment -%} Titre des pages d'information fournies par le thème. @param page : l'adresse de la page {%- endcomment -%}
+{%- case page -%}
+  {%- when 'mentions-legales' -%}Mentions légales
+  {%- when 'cgv' -%}Conditions générales de vente
+  {%- when 'confidentialite' -%}Confidentialité
+  {%- when 'livraison-retours' -%}Livraison et retours
+  {%- when 'retractation' -%}Renoncer au contrat
+  {%- when 'guide-des-tailles' -%}Guide des tailles
+  {%- when 'contact' -%}Nous écrire
+{%- endcase -%}

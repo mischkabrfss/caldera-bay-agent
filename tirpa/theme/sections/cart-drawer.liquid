@@ -1,0 +1,18 @@
+<t-panier>
+  <dialog class="volet volet--droite" id="panier" aria-labelledby="panier-titre">
+    <div class="volet__tete"><h2 id="panier-titre">Votre panier</h2><button class="outil" type="button" data-ferme>{% render 'icone', nom: 'fermer' %}<span class="cache">Fermer</span></button></div>
+    <div class="panier" data-panier-corps data-nombre="{{ cart.item_count }}">
+      {%- if cart.item_count > 0 -%}
+        <form class="panier__formulaire" action="{{ routes.cart_url }}" method="post">
+          <div class="panier__lignes">{% render 'panier-lignes' %}</div>
+          {% render 'panier-total' %}
+        </form>
+      {%- else -%}
+        {% render 'panier-vide' %}
+      {%- endif -%}
+    </div>
+  </dialog>
+</t-panier>
+{% schema %}
+{ "name": "Volet du panier", "settings": [] }
+{% endschema %}

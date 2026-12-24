@@ -1,0 +1,205 @@
+{%- liquid
+  assign perso = false
+  assign plaque_seule = false
+  if product.tags contains 'personnalisable'
+    assign perso = true
+  endif
+  if product.tags contains 'plaque'
+    assign plaque_seule = true
+  endif
+  assign choisie = product.selected_variant
+  assign premiere = product.selected_or_first_available_variant
+  assign connus = 'noir,orange,rouge,bleu,vert' | split: ','
+  assign couleur = 'orange'
+  for option in product.options_with_values
+    if option.name == 'Couleur' and choisie != blank
+      assign c = option.selected_value | handleize
+      if connus contains c
+        assign couleur = c
+      endif
+    endif
+  endfor
+  assign lignes = settings.tailles | newline_to_br | split: '<br />'
+  if perso
+    assign vues = 'harnais,face,chien,plaque-prenom,nuit,pack'
+  elsif plaque_seule
+    assign vues = 'plaque,plaque-prenom'
+  elsif product.tags contains 'laisse'
+    assign vues = 'laisse,pack'
+  else
+    assign vues = ''
+  endif
+  assign vues = vues | split: ','
+  assign position = 0
+-%}
+<t-produit class="produit" data-url="{{ product.url }}">
+  <div class="page produit__grille">
+    <div class="galerie" data-galerie>
+      <ul class="galerie__piste" role="list" tabindex="0" aria-label="Photos du produit">
+        {%- if product.media.size > 0 -%}
+          {%- if perso and section.settings.apercu -%}
+            <li class="galerie__vue" data-vue="harnais">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: true %}</li>
+          {%- endif -%}
+          {%- for media in product.media -%}
+            <li class="galerie__vue" data-vue="{{ media.id }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {{ media | image_url: width: 1500 | image_tag: widths: '480, 760, 1080, 1500', sizes: '(min-width: 990px) 52vw, 100vw', loading: 'lazy' }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag }}
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, playsinline: true, image_size: '1100x' }}
+                {%- else -%}
+                  {{ media | media_tag }}
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        {%- elsif vues.size > 0 -%}
+          {%- for vue in vues -%}
+            {%- assign premier = forloop.first -%}
+            <li class="galerie__vue galerie__vue--{{ vue }}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: premier %}</li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="galerie__vue">{{ 'product-1' | placeholder_svg_tag }}</li>
+        {%- endif -%}
+      </ul>
+      <div class="galerie__vignettes" data-vignettes>
+        {%- if product.media.size > 0 -%}
+          {%- if perso and section.settings.apercu -%}<button type="button" data-va="harnais" aria-label="Aperçu avec le prénom">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '84px' %}</button>{%- endif -%}
+          {%- if product.media.size > 1 or perso -%}
+            {%- for media in product.media -%}<button type="button" data-va="{{ media.id }}" aria-label="Photo {{ forloop.index }}">{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
+          {%- endif -%}
+        {%- elsif vues.size > 1 -%}
+          {%- for vue in vues -%}<button type="button" data-va="{{ vue }}" aria-label="Photo {{ forloop.index }}">{% render 'vue', type: vue, couleur: couleur, sizes: '84px' %}</button>{%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="achat">
+      <h1 class="achat__titre">{{ product.title | escape }}</h1>
+      <p class="achat__prix"><strong data-prix>{% render 'prix', centimes: premiere.price %}</strong>{% if premiere.compare_at_price > premiere.price %} <s>{% render 'prix', centimes: premiere.compare_at_price %}</s>{% endif %} <span>{{ section.settings.note_prix | escape }}</span></p>
+      {%- if product.metafields.descriptions.subtitle != blank -%}<p class="achat__sous">{{ product.metafields.descriptions.subtitle | escape }}</p>{%- elsif perso -%}<p class="achat__sous">{{ section.settings.resume }}</p>{%- endif -%}
+      {%- form 'product', product, id: 'achat', class: 'achat__formulaire' -%}
+        <input type="hidden" name="id" value="{{ premiere.id }}" data-id>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign cle = option.name | handleize -%}
+            {%- assign position = option.position -%}
+            <fieldset class="choix choix--{{ cle }}" data-groupe="{{ cle }}">
+              {%- if cle == 'couleur' -%}
+                <legend>{{ option.name }} : <span data-couleur-nom>{{ option.selected_value }}</span></legend>
+                <div class="pastilles">
+                  {%- for valeur in option.values -%}
+                    {%- assign coche = false -%}{%- if option.selected_value == valeur -%}{%- assign coche = true -%}{%- endif -%}
+                    {% render 'pastille', nom: 'option-couleur', valeur: valeur, coche: coche, position: position %}
+                  {%- endfor -%}
+                </div>
+              {%- elsif cle == 'formule' -%}
+                <legend>{{ option.name }}</legend>
+                <div class="formules">
+                  {%- for valeur in option.values -%}
+                    {%- assign v = product.variants | where: 'option1', valeur | first -%}
+                    <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small></span></label>
+                  {%- endfor -%}
+                </div>
+              {%- elsif cle == 'taille' -%}
+                <legend>{{ option.name }}</legend>
+                <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Trouver sa taille</button>
+                <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
+                <div class="tailles">
+                  {%- for valeur in option.values -%}
+                    {%- assign plage = '' -%}
+                    {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }} cm{%- endcapture -%}{%- endif -%}{%- endfor -%}
+                    <label class="taille"><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <legend>{{ option.name }}</legend>
+                <div class="tailles">
+                  {%- for valeur in option.values -%}
+                    <label class="taille"><input type="radio" name="option-{{ position }}" value="{{ valeur | escape }}" data-option="{{ position }}" {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong></span></label>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              <p class="erreur" data-erreur hidden></p>
+            </fieldset>
+          {%- endfor -%}
+          <noscript><label>Variante <select class="champ" name="id">{%- for v in product.variants -%}<option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>{{ v.title }}</option>{%- endfor -%}</select></label></noscript>
+        {%- endunless -%}
+        {%- if perso -%}
+          <div class="saisie" data-groupe="prenom">
+            {% render 'champ-prenom', id: 'prenom-achat', nom: 'properties[Prénom]', libelle: 'Son prénom, tel qu’il sera écrit', obligatoire: true %}
+            <p class="erreur" data-erreur hidden></p>
+          </div>
+          <div class="saisie" data-groupe="tel" data-pack>
+            <label class="champ__libelle" for="tel-achat">Votre numéro, sur la deuxième plaque</label>
+            <input class="champ" id="tel-achat" name="properties[Téléphone]" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="06 12 34 56 78" data-champ="tel">
+            <p class="note">Il sera lisible par tous sur le harnais. Choisissez un numéro que vous acceptez de montrer.</p>
+            <p class="erreur" data-erreur hidden></p>
+          </div>
+        {%- elsif plaque_seule -%}
+          <div class="saisie" data-groupe="prenom">
+            {% render 'champ-prenom', id: 'texte-achat', nom: 'properties[Texte]', libelle: 'Texte de la plaque', obligatoire: true %}
+            <p class="erreur" data-erreur hidden></p>
+          </div>
+        {%- endif -%}
+        <p class="achat__resume" data-resume hidden></p>
+        <button class="bouton bouton--large" type="submit" name="add" {% unless product.available %}disabled{% endunless %} data-ajouter><span>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</span><span data-prix-bouton>{% render 'prix', centimes: premiere.price %}</span></button>
+        <p class="erreur" role="alert" data-erreur-panier hidden></p>
+      {%- endform -%}
+      <ul class="promesses" role="list">
+        <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
+        <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
+        <li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? On vous renvoie la bonne</span></li>
+      </ul>
+      <div class="plis">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}{% render block %}
+            {%- when 'volet' -%}
+              {%- if block.settings.cible == 'tous' or block.settings.cible == 'harnais' and perso -%}
+                <details class="pli" {{ block.shopify_attributes }}><summary>{{ block.settings.titre | escape }}{% render 'icone', nom: 'plus' %}</summary><div class="pli__corps texte">{{ block.settings.texte }}</div></details>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+        {%- if product.description != blank -%}
+          <details class="pli"><summary>Description{% render 'icone', nom: 'plus' %}</summary><div class="pli__corps texte">{{ product.description }}</div></details>
+        {%- endif -%}
+        <details class="pli"><summary>Garantie légale de 2 ans{% render 'icone', nom: 'plus' %}</summary><div class="pli__corps texte">
+          {%- if settings.notice_ue != blank -%}
+            <a class="notice" href="https://europa.eu/youreurope/garanties">{{ settings.notice_ue | image_url: width: 1200 | image_tag: loading: 'lazy', alt: 'Notice de l’Union européenne sur la garantie légale de conformité de deux ans' }}</a>
+          {%- endif -%}
+          <p>Défaut, casse anormale, produit différent de la description : nous réparons, remplaçons ou remboursons, sans frais, pendant deux ans. Écrivez-nous avec votre numéro de commande et une photo. <a href="https://europa.eu/youreurope/garanties">Vos droits, expliqués par l’Union européenne</a>.</p>
+        </div></details>
+        {%- if settings.producteur != blank -%}
+          <details class="pli"><summary>Fabricant et sécurité{% render 'icone', nom: 'plus' %}</summary><div class="pli__corps texte"><p>{{ settings.producteur | escape | newline_to_br }}</p></div></details>
+        {%- elsif request.design_mode -%}
+          <p class="alerte">À remplir avant d’ouvrir : « Fabricant et responsable dans l’UE », dans les paramètres du thème. Ce message n’est visible que dans l’éditeur.</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <div class="barre-achat" data-barre hidden>
+    <span class="barre-achat__texte"><strong>{{ product.title | escape }}</strong><span data-prix>{% render 'prix', centimes: premiere.price %}</span></span>
+    <button class="bouton" type="submit" form="achat" {% unless product.available %}disabled{% endunless %}>Ajouter</button>
+  </div>
+  <script type="application/json" data-variantes>[{%- for v in product.variants -%}[{{ v.id }},{{ v.options | json }},{{ v.price }},{% if v.available %}1{% else %}0{% endif %}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+</t-produit>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Fiche produit",
+  "settings": [
+    { "type": "text", "id": "note_prix", "label": "Après le prix", "default": "Livraison comprise en France" },
+    { "type": "inline_richtext", "id": "resume", "label": "Résumé du harnais", "default": "Attache sur le poitrail et dans le dos, liseré réfléchissant, poignée, plaque à son prénom." },
+    { "type": "checkbox", "id": "apercu", "label": "Garder l’aperçu du prénom en première image", "default": true, "info": "Même quand vous ajoutez vos propres photos au produit." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "volet", "name": "Volet d’information", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Titre" },
+      { "type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Votre texte.</p>" },
+      { "type": "select", "id": "cible", "label": "Afficher sur", "default": "tous", "options": [{ "value": "tous", "label": "Tous les produits" }, { "value": "harnais", "label": "Le harnais seulement" }] }
+    ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+{%- liquid
+  assign titre = page_title
+  assign resume = page_description
+  if request.page_type == 'index' and template.suffix != blank
+    capture titre
+      render 'infos-titre', page: template.suffix
+    endcapture
+    assign titre = titre | strip
+    assign resume = titre | append: ' de la boutique ' | append: shop.name | append: '.'
+  elsif request.page_type == 'index' and page_title == shop.name
+    assign titre = 'Harnais anti-traction personnalisé au prénom de votre chien'
+  endif
+  if resume == blank and request.page_type == 'index'
+    assign resume = 'Le harnais anti-traction qui porte le prénom de votre chien. Attache sur le poitrail, liseré réfléchissant, cinq couleurs, du XS au XXL. Livraison comprise en France.'
+  endif
+-%}
+<title>{{ titre | strip }}{% if current_tags %} : {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – page {{ current_page }}{% endif %}{% unless titre contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+{% if resume != blank %}<meta name="description" content="{{ resume | strip_html | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% if request.page_type == 'index' and template.suffix != blank %}<meta name="robots" content="noindex">{% endif %}
+{% if settings.favicon != blank -%}
+  <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+{%- else -%}
+  <link rel="icon" type="image/png" href="{{ 'icone.png' | asset_url }}">
+{%- endif %}
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:type" content="{% if request.page_type == 'product' %}product{% elsif request.page_type == 'article' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ titre | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% if resume != blank %}<meta property="og:description" content="{{ resume | strip_html | escape }}">{% endif %}
+{%- liquid
+  assign partage = page_image | default: settings.image_partage
+-%}
+{% if partage != blank -%}
+  <meta property="og:image" content="https:{{ partage | image_url: width: 1200 }}">
+{%- else -%}
+  <meta property="og:image" content="https:{{ 'partage.jpg' | asset_url }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">

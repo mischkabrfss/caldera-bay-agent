@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.jaune }}">
+  {% render 'meta' %}
+  {{ 'anybody.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'instrument-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% render 'base' %}
+  <script src="{{ 'tirpa.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="page-{{ request.page_type | handleize }}">
+  <a class="evitement" href="#contenu">{{ 'general.contenu' | t }}</a>
+  {% render 'fil' %}
+  {% sections 'header-group' %}
+  <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
+  {% sections 'footer-group' %}
+  {% section 'cart-drawer' %}
+  <div class="cache" id="statut" role="status"></div>
+</body>
+</html>

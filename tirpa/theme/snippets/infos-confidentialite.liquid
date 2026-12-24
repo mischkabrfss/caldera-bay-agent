@@ -1,0 +1,24 @@
+<div class="texte">
+  <p>Nous collectons ce qu’il faut pour préparer votre commande, vous livrer et vous répondre. Nous ne vendons aucune donnée.</p>
+  <h2>Qui est responsable</h2>
+  <p>{{ settings.societe | default: shop.name | escape }}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.email != blank %}, <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %}.</p>
+  <h2>Ce que nous utilisons, et pourquoi</h2>
+  <div class="tableau tableau--clair" tabindex="0" role="region" aria-label="Données utilisées">
+    <table>
+      <thead><tr><th scope="col">Données</th><th scope="col">Pour quoi faire</th><th scope="col">Sur quelle base</th><th scope="col">Combien de temps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nom, adresse, e-mail, téléphone, commande</th><td>Préparer, livrer, facturer, gérer les retours</td><td>Le contrat de vente</td><td>5 ans après la commande ; 10 ans pour les factures</td></tr>
+        <tr><th scope="row">Prénom du chien, numéro inscrit sur la plaque</th><td>Fabriquer la plaque</td><td>Le contrat de vente</td><td>Le temps de la commande et de la garantie</td></tr>
+        <tr><th scope="row">Messages envoyés</th><td>Vous répondre</td><td>Notre intérêt à bien vous servir</td><td>3 ans après le dernier échange</td></tr>
+        <tr><th scope="row">E-mail laissé pour être prévenu</th><td>Vous écrire</td><td>Votre accord, retirable à tout moment</td><td>Jusqu’à votre désinscription</td></tr>
+        <tr><th scope="row">Navigation, cookies</th><td>Faire marcher le panier ; mesurer l’audience et la publicité si vous l’acceptez</td><td>La nécessité technique, ou votre accord</td><td>13 mois au plus</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Qui les reçoit</h2>
+  <p>Notre hébergeur Shopify, les prestataires de paiement, l’atelier qui fabrique la plaque et prépare le colis, et le transporteur. Chacun reçoit seulement ce qui lui est utile. L’atelier peut se trouver hors de l’Union européenne : votre nom, votre adresse, votre téléphone et le texte de la plaque lui sont transmis parce qu’ils sont nécessaires pour exécuter votre commande (article 49 du RGPD).</p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander à voir vos données, les corriger, les effacer, les récupérer, limiter leur usage ou vous y opposer. {% if settings.email != blank %}Écrivez à <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}Passez par la page <a href="{% render 'lien-page', page: 'contact' %}">Nous écrire</a>{% endif %} : nous répondons en un mois au plus. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+  <h2>Les cookies</h2>
+  <p>Ceux du panier et du paiement sont indispensables. Les autres attendent votre accord, que vous pouvez retirer avec « Gérer les cookies », en bas de page.</p>
+</div>

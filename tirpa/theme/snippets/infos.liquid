@@ -1,0 +1,10 @@
+{%- comment -%} Contenu des pages d'information. @param page {%- endcomment -%}
+{%- case page -%}
+  {%- when 'mentions-legales' -%}{% render 'infos-mentions' %}
+  {%- when 'cgv' -%}{% render 'infos-cgv' %}
+  {%- when 'confidentialite' -%}{% render 'infos-confidentialite' %}
+  {%- when 'livraison-retours' -%}{% render 'infos-livraison' %}
+  {%- when 'retractation' -%}{% render 'infos-retractation' %}
+  {%- when 'guide-des-tailles' -%}{% render 'infos-tailles' %}
+  {%- when 'contact' -%}{% render 'infos-contact' %}
+{%- endcase -%}

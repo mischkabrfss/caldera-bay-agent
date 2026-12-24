@@ -1,0 +1,12 @@
+{%- assign harnais = settings.harnais | default: all_products['harnais-tirpa'] -%}
+<article class="page interieur interieur--texte">
+  <h1 class="titre">{{ article.title | escape }}</h1>
+  <p class="note"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time></p>
+  {%- if article.image -%}<div class="article__image">{{ article.image | image_url: width: 1500 | image_tag: widths: '600, 900, 1500', sizes: '(min-width: 990px) 760px, 100vw', fetchpriority: 'high' }}</div>{%- endif -%}
+  <div class="texte">{{ article.content }}</div>
+  <p class="article__suite"><a class="bouton" href="{{ harnais.url | default: routes.all_products_collection_url }}">Créer son harnais</a></p>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

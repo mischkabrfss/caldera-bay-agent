@@ -1,0 +1,61 @@
+{%- comment -%} CGV remplies avec les réglages du thème. À faire relire par un professionnel avant l'ouverture. {%- endcomment -%}
+<div class="texte">
+  <p>Version de {{ settings.cgv_date | escape }}. Ces conditions s’appliquent à toutes les commandes passées sur ce site par des particuliers.</p>
+  <h2>1. Qui vend</h2>
+  <p>{{ settings.societe | default: shop.name | escape }}{% if settings.forme != blank %}, {{ settings.forme | escape }}{% endif %}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.siret != blank %}, SIRET {{ settings.siret | escape }}{% endif %}{% if settings.email != blank %}, e-mail : <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %}{% if settings.telephone != blank %}, téléphone : {{ settings.telephone | escape }}{% endif %}.</p>
+  <h2>2. Les produits</h2>
+  <p>Des harnais pour chien, des laisses et des plaques à accrocher. Les caractéristiques essentielles figurent sur chaque fiche. Les couleurs peuvent varier légèrement d’un écran à l’autre. L’aperçu du prénom montre la disposition du texte ; le rendu final peut différer un peu. Les offres valent tant qu’elles sont affichées sur le site.</p>
+  <h2>3. Le prénom</h2>
+  <p>Nous écrivons le texte exactement comme vous l’avez saisi, en majuscules. Relisez-le avant de payer. Une erreur est vite arrivée : écrivez-nous dès que possible, nous corrigerons si la plaque n’est pas encore fabriquée. Nous refusons les textes injurieux ou illégaux et remboursons alors la commande.</p>
+  <h2>4. Les prix</h2>
+  <p>Les prix sont en euros, toutes taxes comprises{% if settings.tva != blank %} ({{ settings.tva | escape }}){% endif %}. La livraison en {{ settings.zone | escape }} est comprise.{% if settings.tout_compris %} Les droits de douane sont à notre charge.{% endif %} Pour un autre pays, les frais s’affichent avant le paiement. Le prix appliqué est celui affiché au moment de la commande.</p>
+  <h2>5. La commande</h2>
+  <p>Vous choisissez vos articles, vérifiez votre panier, indiquez vos coordonnées, puis validez en payant. La commande est ferme après le paiement. Vous recevez aussitôt une confirmation par e-mail, à conserver avec ces conditions.</p>
+  <h2>6. Le paiement</h2>
+  <p>Le paiement se fait en une fois, par les moyens affichés au moment de payer. Il passe par des prestataires sécurisés. Nous n’avons jamais accès à votre numéro de carte.</p>
+  <h2>7. La livraison</h2>
+  <p>Nous livrons à l’adresse que vous indiquez, entre {{ settings.delai_min }} et {{ settings.delai_max }} jours après la commande, et au plus tard {{ settings.delai_max }} jours après. {{ settings.origine | escape }} En cas de retard, vous pouvez nous demander par écrit de livrer dans un délai supplémentaire raisonnable. S’il n’est pas respecté, vous pouvez annuler la commande ; nous remboursons tout au plus tard dans les 14 jours. Les risques de perte ou de dommage passent à votre charge quand vous recevez le colis. Vérifiez-le à l’arrivée et signalez-nous tout problème avec une photo.</p>
+  <h2>8. Votre droit de rétractation</h2>
+  <p>Vous avez 14 jours pour vous rétracter, sans donner de motif, à compter du jour où vous, ou une personne que vous avez désignée, recevez le bien. Si la commande arrive en plusieurs colis, le délai part du dernier. La loi exclut les biens personnalisés de ce droit (article L. 221-28 du code de la consommation). Nous l’accordons quand même sur tous nos articles, dans les mêmes conditions.</p>
+  <p>Pour l’exercer, informez-nous de votre décision par une déclaration sans ambiguïté, par courrier ou par e-mail. Vous pouvez utiliser le formulaire ci-dessous, sans obligation.</p>
+  <p>Vous pouvez également exercer votre droit de rétractation en ligne sur la page <a href="{% render 'lien-page', page: 'retractation' %}">Renoncer au contrat ici</a>, accessible en bas de toutes les pages du site. Si vous utilisez cette fonctionnalité en ligne, nous vous enverrons, dans les meilleurs délais, un accusé de réception de la rétractation sur un support durable (par exemple, par courriel), y compris son contenu ainsi que la date et l’heure de sa soumission.</p>
+  <p>Nous remboursons tous les paiements reçus, frais de livraison standard compris, sans retard excessif et au plus tard 14 jours après avoir été informés de votre décision. Nous pouvons attendre d’avoir reçu le bien ou la preuve de son envoi. Le remboursement utilise le même moyen de paiement que la commande, sans frais pour vous.</p>
+  <p>Renvoyez le bien au plus tard 14 jours après nous avoir informés. Les frais directs de retour sont à votre charge. Votre responsabilité n’est engagée que pour une perte de valeur due à des manipulations autres que celles nécessaires pour vérifier la nature, les caractéristiques et le bon fonctionnement du bien : essayez le harnais chez vous, pas en promenade.</p>
+  <h2>9. L’échange de taille</h2>
+  <p>En plus de ces droits, vous pouvez échanger la taille d’un harnais pendant 30 jours après sa réception, s’il n’a pas servi en promenade. Vous payez le retour, nous payons l’envoi de la nouvelle taille.</p>
+  <h2>10. Les garanties légales</h2>
+  <div class="encadre">
+    <p>Le consommateur dispose d'un délai de deux ans à compter de la délivrance du bien pour obtenir la mise en œuvre de la garantie légale de conformité en cas d'apparition d'un défaut de conformité. Durant ce délai, le consommateur n'est tenu d'établir que l'existence du défaut de conformité et non la date d'apparition de celui-ci.</p>
+    <p>Lorsque le contrat de vente du bien prévoit la fourniture d'un contenu numérique ou d'un service numérique de manière continue pendant une durée supérieure à deux ans, la garantie légale est applicable à ce contenu numérique ou ce service numérique tout au long de la période de fourniture prévue. Durant ce délai, le consommateur n'est tenu d'établir que l'existence du défaut de conformité affectant le contenu numérique ou le service numérique et non la date d'apparition de celui-ci.</p>
+    <p>La garantie légale de conformité emporte obligation pour le professionnel, le cas échéant, de fournir toutes les mises à jour nécessaires au maintien de la conformité du bien.</p>
+    <p>La garantie légale de conformité donne au consommateur droit à la réparation ou au remplacement du bien dans un délai de trente jours suivant sa demande, sans frais et sans inconvénient majeur pour lui.</p>
+    <p>Si le bien est réparé dans le cadre de la garantie légale de conformité, le consommateur bénéficie d'une extension de six mois de la garantie initiale.</p>
+    <p>Si le consommateur demande la réparation du bien, mais que le vendeur impose le remplacement, la garantie légale de conformité est renouvelée pour une période de deux ans à compter de la date de remplacement du bien.</p>
+    <p>Le consommateur peut obtenir une réduction du prix d'achat en conservant le bien ou mettre fin au contrat en se faisant rembourser intégralement contre restitution du bien, si :<br>
+    1° Le professionnel refuse de réparer ou de remplacer le bien ;<br>
+    2° La réparation ou le remplacement du bien intervient après un délai de trente jours ;<br>
+    3° La réparation ou le remplacement du bien occasionne un inconvénient majeur pour le consommateur, notamment lorsque le consommateur supporte définitivement les frais de reprise ou d'enlèvement du bien non conforme, ou s'il supporte les frais d'installation du bien réparé ou de remplacement ;<br>
+    4° La non-conformité du bien persiste en dépit de la tentative de mise en conformité du vendeur restée infructueuse.</p>
+    <p>Le consommateur a également droit à une réduction du prix du bien ou à la résolution du contrat lorsque le défaut de conformité est si grave qu'il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n'est alors pas tenu de demander la réparation ou le remplacement du bien au préalable.</p>
+    <p>Le consommateur n'a pas droit à la résolution de la vente si le défaut de conformité est mineur.</p>
+    <p>Toute période d'immobilisation du bien en vue de sa réparation ou de son remplacement suspend la garantie qui restait à courir jusqu'à la délivrance du bien remis en état.</p>
+    <p>Les droits mentionnés ci-dessus résultent de l'application des articles L. 217-1 à L. 217-32 du code de la consommation.</p>
+    <p>Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d'un montant maximal de 300 000 euros, qui peut être porté jusqu'à 10 % du chiffre d'affaires moyen annuel (article L. 241-5 du code de la consommation).</p>
+    <p>Le consommateur bénéficie également de la garantie légale des vices cachés en application des articles 1641 à 1649 du code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le bien est conservé ou à un remboursement intégral contre restitution du bien.</p>
+  </div>
+  <p>Pour les faire jouer, écrivez-nous{% if settings.email != blank %} à <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %} avec votre numéro de commande et une photo du problème.</p>
+  <h2>11. Bien utiliser le harnais</h2>
+  <p>Choisissez la taille au tour de poitrine et vérifiez les boucles, les coutures et les anneaux avant chaque sortie. Le harnais sert à la promenade. Il ne remplace pas un système d’attache en voiture et n’est pas fait pour la traction sportive. La poignée sert à retenir le chien, pas à le soulever. Retirez le harnais quand le chien est sans surveillance.</p>
+  <h2>12. Une réclamation, un litige</h2>
+  <p>Écrivez-nous d’abord, nous cherchons une solution avec vous.{% if settings.mediateur != blank %} Sans accord, vous pouvez saisir gratuitement notre médiateur de la consommation : {{ settings.mediateur | escape }}{% if settings.mediateur_url != blank %}, <a href="{{ settings.mediateur_url }}">{{ settings.mediateur_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}.{% endif %} Vous pouvez aussi saisir le tribunal compétent. Le droit français s’applique, sans vous priver de la protection des lois impératives de votre pays de résidence.</p>
+  <h2>13. Vos données</h2>
+  <p>Leur usage est expliqué sur la page <a href="{% render 'lien-page', page: 'confidentialite' %}">Confidentialité</a>.</p>
+  <h2>Modèle de formulaire de rétractation</h2>
+  <div class="encadre">
+    <p>(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</p>
+    <p>À l’attention de {{ settings.societe | default: shop.name | escape }}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.email != blank %}, {{ settings.email | escape }}{% endif %} :</p>
+    <p>Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de services (*) ci-dessous :</p>
+    <p>Commandé le (*)/reçu le (*) :<br>Nom du (des) consommateur(s) :<br>Adresse du (des) consommateur(s) :<br>Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :<br>Date :</p>
+    <p>(*) Rayez la mention inutile.</p>
+  </div>
+</div>

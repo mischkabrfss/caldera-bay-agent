@@ -1,0 +1,45 @@
+<section class="honnete encre" id="honnete">
+  <div class="honnete__photo">{% render 'vue', type: 'nuit', sizes: '(min-width: 990px) 58vw, 100vw' %}</div>
+  <div class="page honnete__cadre">
+    <div class="honnete__texte">
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <ul class="liste liste--oui" role="list">
+        {%- for block in section.blocks -%}{%- if block.type == 'oui' -%}<li {{ block.shopify_attributes }}>{% render 'icone', nom: 'coche' %}<span>{{ block.settings.texte }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+      <h3>{{ section.settings.sous_titre | escape }}</h3>
+      <ul class="liste liste--non" role="list">
+        {%- for block in section.blocks -%}{%- if block.type == 'non' -%}<li {{ block.shopify_attributes }}>{% render 'icone', nom: 'croix' %}<span>{{ block.settings.texte }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    </div>
+  </div>
+  {%- if section.settings.tableau -%}
+    <div class="page">
+      <div class="tableau" tabindex="0" role="region" aria-label="Comparaison des trois solutions">
+        <table>
+          <thead><tr><td></td><th scope="col">Collier</th><th scope="col">Harnais, laisse dans le dos</th><th scope="col">Tirpa, laisse au poitrail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Quand il tire</th><td>Il force avec le cou</td><td>Il s’appuie et avance</td><td>Il pivote vers vous</td></tr>
+            <tr><th scope="row">Son cou</th><td>Sous pression</td><td>Libre</td><td>Libre</td></tr>
+            <tr><th scope="row">La nuit</th><td>Selon le modèle</td><td>Selon le modèle</td><td>Liseré réfléchissant</td></tr>
+            <tr><th scope="row">S’il se perd</th><td>Médaille à ajouter</td><td>Rarement un nom</td><td>Son prénom, et votre numéro avec le pack</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Ce qu’il fait, ou pas",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Ce qu’il fait, et ce qu’il ne fait pas" },
+    { "type": "text", "id": "sous_titre", "label": "Deuxième titre", "default": "Autant vous le dire avant" },
+    { "type": "checkbox", "id": "tableau", "label": "Afficher le tableau de comparaison", "default": true }
+  ],
+  "blocks": [
+    { "type": "oui", "name": "Il fait", "settings": [{ "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Ce que le harnais fait." }] },
+    { "type": "non", "name": "Il ne fait pas", "settings": [{ "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Ce que le harnais ne fait pas." }] }
+  ],
+  "presets": [{ "name": "Ce qu’il fait, ou pas", "blocks": [{ "type": "oui" }, { "type": "non" }] }]
+}
+{% endschema %}

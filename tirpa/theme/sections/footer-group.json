@@ -1,0 +1,1 @@
+{ "type": "footer", "name": "Pied de page", "sections": { "pied": { "type": "footer", "settings": {} } }, "order": ["pied"] }

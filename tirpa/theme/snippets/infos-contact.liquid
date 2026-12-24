@@ -1,0 +1,16 @@
+<p class="chapeau">Une commande, une taille, un prénom mal écrit : donnez votre numéro de commande si vous en avez un, nous répondons par e-mail.</p>
+{%- form 'contact', id: 'contact', class: 'formulaire' -%}
+  {%- if form.posted_successfully? -%}
+    <p class="reussite" role="status">Merci, votre message est parti. La réponse arrivera par e-mail.</p>
+  {%- else -%}
+    {%- if form.errors -%}<p class="erreur" role="alert">Le message n’est pas parti. Vérifiez votre adresse e-mail et votre message, puis réessayez.</p>{%- endif -%}
+    <p><label class="champ__libelle" for="c-nom">Votre nom</label><input class="champ" id="c-nom" name="contact[Nom]" type="text" autocomplete="name" value="{{ customer.name | escape }}"></p>
+    <p><label class="champ__libelle" for="c-email">Votre e-mail</label><input class="champ" id="c-email" name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></p>
+    <p><label class="champ__libelle" for="c-commande">Numéro de commande, si vous en avez un</label><input class="champ" id="c-commande" name="contact[Commande]" type="text" placeholder="#1001"></p>
+    <p><label class="champ__libelle" for="c-message">Votre message</label><textarea class="champ" id="c-message" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></p>
+    <button class="bouton" type="submit">Envoyer</button>
+  {%- endif -%}
+{%- endform -%}
+{%- if settings.email != blank or settings.telephone != blank -%}
+  <p class="texte">{% if settings.email != blank %}Par e-mail : <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %}{% if settings.telephone != blank %}<br>Par téléphone : {{ settings.telephone | escape }}{% endif %}</p>
+{%- endif -%}

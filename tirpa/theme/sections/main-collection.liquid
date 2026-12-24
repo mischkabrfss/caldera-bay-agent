@@ -1,0 +1,15 @@
+<section class="page interieur">
+  <h1 class="titre">{% if collection.handle == 'all' %}Tous les produits{% else %}{{ collection.title | escape }}{% endif %}</h1>
+  {%- if collection.description != blank -%}<div class="chapeau texte">{{ collection.description }}</div>{%- endif -%}
+  {%- paginate collection.products by 12 -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="cartes" role="list">{%- for produit in collection.products -%}{% render 'carte-produit', produit: produit %}{%- endfor -%}</ul>
+      {% render 'pages-suite', paginate: paginate %}
+    {%- else -%}
+      <p>Les produits arrivent. Revenez dans quelques jours.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Liste de produits", "settings": [] }
+{% endschema %}

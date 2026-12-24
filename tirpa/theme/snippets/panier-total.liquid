@@ -1,0 +1,8 @@
+{%- comment -%} Total et bouton de commande. @param page : vrai sur la page panier {%- endcomment -%}
+<div class="total">
+  {%- for remise in cart.cart_level_discount_applications -%}<p class="total__ligne"><span>{{ remise.title | escape }}</span><span>−{% render 'prix', centimes: remise.total_allocated_amount %}</span></p>{%- endfor -%}
+  <p class="total__ligne"><span>Livraison en France</span><span>Comprise</span></p>
+  <p class="total__ligne total__ligne--grand"><span>Total</span><strong>{% render 'prix', centimes: cart.total_price %}</strong></p>
+  <button class="bouton bouton--large" type="submit" name="checkout">Commander</button>
+  <p class="note">Garantie légale de 2 ans. 14 jours pour changer d’avis.</p>
+</div>

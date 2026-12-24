@@ -1,0 +1,14 @@
+<section class="page interieur">
+  <h1 class="titre">Nos collections</h1>
+  <ul class="cartes" role="list">
+    {%- for collection in collections -%}
+      <li class="carte"><a href="{{ collection.url }}">
+        <span class="carte__photo">{%- if collection.featured_image != blank -%}{{ collection.featured_image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 990px) 30vw, 90vw', loading: 'lazy' }}{%- else -%}{% render 'vue', type: 'harnais', sizes: '(min-width: 990px) 30vw, 90vw' %}{%- endif -%}</span>
+        <span class="carte__nom">{{ collection.title | escape }}</span>
+      </a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Liste des collections", "settings": [] }
+{% endschema %}

@@ -1,0 +1,64 @@
+<t-videos class="videos encre bande" id="videos">
+  <div class="page videos__tete">
+    <div>
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <p class="chapeau">{{ section.settings.texte }}</p>
+    </div>
+    <div class="videos__outils">
+      <button class="rond" type="button" data-pas="-1">{% render 'icone', nom: 'precedent' %}<span class="cache">Vidéo précédente</span></button>
+      <button class="rond" type="button" data-pas="1">{% render 'icone', nom: 'suivant' %}<span class="cache">Vidéo suivante</span></button>
+    </div>
+  </div>
+  <ul class="videos__piste" role="list" tabindex="0" aria-label="{{ section.settings.titre | escape }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign nom = block.settings.fichier | strip
+        assign affiche = nom | append: '.webp' | asset_url
+        if block.settings.affiche != blank
+          assign affiche = block.settings.affiche | image_url: width: 720
+        elsif block.settings.video != blank
+          assign affiche = block.settings.video.preview_image | image_url: width: 720
+        endif
+      -%}
+      <li class="clip" {{ block.shopify_attributes }}>
+        <div class="clip__cadre">
+          <video muted loop playsinline preload="none" poster="{{ affiche }}" width="720" height="1280" aria-label="{{ block.settings.titre | escape }}">
+            {%- if block.settings.video != blank -%}
+              {%- for source in block.settings.video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}{%- endfor -%}
+            {%- elsif nom != blank -%}
+              <source src="{{ nom | append: '.mp4' | asset_url }}" type="video/mp4">
+            {%- endif -%}
+          </video>
+          <button class="clip__lecture" type="button" aria-label="Lire ou arrêter : {{ block.settings.titre | escape }}">{% render 'icone', nom: 'lecture' %}{% render 'icone', nom: 'pause' %}</button>
+          <button class="clip__son" type="button" aria-pressed="false">{% render 'icone', nom: 'muet' %}{% render 'icone', nom: 'son' %}<span class="cache">Son</span></button>
+          <span class="clip__fil" aria-hidden="true"><i></i></span>
+        </div>
+        <h3 class="clip__titre">{{ block.settings.titre | escape }}</h3>
+        {%- if block.settings.texte != blank -%}<p class="clip__texte">{{ block.settings.texte }}</p>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</t-videos>
+{% schema %}
+{
+  "name": "Carrousel de vidéos",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Six vidéos pour tout comprendre" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Quelques secondes chacune. Touchez le haut-parleur pour le son." }
+  ],
+  "blocks": [
+    { "type": "clip", "name": "Vidéo", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Titre de la vidéo" },
+      { "type": "inline_richtext", "id": "texte", "label": "Texte" },
+      { "type": "video", "id": "video", "label": "Votre vidéo verticale", "info": "Remplace celle du thème." },
+      { "type": "image_picker", "id": "affiche", "label": "Image d’attente" },
+      { "type": "text", "id": "fichier", "label": "Vidéo fournie avec le thème", "info": "De video-1 à video-6." }
+    ] }
+  ],
+  "presets": [{ "name": "Carrousel de vidéos", "blocks": [
+    { "type": "clip", "settings": { "titre": "Il tire, vous suivez", "fichier": "video-1" } },
+    { "type": "clip", "settings": { "titre": "Son prénom, sa couleur", "fichier": "video-2" } },
+    { "type": "clip", "settings": { "titre": "Perdu ? Un numéro suffit", "fichier": "video-3" } }
+  ] }]
+}
+{% endschema %}
