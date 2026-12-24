@@ -6,6 +6,7 @@
   const borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const pente = (t, a, b) => { const x = borne((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const racine = (window.Shopify?.routes?.root || '/');
+  const VISUELS = JSON.parse($('#visuels')?.textContent || '{}');
   const annonce = (t) => { const s = $('#statut'); if (s) { s.textContent = ''; setTimeout(() => (s.textContent = t), 60); } };
   const range = { lit: (c) => { try { return JSON.parse(sessionStorage.getItem(c)); } catch { return null; } }, ecrit: (c, v) => { try { sessionStorage.setItem(c, JSON.stringify(v)); } catch {} } };
   const prix = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: window.Shopify?.currency?.active || 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
@@ -38,7 +39,7 @@
     const c = etat.couleur, i = COULEURS.indexOf(c);
     if (i < 0) return;
     $$('img[data-colore]', zone).forEach((img) => {
-      const perso = (img.dataset.perso || '').split('|')[i], change = (s) => s.replace(/-(noir|orange|rouge|bleu|vert)(-s)?\.webp/g, `-${c}$2.webp`);
+      const perso = (img.dataset.perso || '').split('|')[i], change = (s) => s.replace(/\S*\/([a-z]+)-(?:noir|orange|rouge|bleu|vert)(-s)?\.webp\S*/g, (tout, type, petit = '') => VISUELS[`${type}-${c}${petit}`] || tout);
       const src = perso || change(img.dataset.origine || (img.dataset.origine = img.getAttribute('src')));
       if (img.getAttribute('src') === src) return;
       const srcset = perso ? '' : change(img.dataset.origines || (img.dataset.origines = img.srcset));
@@ -261,13 +262,14 @@
   const envoie = async (route, corps) => {
     const f = corps instanceof FormData;
     if (f) { corps.append('sections', 'cart-drawer'); corps.append('sections_url', location.pathname); }
-    const r = await fetch(racine + route, { method: 'POST', headers: { Accept: 'application/json', ...(f ? {} : { 'Content-Type': 'application/json' }) }, body: f ? corps : JSON.stringify({ ...corps, sections: 'cart-drawer', sections_url: location.pathname }) });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.description || j.message || 'Le panier n’a pas répondu. Réessayez.');
+    const panne = new Error('Le panier ne répond pas. Réessayez dans un instant.');
+    const r = await fetch(racine + route, { method: 'POST', headers: { Accept: 'application/json', ...(f ? {} : { 'Content-Type': 'application/json' }) }, body: f ? corps : JSON.stringify({ ...corps, sections: 'cart-drawer', sections_url: location.pathname }) }).catch(() => { throw panne; });
+    const j = await r.json().catch(() => { throw panne; });
+    if (!r.ok) throw j.description ? new Error(j.description) : panne;
     return j;
   };
   const actualise = async (sections) => {
-    if (sections?.['cart-drawer']) remplace(sections['cart-drawer'], $('t-panier [data-panier-corps]'));
+    remplace(sections?.['cart-drawer'] || await (await fetch(`${racine}?section_id=cart-drawer`)).text(), $('t-panier [data-panier-corps]'));
     if (document.body.matches('.page-cart')) remplace(await (await fetch(location.pathname)).text(), $('main [data-panier-corps]'));
   };
   const occupe = (zone, f) => { zone?.classList.add('charge'); return f().catch((e) => annonce(e.message)).finally(() => zone?.classList.remove('charge')); };

@@ -1,0 +1,6 @@
+{%- comment -%} Adresse exacte de chaque photo par couleur, lue par le script quand le client change de coloris. {%- endcomment -%}
+{%- liquid
+  assign types = 'harnais,face,chien,pack,laisse' | split: ','
+  assign teintes = 'noir,orange,rouge,bleu,vert' | split: ','
+-%}
+<script type="application/json" id="visuels">{ {%- for type in types -%}{%- assign rang = forloop.index -%}{%- for teinte in teintes -%}{%- assign nom = type | append: '-' | append: teinte -%}"{{ nom }}":{{ nom | append: '.webp' | asset_url | json }},"{{ nom }}-s":{{ nom | append: '-s.webp' | asset_url | json }}{%- unless rang == types.size and forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endfor -%} }</script>
