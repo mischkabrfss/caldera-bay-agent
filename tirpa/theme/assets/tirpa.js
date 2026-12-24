@@ -8,7 +8,7 @@
   const racine = (window.Shopify?.routes?.root || '/');
   const annonce = (t) => { const s = $('#statut'); if (s) { s.textContent = ''; setTimeout(() => (s.textContent = t), 60); } };
   const range = { lit: (c) => { try { return JSON.parse(sessionStorage.getItem(c)); } catch { return null; } }, ecrit: (c, v) => { try { sessionStorage.setItem(c, JSON.stringify(v)); } catch {} } };
-  const prix = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: window.Shopify?.currency?.active || 'EUR' });
+  const prix = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: window.Shopify?.currency?.active || 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
 
   /* Ce que le client a choisi, gardé d'une page à l'autre */
   const nettoie = (t) => t.replace(/[’`´]/g, "'").replace(/[^\p{L}\p{M}\p{N} '\-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
@@ -68,10 +68,11 @@
   });
 
   /* Erreurs de saisie */
+  const saisie = (groupe) => $('[data-option]:not([disabled]),[data-champ]:not([disabled])', groupe);
   const erreur = (groupe, texte) => {
     const p = $('[data-erreur]', groupe); if (!p) return;
     p.textContent = texte; p.hidden = false;
-    const champ = $('input', groupe); champ?.setAttribute('aria-invalid', 'true');
+    const champ = saisie(groupe); champ?.setAttribute('aria-invalid', 'true');
   };
   const efface = (c) => { const g = c.closest?.('[data-groupe]'), p = g && $('[data-erreur]', g); if (p) { p.hidden = true; $$('[aria-invalid]', g).forEach((x) => x.removeAttribute('aria-invalid')); } };
 
@@ -293,7 +294,7 @@
   customElements.define('t-produit', class extends HTMLElement {
     connectedCallback() {
       this.formulaire = $('form', this); if (!this.formulaire) return;
-      this.variantes = JSON.parse($('[data-variantes]', this).textContent);
+      this.formulaire.noValidate = true; this.variantes = JSON.parse($('[data-variantes]', this).textContent);
       this.radios = $$('[data-option]', this);
       const force = params.has('variant'), coche = (nom, f) => { const r = this.radios.find((x) => x.name === nom && f(x.value.toLowerCase())); if (r) r.checked = true; };
       if (force) { const r = this.radios.find((x) => x.dataset.champ === 'couleur' && x.checked); if (r && COULEURS.includes(r.value.toLowerCase())) etat.couleur = r.value.toLowerCase(); }
@@ -355,7 +356,7 @@
       if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (prenom && !prenom.value.trim()) { erreur(groupe('prenom'), 'Écrivez le texte de la plaque.'); manque.push(groupe('prenom')); }
       if (tel && !tel.disabled && tel.value.replace(/\D/g, '').length < 8) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }
-      if (manque.length) { const c = $('input:not([disabled])', manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: calme.matches ? 'auto' : 'smooth' }); return; }
+      if (manque.length) { const c = saisie(manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: calme.matches ? 'auto' : 'smooth' }); return; }
       const bouton = $('[data-ajouter]', this), souci = $('[data-erreur-panier]', this); if (bouton.getAttribute('aria-busy')) return;
       bouton.setAttribute('aria-busy', 'true'); souci.hidden = true;
       try { const j = await envoie('cart/add.js', new FormData(this.formulaire)); await actualise(j.sections); ouvre('panier'); annonce('Ajouté au panier.'); }

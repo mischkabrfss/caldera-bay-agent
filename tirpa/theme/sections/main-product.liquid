@@ -102,13 +102,13 @@
                   {%- endfor -%}
                 </div>
               {%- elsif cle == 'taille' -%}
-                <legend>{{ option.name }}</legend>
+                <legend>{{ option.name }} <span>(tour de poitrine en cm)</span></legend>
                 <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Trouver sa taille</button>
                 <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
                 <div class="tailles">
                   {%- for valeur in option.values -%}
                     {%- assign plage = '' -%}
-                    {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }} cm{%- endcapture -%}{%- endif -%}{%- endfor -%}
+                    {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
                     <label class="taille"><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
                   {%- endfor -%}
                 </div>

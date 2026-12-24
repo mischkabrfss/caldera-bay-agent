@@ -1,12 +1,14 @@
-{%- comment -%} Prix à la française : 34,90 €. @param centimes {%- endcomment -%}
+{%- comment -%} Prix à la française : 34,90 €. @param centimes {%- endcomment -%}
 {%- liquid
   if cart.currency.iso_code == 'EUR'
     assign unites = centimes | divided_by: 100
     assign reste = centimes | modulo: 100 | prepend: '00' | slice: -2, 2
     echo unites
-    echo ','
-    echo reste
-    echo ' €'
+    if reste != '00'
+      echo ','
+      echo reste
+    endif
+    echo ' €'
   else
     echo centimes | money
   endif

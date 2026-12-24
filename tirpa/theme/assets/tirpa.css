@@ -57,7 +57,7 @@ main:focus{outline:0}
 @media(hover:hover){.bouton:hover::before{border-color:var(--jaune);border-style:solid}.encre .bouton:hover::before,.barre-achat .bouton:hover::before,.bouton--clair:hover::before{border-color:var(--encre)}.lien:hover{text-decoration-thickness:3px}}
 
 /* Champs */
-.champ__libelle,.choix legend,.saisie label{display:block;font-weight:650;margin-bottom:8px}
+.champ__libelle,.choix legend,.saisie label,.aide__saisie label{display:block;font-weight:650;margin-bottom:8px}
 .champ__cadre{position:relative;display:block}
 .champ{display:block;width:100%;min-height:56px;padding:12px 16px;border:2px solid var(--encre);border-radius:12px;background:var(--blanc);color:var(--encre);font-size:1.0625rem}
 .champ::placeholder{color:#737c81;opacity:1}
@@ -198,7 +198,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .honnete{position:relative;padding-bottom:var(--bande);overflow:clip}
 .honnete__photo{background:#0c0f17}
 .honnete__photo img{width:100%}
-.honnete__cadre{margin-top:-14vw;position:relative}
+.honnete__cadre{margin-top:-5vw;position:relative}
 .honnete__texte{display:grid;gap:26px}
 .honnete h3{font:750 1.375rem/1.1 var(--titre);font-stretch:90%;margin-top:8px}
 .liste--oui .icone{color:var(--jaune)}
@@ -209,13 +209,16 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .tableau th,.tableau td{padding:17px 18px;border-bottom:1px solid var(--trait);vertical-align:top}
 .tableau thead th{font:750 1.0625rem/1.2 var(--titre);font-stretch:92%}
 .tableau tbody th{font-weight:650;color:var(--doux)}
-.tableau tr>:last-child{background:var(--jaune);color:var(--encre);font-weight:650}
-.tableau thead tr>:last-child{border-radius:14px 14px 0 0}
+.tableau tr>:nth-child(2){background:var(--jaune);color:var(--encre);font-weight:650}
+.tableau thead tr>:nth-child(2){border-radius:14px 14px 0 0}
 .tableau tbody tr:last-child>*{border-bottom:0}
-.tableau tbody tr:last-child>:last-child{border-radius:0 0 14px 14px}
+.tableau tbody tr:last-child>:nth-child(2){border-radius:0 0 14px 14px}
 .tableau--clair{margin-top:28px}
 .tableau--clair table{min-width:min(100%,460px)}
-.tableau--clair tr>:last-child{background:none;font-weight:400}
+.tableau--tailles td{white-space:nowrap}
+.tableau--tailles th,.tableau--tailles td{padding-inline:12px}
+.tableau--clair tr>:nth-child(2){background:none;font-weight:400}
+.tableau--clair thead tr>:nth-child(2){font-weight:750}
 
 /* Questions */
 .faq__grille{display:grid;gap:34px}
@@ -298,12 +301,13 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .formule-choix input:focus-visible+span,.taille input:focus-visible+span{outline:3px solid var(--foyer);outline-offset:3px}
 @media(hover:hover){.formule-choix:hover>span,.taille:hover>span{border-color:var(--encre)}}
 .choix{position:relative}
-.choix__aide{position:absolute;right:0;top:-10px}
+.choix__aide{margin:-8px 0 6px}
 .choix__aide .icone{width:22px}
 .aide{background:var(--gris);border-radius:var(--rayon);padding:20px;display:grid;gap:14px;font-size:1rem}
 .aide__volet .aide{margin-bottom:14px}
 .aide__dessin{width:min(190px,60%);height:auto}
 .aide__chien{fill:var(--blanc);stroke:var(--encre);stroke-width:3;stroke-linejoin:round}
+.aide__queue{fill:none;stroke:var(--encre);stroke-width:3;stroke-linecap:round}
 .aide__metre{fill:none;stroke:var(--orange);stroke-width:6;stroke-linecap:round}
 .aide__metre--loin{stroke-dasharray:3 9;stroke-width:4}
 .aide__saisie{max-width:220px}
@@ -354,7 +358,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .ligne__pack{grid-column:1/-1;background:var(--jaune);border-radius:12px;padding:16px;display:grid;gap:12px;font-size:1rem;line-height:1.4}
 .ligne__pack-saisie{display:flex;flex-wrap:wrap;gap:8px}
 .ligne__pack-saisie .champ{flex:1 1 150px;min-height:50px}
-.ligne__pack-saisie .bouton{min-height:50px;padding-block:10px}
+.ligne__pack-saisie .bouton{flex:1 1 auto;min-height:50px;padding-block:10px}
 .total{display:grid;gap:10px}
 .total__ligne{display:flex;justify-content:space-between;gap:16px}
 .total__ligne--grand{font-size:1.25rem}
@@ -398,6 +402,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .perdu,.attente{overflow:clip;min-height:calc(100svh - 104px);display:grid}
 .perdu__cadre,.attente__cadre{padding-top:clamp(44px,7vw,90px);display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}
 .perdu .chapeau,.attente .chapeau{color:inherit;margin-top:0}
+.perdu .chapeau{max-width:30ch}
 .perdu__liens{display:flex;flex-wrap:wrap;gap:12px}
 .perdu__chien{width:min(100%,680px);margin-left:auto}
 .attente__acces summary{cursor:pointer;padding-block:12px;text-decoration:underline;width:fit-content}
