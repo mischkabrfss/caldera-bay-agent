@@ -121,7 +121,7 @@
                 </div>
               {%- else -%}
                 <legend>{{ option.name }}</legend>
-                <div class="tailles">
+                <div class="tailles tailles--libre">
                   {%- for valeur in option.values -%}
                     <label class="taille"><input type="radio" name="option-{{ position }}" value="{{ valeur | escape }}" data-option="{{ position }}" {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong></span></label>
                   {%- endfor -%}

@@ -3,7 +3,7 @@
 | Fichier | À quoi il sert |
 | --- | --- |
 | `tirpa-theme.zip` | le thème complet, à importer dans Shopify |
-| `tirpa-produits.csv` | les 3 produits et leurs 66 variantes |
+| `tirpa-produits.csv` | les 3 produits et leurs 56 variantes |
 | `videos/` | les 6 vidéos verticales pour TikTok, Reels et Shorts |
 | `images-produits/` | les images d'aperçu utilisées par le fichier produits |
 | `theme/` | les sources du thème (repères de design dans `DESIGN.md`) |

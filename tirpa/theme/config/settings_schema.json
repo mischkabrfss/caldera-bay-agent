@@ -130,7 +130,7 @@
         "type": "textarea",
         "id": "tailles",
         "label": "Une taille par ligne : nom | tour mini | tour maxi | poids",
-        "default": "XS | 36 | 50 | 3,5 à 7,5 kg\nS | 50 | 60 | 7 à 13 kg\nM | 55 | 65 | 12 à 23 kg\nL | 65 | 80 | 23 à 29 kg\nXL | 70 | 90 | 28 à 40 kg\nXXL | 90 | 120 | 40 kg et plus",
+        "default": "XS | 38 | 46 | 4 à 6 kg\nS | 44 | 55 | 5 à 11 kg\nM | 55 | 67 | 10 à 20 kg\nL | 67 | 84 | 21 à 30 kg\nXL | 80 | 107 | 32 à 40 kg",
         "info": "Tour de poitrine en centimètres. Les noms doivent être ceux des variantes du produit."
       }
     ]
