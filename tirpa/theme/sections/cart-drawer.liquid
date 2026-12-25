@@ -4,7 +4,7 @@
     <div class="panier" data-panier-corps data-nombre="{{ cart.item_count }}">
       {%- if cart.item_count > 0 -%}
         <form class="panier__formulaire" action="{{ routes.cart_url }}" method="post">
-          <div class="panier__lignes">{% render 'panier-lignes' %}</div>
+          <div class="panier__lignes">{% render 'panier-paliers' %}{% render 'panier-lignes' %}{% render 'panier-suite' %}</div>
           {% render 'panier-total' %}
         </form>
       {%- else -%}

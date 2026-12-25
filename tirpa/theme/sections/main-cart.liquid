@@ -1,16 +1,16 @@
-<section class="page interieur">
+<section class="sur-clair"><div class="page interieur">
   <h1 class="titre">Votre panier</h1>
   <div data-panier-corps data-nombre="{{ cart.item_count }}">
     {%- if cart.item_count > 0 -%}
       <form class="panier-page" action="{{ routes.cart_url }}" method="post">
-        <div>{% render 'panier-lignes' %}<noscript><button class="bouton bouton--clair" type="submit" name="update">Actualiser</button></noscript></div>
+        <div>{% render 'panier-paliers' %}{% render 'panier-lignes' %}{% render 'panier-suite' %}<noscript><button class="bouton bouton--clair" type="submit" name="update">Actualiser</button></noscript></div>
         <div class="panier-page__total">{% render 'panier-total' %}{%- if additional_checkout_buttons -%}<div class="express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}</div>
       </form>
     {%- else -%}
       {% render 'panier-vide' %}
     {%- endif -%}
   </div>
-</section>
+</div></section>
 {% schema %}
 { "name": "Panier", "settings": [] }
 {% endschema %}

@@ -10,14 +10,20 @@
     {%- endfor -%}
   {%- else -%}
     <li><a href="{{ lien_harnais }}" {% if harnais.url != blank and product.handle == harnais.handle %}aria-current="page"{% endif %}>Le harnais</a></li>
-    <li><a href="{{ accueil }}#attache">Comment ça marche</a></li>
+    <li><a href="{{ accueil }}#meute">Les couleurs</a></li>
+    <li><a href="{{ accueil }}#formules">Les offres</a></li>
     <li><a href="{% render 'lien-page', page: 'guide-des-tailles' %}" {% if template.suffix == 'guide-des-tailles' or page.handle == 'guide-des-tailles' %}aria-current="page"{% endif %}>Les tailles</a></li>
     <li><a href="{{ accueil }}#questions">Questions</a></li>
     <li><a href="{% render 'lien-page', page: 'contact' %}" {% if template.suffix == 'contact' or page.handle == 'contact' %}aria-current="page"{% endif %}>Nous écrire</a></li>
   {%- endif -%}
 {%- endcapture -%}
+{%- capture offre -%}{% render 'offre-du-moment' %}{%- endcapture -%}
+{%- assign o = offre | strip | split: '|' -%}
+{%- if o.size > 9 -%}
+  <a class="annonce" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ o[2] | escape }}" data-montant="{{ o[3] }}" data-des="{{ o[4] }}" data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’au {{ o[8] }} : <b>−{{ o[3] | escape }} €</b> dès {{ o[4] | escape }} € avec</span> <b class="nom">{{ o[2] | escape }}</b></a>
+{%- endif -%}
 {%- if section.settings.annonce != blank -%}
-  <aside class="annonce" aria-label="Livraison et retour">{{ section.settings.annonce | escape }}</aside>
+  <aside class="annonce" aria-label="Livraison et retour" {% if o.size > 9 %}hidden data-hors-offre{% endif %}>{{ section.settings.annonce | escape }}</aside>
 {%- endif -%}
 <header class="entete">
   <div class="entete__barre">
@@ -36,12 +42,13 @@
 <dialog class="volet volet--gauche" id="menu" aria-label="Menu">
   <div class="volet__tete"><span class="logo">Tirpa.</span><button class="outil" type="button" data-ferme>{% render 'icone', nom: 'fermer' %}<span class="cache">Fermer</span></button></div>
   <nav aria-label="Menu mobile"><ul class="volet__liens" role="list">{{ liens }}<li><a href="{{ routes.search_url }}">Rechercher</a></li></ul></nav>
+  <t-chien class="volet__chien" pose="balade" race="ruby" data-gens="fille" data-bonnet></t-chien>
 </dialog>
 {% schema %}
 {
   "name": "En-tête",
   "settings": [
-    { "type": "text", "id": "annonce", "label": "Bandeau du haut", "default": "Livraison comprise en France · Retour 14 jours" },
+    { "type": "text", "id": "annonce", "label": "Bandeau du haut", "default": "Livraison comprise · 14 jours pour changer d’avis", "info": "Quand une offre du calendrier est en cours, elle prend sa place toute seule." },
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "Laissez vide pour garder le menu du thème, déjà réglé." }
   ]
 }

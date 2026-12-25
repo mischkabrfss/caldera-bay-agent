@@ -1,14 +1,25 @@
-{%- comment -%} Trouver la taille à partir du tour de poitrine. @param id {%- endcomment -%}
+{%- comment -%} Trouver la taille, par la race ou au mètre ruban. @param id ; @param lien : page du harnais, vide sur sa fiche {%- endcomment -%}
 {%- assign lignes = settings.tailles | newline_to_br | split: '<br />' -%}
+{%- assign races = settings.races | newline_to_br | split: '<br />' -%}
 <div class="aide" data-aide data-tailles="{%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- if t.size > 2 -%}{{ t[0] | strip | escape }}:{{ t[1] | strip }}:{{ t[2] | strip }};{%- endif -%}{%- endfor -%}">
-  <svg class="aide__dessin" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-    <path d="M33 68C16 60 8 42 17 24" class="aide__queue"/><path d="M30 66C60 52 120 54 146 58 158 46 170 34 186 32L190 18 202 30 224 40C230 44 226 54 214 55L198 58C190 74 186 84 184 96L186 138H172L166 104C140 112 100 112 76 106L64 138H50L52 104C36 98 28 84 30 66Z" class="aide__chien"/>
-    <path d="M142 58C152 74 152 94 142 109" class="aide__metre"/><path d="M142 58C133 74 133 94 142 109" class="aide__metre aide__metre--loin"/>
-  </svg>
-  <p>Passez un mètre ruban autour de sa poitrine, juste derrière les pattes avant, sans serrer.</p>
-  <div class="aide__saisie">
-    <label for="{{ id }}">Tour de poitrine</label>
+  <div class="aide__mode">
+    <label class="champ__libelle" for="{{ id }}-race">Vous connaissez sa race ?</label>
+    <input class="champ" id="{{ id }}-race" type="text" list="{{ id }}-races" placeholder="Beagle, cocker, berger…" autocomplete="off" spellcheck="false" data-race>
+    <datalist id="{{ id }}-races">{%- for ligne in races -%}{%- assign t = ligne | strip | split: '|' -%}{%- if t.size > 1 -%}<option value="{{ t[0] | strip | escape }}" data-taille="{{ t[1] | strip | escape }}"></option>{%- endif -%}{%- endfor -%}</datalist>
+  </div>
+  <div class="aide__mode">
+    <label class="champ__libelle" for="{{ id }}">Encore mieux : son tour de poitrine</label>
     <span class="champ__cadre"><input class="champ" id="{{ id }}" type="number" inputmode="decimal" min="20" max="140" step="0.5" placeholder="62" data-tour><span class="champ__compte">cm</span></span>
+    <svg class="aide__dessin" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+      <path d="M33 68C16 60 8 42 17 24" class="aide__queue"/><path d="M30 66C60 52 120 54 146 58 158 46 170 34 186 32L190 18 202 30 224 40C230 44 226 54 214 55L198 58C190 74 186 84 184 96L186 138H172L166 104C140 112 100 112 76 106L64 138H50L52 104C36 98 28 84 30 66Z" class="aide__chien"/>
+      <path d="M142 58C152 74 152 94 142 109" class="aide__metre"/><path d="M142 58C133 74 133 94 142 109" class="aide__metre aide__metre--loin"/>
+    </svg>
+    <p>Un mètre ruban, juste derrière les pattes avant, sans serrer.</p>
   </div>
   <p class="aide__reponse" role="status" data-reponse></p>
+  {%- if lien != blank -%}
+    <a class="bouton aide__suite" href="{{ lien }}" data-suite data-lien="{{ lien }}">Créer son harnais</a>
+  {%- else -%}
+    <button class="bouton aide__suite" type="button" data-suite hidden>Choisir cette taille</button>
+  {%- endif -%}
 </div>

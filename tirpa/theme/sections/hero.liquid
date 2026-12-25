@@ -2,8 +2,17 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien = harnais.url | default: routes.all_products_collection_url
   assign prix = harnais.price_min | default: 3490
+  assign neige = false
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  if offre contains '|neige|'
+    assign neige = true
+  endif
 -%}
-<t-hero class="hero jaune">
+<t-hero class="hero">
+  {% render 'paysage', gens: true, neige: neige %}
+  {% render 'fige' %}
   <div class="page hero__cadre">
     <h1 class="hero__titre">
       <span class="hero__tire"><span data-tire>{{ section.settings.titre_1 | escape }}</span></span>
@@ -12,20 +21,19 @@
     <svg class="laisse laisse--tendue" aria-hidden="true" focusable="false"><path/><path/></svg>
     <div class="hero__scene">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1300, 1800', sizes: '(min-width: 990px) 58vw, 112vw', fetchpriority: 'high' }}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1300, 1800', sizes: '(min-width: 990px) 58vw, 106vw', fetchpriority: 'high' }}
       {%- else -%}
-        {% render 'vue', type: 'chien', sizes: '(min-width: 990px) 58vw, 112vw', priorite: true %}
+        {% render 'vue', type: 'chien', sizes: '(min-width: 990px) 58vw, 106vw', priorite: true %}
       {%- endif -%}
     </div>
     <svg class="laisse laisse--souple" aria-hidden="true" focusable="false"><path/><path/><circle r="0"/></svg>
-    <div class="hero__texte">
+    <form class="hero__carte feutre" action="{{ lien }}" method="get">
       <p class="hero__sous">{{ section.settings.texte }}</p>
-      <form class="demande" action="{{ lien }}" method="get">
-        <div class="demande__champ">{% render 'champ-prenom', id: 'prenom-hero', libelle: section.settings.libelle %}</div>
-        <button class="bouton" type="submit">{{ section.settings.bouton | escape }}</button>
-      </form>
-      <p class="hero__prix"><strong>{% render 'prix', centimes: prix %}</strong>, {{ section.settings.note | escape }}</p>
-    </div>
+      <div>{% render 'champ-prenom', id: 'prenom-hero', libelle: section.settings.libelle %}</div>
+      <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur' %}</fieldset>
+      <button class="bouton" type="submit"><span>{{ section.settings.bouton | escape }}</span><span>{% render 'prix', centimes: prix %}</span></button>
+      <p class="hero__note">{{ section.settings.note | escape }}</p>
+    </form>
   </div>
 </t-hero>
 {% schema %}
@@ -34,10 +42,10 @@
   "settings": [
     { "type": "text", "id": "titre_1", "label": "Titre, ligne qui s’étire", "default": "Il tire ?" },
     { "type": "text", "id": "titre_2", "label": "Titre, réponse", "default": "Tirpa." },
-    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le harnais anti-traction qui porte son prénom. Laisse accrochée sur le poitrail : quand il tire, il pivote vers vous." },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le harnais qui le fait pivoter vers vous quand il tire. Avec son prénom dessus." },
     { "type": "text", "id": "libelle", "label": "Question au-dessus du champ", "default": "Comment s’appelle votre chien ?" },
     { "type": "text", "id": "bouton", "label": "Bouton", "default": "Créer son harnais" },
-    { "type": "text", "id": "note", "label": "Après le prix", "default": "livraison comprise en France" },
+    { "type": "text", "id": "note", "label": "Sous le bouton", "default": "Livraison comprise en France. 14 jours pour changer d’avis." },
     { "type": "image_picker", "id": "image", "label": "Autre photo de chien", "info": "Fond transparent. Le prénom en direct n’apparaît que sur la photo du thème." }
   ],
   "presets": [{ "name": "Haut de page" }]

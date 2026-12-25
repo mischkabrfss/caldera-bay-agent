@@ -44,6 +44,13 @@
       ],
       "settings": {}
     },
+    "meute": {
+      "type": "meute",
+      "settings": {
+        "titre": "La meute vous attend",
+        "texte": "Touchez une couleur pour la voir portée."
+      }
+    },
     "attache": {
       "type": "attache",
       "settings": {}
@@ -54,49 +61,66 @@
         "clip1": {
           "type": "clip",
           "settings": {
-            "titre": "Il tire, vous suivez",
-            "texte": "Pourquoi un harnais classique ne change rien.",
+            "titre": "Il tire ?",
+            "texte": "Un anneau devant, et il revient vers vous.",
             "fichier": "video-1"
           }
         },
         "clip2": {
           "type": "clip",
           "settings": {
-            "titre": "Son prénom, sa couleur",
-            "texte": "Cinq coloris, douze lettres.",
+            "titre": "Six prénoms, six couleurs",
+            "texte": "Le sien est le septième.",
             "fichier": "video-2"
           }
         },
         "clip3": {
           "type": "clip",
           "settings": {
-            "titre": "Perdu ? Un numéro suffit",
-            "texte": "La deuxième plaque, même la nuit.",
-            "fichier": "video-3"
+            "titre": "Lui aussi a été sage",
+            "texte": "Le cadeau qu’il n’a pas demandé.",
+            "fichier": "video-8",
+            "saison": true
           }
         },
         "clip4": {
           "type": "clip",
           "settings": {
-            "titre": "Dos ou poitrail ?",
-            "texte": "Le même chien, deux résultats.",
-            "fichier": "video-4"
+            "titre": "Perdu, retrouvé",
+            "texte": "Un numéro sur la plaque, un coup de fil.",
+            "fichier": "video-3"
           }
         },
         "clip5": {
           "type": "clip",
           "settings": {
-            "titre": "La bonne taille en 30 secondes",
-            "texte": "Un mètre ruban suffit.",
+            "titre": "Quelle taille ?",
+            "texte": "Un mètre ruban, trente secondes.",
             "fichier": "video-5"
           }
         },
         "clip6": {
           "type": "clip",
           "settings": {
-            "titre": "Du XS au XL",
-            "texte": "Le même harnais pour toute la bande.",
+            "titre": "Ding dong !",
+            "texte": "Ce qu’il y a dans le Pack Balade.",
             "fichier": "video-6"
+          }
+        },
+        "clip7": {
+          "type": "clip",
+          "settings": {
+            "titre": "La nuit, il brille",
+            "texte": "Le liseré renvoie la lumière des phares.",
+            "fichier": "video-4"
+          }
+        },
+        "clip8": {
+          "type": "clip",
+          "settings": {
+            "titre": "Trois gestes",
+            "texte": "La tête, la boucle, dehors.",
+            "fichier": "video-7"
           }
         }
       },
@@ -106,7 +130,9 @@
         "clip3",
         "clip4",
         "clip5",
-        "clip6"
+        "clip6",
+        "clip7",
+        "clip8"
       ],
       "settings": {}
     },
@@ -233,6 +259,7 @@
   },
   "order": [
     "produit",
+    "meute",
     "attache",
     "videos",
     "honnete",

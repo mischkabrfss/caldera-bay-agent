@@ -1,4 +1,4 @@
-{%- comment -%} Champ du prénom, relié à toutes les plaques de la page. @param id ; @param nom ; @param libelle ; @param form ; @param obligatoire {%- endcomment -%}
+{%- comment -%} Champ du prénom, relié à toutes les plaques de la page. @param id ; @param nom ; @param libelle ; @param form ; @param obligatoire {%- endcomment -%}
 <label class="champ__libelle" for="{{ id }}">{{ libelle | escape }}</label>
 <span class="champ__cadre">
   <input class="champ champ--prenom" id="{{ id }}" name="{{ nom | default: 'prenom' }}" type="text" maxlength="12" placeholder="Nala" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" data-champ="prenom" aria-describedby="{{ id }}-compte" {% if obligatoire %}required{% endif %} {% if form %}form="{{ form }}"{% endif %}>

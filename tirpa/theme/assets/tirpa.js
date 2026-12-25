@@ -1,24 +1,50 @@
-/* Tirpa. Un seul script : prénom en direct, couleurs, laisse, vidéos, fiche produit, panier. */
+/* Tirpa. Un seul script : prénom en direct, couleurs, laisse, carrousels, tailles, offres, fiche produit, panier. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const COULEURS = ['noir', 'orange', 'rouge', 'bleu', 'vert'];
-  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const COULEURS = ['orange', 'noir', 'rouge', 'rose', 'turquoise', 'kaki'];
+  const page = document.documentElement, calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const Chien = window.Chien || { actualise() {}, reprend() {} };
+  const immobile = () => calme.matches || 'fige' in page.dataset;
+  const attends = (ms) => new Promise((r) => setTimeout(r, ms));
   const borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const pente = (t, a, b) => { const x = borne((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const racine = (window.Shopify?.routes?.root || '/');
   const VISUELS = JSON.parse($('#visuels')?.textContent || '{}');
-  const annonce = (t) => { const s = $('#statut'); if (s) { s.textContent = ''; setTimeout(() => (s.textContent = t), 60); } };
   const range = { lit: (c) => { try { return JSON.parse(sessionStorage.getItem(c)); } catch { return null; } }, ecrit: (c, v) => { try { sessionStorage.setItem(c, JSON.stringify(v)); } catch {} } };
   const prix = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: window.Shopify?.currency?.active || 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
+  const insecable = (t) => t.replace(/ (?=[:;?!€»])/g, '\u00a0');
+  const jourParis = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date());
+
+  /* Messages : lus par les lecteurs d'écran, et affichés quand ils comptent pour tous */
+  const annonce = (texte, visible) => {
+    texte = insecable(texte);
+    const hote = $('dialog[open]') || document.body;
+    let s = $(':scope > [role=status]', hote);
+    if (!s) { s = document.createElement('div'); s.className = 'cache'; s.setAttribute('role', 'status'); hote.append(s); }
+    s.textContent = ''; setTimeout(() => (s.textContent = texte), 60);
+    if (!visible) return;
+    $$('.mot').forEach((x) => x.remove());
+    const m = document.createElement('p'); m.className = 'mot'; m.setAttribute('aria-hidden', 'true'); m.textContent = texte; hote.append(m); setTimeout(() => m.remove(), 5200);
+  };
+  const fete = () => {
+    if (immobile()) return;
+    const z = document.createElement('div'), C = ['var(--harnais)', 'var(--monde)', 'var(--encre)', 'var(--creme)'], a = (min, max) => min + Math.random() * (max - min);
+    z.className = 'fete'; z.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 44; i++) { const e = document.createElement('i'); e.style.cssText = `--x:${a(0, 100)}%;--c:${C[i % 4]};--d:${a(-120, 120)}px;--t:${a(1.5, 2.8)}s;--r:${a(-700, 700)}deg;animation-delay:${a(0, .4)}s`; z.append(e); }
+    ($('dialog[open]') || document.body).append(z); setTimeout(() => z.remove(), 3400);
+  };
 
   /* Ce que le client a choisi, gardé d'une page à l'autre */
   const nettoie = (t) => t.replace(/[’`´]/g, "'").replace(/[^\p{L}\p{M}\p{N} '\-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
   const nettoieTel = (t) => t.replace(/[^\d+ .]/g, '').slice(0, 17);
   const params = new URLSearchParams(location.search);
-  const etat = Object.assign({ prenom: '', couleur: 'orange', formule: '', tel: '' }, range.lit('tirpa'));
+  const etat = Object.assign({ prenom: '', couleur: 'orange', formule: '', tel: '', taille: '', code: '', des: 0 }, range.lit('tirpa'));
   if (params.get('prenom')) etat.prenom = nettoie(params.get('prenom')).trim();
   if (COULEURS.includes((params.get('couleur') || '').toLowerCase())) etat.couleur = params.get('couleur').toLowerCase();
+  if (!COULEURS.includes(etat.couleur)) etat.couleur = 'orange';
   if (params.get('formule')) etat.formule = params.get('formule').toLowerCase().includes('pack') ? 'pack' : 'harnais';
+  if (params.get('taille')) etat.taille = params.get('taille').toUpperCase().slice(0, 4);
+  const garde = () => range.ecrit('tirpa', etat);
 
   const ajuste = (t) => {
     const base = +t.dataset.base, max = +t.dataset.max;
@@ -28,32 +54,55 @@
   };
   const ecrit = (t, texte) => { if (t.textContent !== texte) t.textContent = texte; ajuste(t); };
   const peintTextes = (zone = document) => {
-    $$('[data-plaque]', zone).forEach((t) => ecrit(t, t.dataset.plaque === 'prenom' ? etat.prenom.trim() || 'NALA' : t.dataset.plaque === 'tel' ? etat.tel || '06 39 98 12 34' : t.textContent));
+    const nom = etat.prenom.trim() || 'NALA';
+    $$('[data-plaque]', zone).forEach((t) => ecrit(t, t.dataset.plaque === 'prenom' ? nom : t.dataset.plaque === 'tel' ? etat.tel || '06 39 98 12 34' : t.textContent));
+    $$('[data-prenom]', zone).forEach((x) => { if (x.textContent !== nom) x.textContent = nom; });
+    if (Chien.prenom !== nom) { Chien.prenom = nom; Chien.actualise(); }
     $$('[data-champ=prenom]', zone).forEach((c) => {
       if (c !== document.activeElement && c.value !== etat.prenom) c.value = etat.prenom;
       const n = c.parentNode.querySelector('[data-compte]'); if (n) n.textContent = c.value.length;
     });
     $$('[data-champ=tel]', zone).forEach((c) => { if (c !== document.activeElement && c.value !== etat.tel) c.value = etat.tel; });
   };
-  const peintCouleur = (zone = document) => {
-    const c = etat.couleur, i = COULEURS.indexOf(c);
-    if (i < 0) return;
+
+  /* La couleur du harnais habille toute la page */
+  const adresses = (img, c) => {
+    const perso = (img.dataset.perso || '').split('|')[COULEURS.indexOf(c)];
+    const change = (s) => s.replace(/\S*\/([a-z-]+\d?)-(?:orange|noir|rouge|rose|turquoise|kaki)(-s)?\.webp\S*/g, (tout, type, petit = '') => VISUELS[`${type}-${c}${petit}`] || tout);
+    return perso ? [perso, ''] : [change(img.dataset.origine ||= img.getAttribute('src')), change(img.dataset.origines ||= img.srcset)];
+  };
+  const precharge = (img, c) => { const [src, srcset] = adresses(img, c), n = new Image(); n.sizes = img.sizes; n.srcset = srcset; n.src = src; return n.decode().catch(() => {}); };
+  const coche = (zone = document) => $$('[data-champ=couleur]', zone).forEach((r) => {
+    r.checked = r.value.toLowerCase() === etat.couleur;
+    if (r.checked) { const n = r.closest('fieldset')?.querySelector('[data-couleur-nom]'); if (n) n.textContent = r.value; }
+  });
+  const peintCouleur = (zone = document, direct) => {
+    const c = etat.couleur;
+    if (zone === document) {
+      page.dataset.monde = c; Chien.couleur = c; Chien.actualise();
+      $('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(page).getPropertyValue('--monde').trim());
+      $$('[data-serie]').forEach((s) => (s.hidden = s.dataset.serie !== c)); $$('t-meute').forEach((m) => m.reprend?.());
+    }
+    coche(zone);
     $$('img[data-colore]', zone).forEach((img) => {
-      const perso = (img.dataset.perso || '').split('|')[i], change = (s) => s.replace(/\S*\/([a-z]+)-(?:noir|orange|rouge|bleu|vert)(-s)?\.webp\S*/g, (tout, type, petit = '') => VISUELS[`${type}-${c}${petit}`] || tout);
-      const src = perso || change(img.dataset.origine || (img.dataset.origine = img.getAttribute('src')));
+      const [src, srcset] = adresses(img, c);
       if (img.getAttribute('src') === src) return;
-      const srcset = perso ? '' : change(img.dataset.origines || (img.dataset.origines = img.srcset));
       const pose = () => { if (etat.couleur === c) { img.srcset = srcset; img.src = src; } };
-      if (!img.complete || !img.currentSrc) return pose();
-      const suivante = new Image(); suivante.sizes = img.sizes; suivante.srcset = srcset; suivante.src = src;
-      suivante.decode().then(pose, pose);
-    });
-    $$('[data-champ=couleur]', zone).forEach((r) => {
-      r.checked = r.value.toLowerCase() === c;
-      if (r.checked) { const n = r.closest('fieldset')?.querySelector('[data-couleur-nom]'); if (n) n.textContent = r.value; }
+      if (direct || !img.complete || !img.currentSrc) pose(); else precharge(img, c).then(pose);
     });
   };
-  const garde = () => range.ecrit('tirpa', etat);
+  const visible = (x) => { const r = x.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  const changeMonde = async (depuis) => {
+    const c = etat.couleur; coche(); garde(); document.dispatchEvent(new Event('tirpa:couleur'));
+    if (!document.startViewTransition || immobile()) return peintCouleur();
+    const vues = $$('img[data-colore]').filter(visible);
+    await Promise.race([Promise.all(vues.map((i) => precharge(i, c))), attends(380)]);
+    if (etat.couleur !== c) return;
+    const b = (depuis.closest('label') || depuis).getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const passage = document.startViewTransition(() => { peintCouleur(document, true); return Promise.race([Promise.all(vues.map((i) => i.decode().catch(() => {}))), attends(160)]); });
+    passage.ready.then(() => page.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 720, easing: 'cubic-bezier(.4,.1,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  };
 
   document.addEventListener('input', (e) => {
     const c = e.target, type = c.dataset?.champ;
@@ -63,33 +112,58 @@
       etat.prenom = v; $('t-hero')?.arrete(); peintTextes(); garde(); efface(c);
     } else if (type === 'tel') { const v = nettoieTel(c.value); if (v !== c.value) c.value = v; etat.tel = v.trim(); peintTextes(); garde(); efface(c); }
     else if (c.matches?.('[data-tour]')) trouve(c);
+    else if (c.matches?.('[data-race]')) race(c);
   });
-  document.addEventListener('change', (e) => {
-    if (e.target.dataset?.champ === 'couleur') { etat.couleur = e.target.value.toLowerCase(); peintCouleur(); garde(); }
-  });
+  document.addEventListener('change', (e) => { if (e.target.dataset?.champ === 'couleur') { etat.couleur = e.target.value.toLowerCase(); changeMonde(e.target); } });
+
+  /* Arrêter ou relancer tout ce qui bouge */
+  const fige = (oui) => {
+    page.toggleAttribute('data-fige', oui); range.ecrit('tirpa-fige', oui);
+    const texte = oui ? 'Relancer les animations' : 'Arrêter les animations';
+    $$('[data-fige-bouton]').forEach((b) => { ($('.cache', b) || b).textContent = texte; if (b.title) b.title = texte; });
+    if (!oui) Chien.reprend();
+    document.dispatchEvent(new Event('tirpa:fige'));
+  };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-fige-bouton]')) fige(!('fige' in page.dataset)); });
 
   /* Erreurs de saisie */
   const saisie = (groupe) => $('[data-option]:not([disabled]),[data-champ]:not([disabled])', groupe);
   const erreur = (groupe, texte) => {
     const p = $('[data-erreur]', groupe); if (!p) return;
-    p.textContent = texte; p.hidden = false;
+    p.textContent = insecable(texte); p.hidden = false;
     const champ = saisie(groupe); champ?.setAttribute('aria-invalid', 'true');
   };
   const efface = (c) => { const g = c.closest?.('[data-groupe]'), p = g && $('[data-erreur]', g); if (p) { p.hidden = true; $$('[aria-invalid]', g).forEach((x) => x.removeAttribute('aria-invalid')); } };
 
-  /* Trouver la taille */
+  /* Trouver la taille : la race donne un ordre de grandeur, le mètre ruban décide */
+  const lesTailles = (aide) => aide.dataset.tailles.split(';').filter(Boolean).map((l) => { const [nom, a, b] = l.split(':'); return { nom, a: +a, b: +b }; });
+  const simple = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const prendsTaille = (nom) => { const r = $$('input[name=option-taille]').find((x) => x.value === nom && !x.disabled); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const conseille = (aide, texte, noms = [], mesure) => {
+    const s = $('[data-suite]', aide), n = noms.length === 1 ? noms[0] : '';
+    $('[data-reponse]', aide).textContent = insecable(texte);
+    $$('[data-taille-de]').forEach((x) => x.classList.toggle('choisi', noms.includes(x.dataset.tailleDe)));
+    if (s.dataset.lien) { s.href = s.dataset.lien + (n ? `?taille=${encodeURIComponent(n)}` : ''); s.textContent = n ? `Créer son harnais en ${n}` : 'Créer son harnais'; }
+    else { s.hidden = !n || mesure; s.textContent = `Prendre le ${n}`; s.dataset.taille = n; }
+  };
+  const race = (champ) => {
+    const aide = champ.closest('[data-aide]'), T = lesTailles(aide), o = $$('option', $('datalist', aide)).find((x) => simple(x.value) === simple(champ.value));
+    if (!o) return conseille(aide, '');
+    const noms = o.dataset.taille.split(' ou ').map((x) => x.trim()).filter((x) => T.some((t) => t.nom === x));
+    if (!noms.length) return conseille(aide, `${o.value} : souvent trop petit pour ce modèle. Mesurez-le, notre ${T[0].nom} commence à ${T[0].a} cm.`);
+    conseille(aide, `${o.value} : souvent en ${noms.join(' ou ')}. Son tour de poitrine tranche, mesurez-le.`, noms);
+  };
   const trouve = (champ) => {
-    const aide = champ.closest('[data-aide]'), sortie = $('[data-reponse]', aide), n = parseFloat(champ.value.replace(',', '.'));
-    if (!(n >= 20)) { sortie.textContent = ''; return; }
-    const T = aide.dataset.tailles.split(';').filter(Boolean).map((l) => { const [nom, a, b] = l.split(':'); return { nom, a: +a, b: +b }; });
-    if (n < T[0].a) { sortie.textContent = `Trop petit pour ce modèle : notre ${T[0].nom} commence à ${T[0].a} cm.`; return; }
-    if (n > T.at(-1).b) { sortie.textContent = `Trop grand pour ce modèle : notre ${T.at(-1).nom} s’arrête à ${T.at(-1).b} cm.`; return; }
+    const aide = champ.closest('[data-aide]'), n = parseFloat(champ.value.replace(',', '.')), T = lesTailles(aide);
+    if (!(n >= 20)) return conseille(aide, '');
+    if (n < T[0].a) return conseille(aide, `Trop petit pour ce modèle : notre ${T[0].nom} commence à ${T[0].a} cm.`);
+    if (n > T.at(-1).b) return conseille(aide, `Trop grand pour ce modèle : notre ${T.at(-1).nom} s’arrête à ${T.at(-1).b} cm.`);
     const ok = T.filter((t) => n >= t.a && n <= t.b), marge = (t) => Math.min(n - t.a, t.b - n);
     const t = ok.length ? ok.reduce((m, x) => (marge(x) >= marge(m) ? x : m)) : T.find((x) => x.a > n);
-    sortie.textContent = `Prenez la taille ${t.nom}, de ${t.a} à ${t.b} cm.`;
-    const radio = $$('input[name=option-taille]').find((r) => r.value === t.nom && !r.disabled);
-    if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+    conseille(aide, `Prenez la taille ${t.nom}, de ${t.a} à ${t.b} cm.`, [t.nom], true);
+    etat.taille = t.nom; garde(); prendsTaille(t.nom);
   };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-suite]'); if (b) prendsTaille(b.dataset.taille); });
 
   /* Volets, menus, cookies */
   const ouvre = (id) => { const d = document.getElementById(id); if (d && !d.open) { d.showModal(); peintTextes(d); } };
@@ -121,7 +195,7 @@
       this.img = $('img', this.vue);
       this.taille = new ResizeObserver(() => { if (!this.classList.contains('joue')) this.pend(1); });
       const pret = Promise.all([document.fonts.ready, this.img.decode().catch(() => {})]);
-      pret.then(() => { this.taille.observe(this.cadre); if (calme.matches || scrollY > innerHeight * .6) this.pend(1); else this.joue(); });
+      pret.then(() => { this.taille.observe(this.cadre); if (immobile() || scrollY > innerHeight * .6) this.pend(1); else this.joue(); });
     }
     disconnectedCallback() { this.taille?.disconnect(); this.arrete(); }
     repere(x, y) { const i = document.createElement('i'); i.style.cssText = `position:absolute;left:${x}%;top:${y}%`; this.vue.append(i); return i; }
@@ -160,14 +234,56 @@
     arrete() { this.minuteurs?.forEach(clearTimeout); this.minuteurs = null; }
   });
 
-  /* Carrousel : une seule vidéo joue à la fois, sans le son tant qu'on ne le demande pas */
+  /* Carrousels : flèches, fil qui avance, et la souris qui attrape la bande */
+  const carrousel = (hote, avance) => {
+    const fil = $('[data-fil] i', hote), fleches = $$('[data-pas]', hote), piste = () => $('.defile__piste:not([hidden])', hote);
+    const dit = () => {
+      const p = piste(); if (!p) return;
+      const reste = p.scrollWidth - p.clientWidth;
+      if (fil) fil.style.transform = `scaleX(${reste > 4 ? borne((p.scrollLeft + p.clientWidth) / p.scrollWidth, .06) : 1})`;
+      const bouts = hote.actif ? [hote.actif === hote.clips[0], hote.actif === hote.clips.at(-1)] : [p.scrollLeft < 4, p.scrollLeft > reste - 4];
+      fleches.forEach((f) => f.setAttribute('aria-disabled', bouts[+f.dataset.pas < 0 ? 0 : 1]));
+    };
+    const glisse = (p, left) => p.scrollTo({ left, behavior: immobile() ? 'instant' : 'smooth' });
+    hote.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pas]'); if (!b) return;
+      if (avance) return avance(+b.dataset.pas);
+      const p = piste(), pas = p.children[1] ? p.children[1].offsetLeft - p.children[0].offsetLeft : p.clientWidth;
+      glisse(p, p.scrollLeft + b.dataset.pas * pas * Math.max(1, Math.floor(p.clientWidth / pas / 2)));
+    });
+    $$('.defile__piste', hote).forEach((p) => {
+      let x, depart, bouge = false;
+      p.addEventListener('scroll', dit, { passive: true });
+      p.addEventListener('dragstart', (e) => e.preventDefault());
+      p.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button && !e.target.closest('button')) { x = e.clientX; depart = p.scrollLeft; bouge = false; } });
+      p.addEventListener('pointermove', (e) => {
+        if (x === undefined) return;
+        if (!bouge && Math.abs(e.clientX - x) > 6) { bouge = true; p.classList.add('tire'); p.setPointerCapture(e.pointerId); }
+        if (bouge) p.scrollLeft = depart + x - e.clientX;
+      });
+      const lache = () => {
+        x = undefined; if (!bouge) return;
+        const marge = parseFloat(getComputedStyle(p).scrollPaddingLeft) || 0, C = [...p.children].map((c) => c.offsetLeft - marge);
+        glisse(p, C.reduce((m, c) => (Math.abs(c - p.scrollLeft) < Math.abs(m - p.scrollLeft) ? c : m), C[0])); setTimeout(() => { p.classList.remove('tire'); bouge = false; }, 460);
+      };
+      p.addEventListener('pointerup', lache); p.addEventListener('pointercancel', lache);
+      p.addEventListener('click', (e) => { if (bouge) { e.preventDefault(); e.stopPropagation(); } }, true);
+    });
+    dit(); return dit;
+  };
+  customElements.define('t-meute', class extends HTMLElement {
+    connectedCallback() { this.dit = carrousel(this); }
+    reprend() { $$('.defile__piste', this).forEach((p) => (p.scrollLeft = 0)); this.dit?.(); }
+  });
+
+  /* Vidéos : une seule joue à la fois, sans le son tant qu'on ne le demande pas */
   customElements.define('t-videos', class extends HTMLElement {
     connectedCallback() {
-      this.piste = $('.videos__piste', this); this.clips = $$('.clip', this); this.son = false; this.actif = null;
-      this.auto = !calme.matches && !navigator.connection?.saveData;
+      this.piste = $('.defile__piste', this); this.clips = $$('.clip', this); this.son = false; this.actif = null;
+      this.auto = !immobile() && !navigator.connection?.saveData;
+      this.dit = carrousel(this, (pas) => this.va(this.clips.indexOf(this.actif || this.clips[0]) + pas));
       this.addEventListener('click', (e) => {
-        const pas = e.target.closest('[data-pas]'), clip = e.target.closest('.clip');
-        if (pas) return this.va(this.clips.indexOf(this.actif || this.clips[0]) + +pas.dataset.pas);
+        const clip = e.target.closest('.clip');
         if (e.target.closest('.clip__son')) { this.son = !(this.son && clip === this.actif && !$('video', clip).muted); this.active(clip); return this.lit(clip); }
         if (e.target.closest('.clip__lecture')) {
           if (clip === this.actif && clip.classList.contains('joue')) { this.auto = false; $('video', clip).pause(); } else { this.active(clip); this.lit(clip); }
@@ -182,8 +298,9 @@
       let attente; this.piste.addEventListener('scroll', () => { clearTimeout(attente); attente = setTimeout(() => this.proche(), 120); }, { passive: true });
       this.guette = new IntersectionObserver(([x]) => { this.visible = x.isIntersecting; if (this.visible) this.proche(); else this.clips.forEach((c) => $('video', c).pause()); }, { threshold: .45 });
       this.guette.observe(this.piste);
+      document.addEventListener('tirpa:fige', this.arret = () => { this.auto = !immobile(); if (immobile()) this.clips.forEach((c) => $('video', c).pause()); else if (this.visible) this.proche(); });
     }
-    disconnectedCallback() { this.guette?.disconnect(); }
+    disconnectedCallback() { this.guette?.disconnect(); document.removeEventListener('tirpa:fige', this.arret); }
     proche() {
       const p = this.piste.getBoundingClientRect(), mobile = innerWidth < 750, repere = mobile ? p.left + p.width / 2 : p.left + parseFloat(getComputedStyle(this.piste).scrollPaddingLeft || 0);
       const fin = this.piste.scrollLeft + p.width >= this.piste.scrollWidth - 4;
@@ -192,8 +309,8 @@
       this.active(vise || this.clips.reduce((m, c) => (place(c) < place(m) ? c : m)));
       if (this.auto && this.visible) this.lit(this.actif);
     }
-    va(i) { const c = this.clips[borne(i, 0, this.clips.length - 1)]; this.vise = c; c.scrollIntoView({ behavior: calme.matches ? 'auto' : 'smooth', block: 'nearest', inline: innerWidth < 750 ? 'center' : 'start' }); clearTimeout(this.secours); this.secours = setTimeout(() => this.vise && this.proche(), 500); }
-    active(clip) { this.actif = clip; this.clips.forEach((c) => { c.classList.toggle('actif', c === clip); if (c !== clip) $('video', c).pause(); }); }
+    va(i) { const c = this.clips[borne(i, 0, this.clips.length - 1)]; this.vise = c; const m = innerWidth < 750 ? (this.piste.clientWidth - c.offsetWidth) / 2 : parseFloat(getComputedStyle(this.piste).scrollPaddingLeft) || 0; this.piste.scrollTo({ left: c.offsetLeft - m, behavior: immobile() ? 'instant' : 'smooth' }); clearTimeout(this.secours); this.secours = setTimeout(() => this.vise && this.proche(), 500); }
+    active(clip) { this.actif = clip; this.clips.forEach((c) => { c.classList.toggle('actif', c === clip); if (c !== clip) $('video', c).pause(); }); this.dit?.(); }
     lit(clip) {
       const v = $('video', clip); v.muted = !this.son;
       $$('.clip__son', this).forEach((b) => b.setAttribute('aria-pressed', this.son && b.closest('.clip') === clip));
@@ -213,7 +330,7 @@
         this.regle(+this.curseur.value / 100);
       });
       this.pose();
-      this.guette = new IntersectionObserver(([x]) => { if (x.isIntersecting && !this.vu) { this.vu = true; if (!calme.matches) this.demo(); } }, { threshold: .55 });
+      this.guette = new IntersectionObserver(([x]) => { if (x.isIntersecting && !this.vu) { this.vu = true; if (!immobile()) this.demo(); } }, { threshold: .55 });
       this.guette.observe($('.demo__scene', this));
     }
     disconnectedCallback() { this.guette?.disconnect(); this.coupe(); cancelAnimationFrame(this.boucle); }
@@ -223,7 +340,7 @@
     regle(t) {
       this.cible = t; this.vise = this.mode === 'poitrail' ? 1 : 0;
       const dit = t < .12 ? 'Laisse détendue : personne ne force.' : this.mode === 'dos' ? 'Il pousse dans le harnais, la laisse se tend et vous suivez.' : 'La laisse se tend sur le côté : il pivote et se retourne vers vous.';
-      if (this.dit.textContent !== dit) this.dit.textContent = dit;
+      if (this.dit.textContent !== insecable(dit)) this.dit.textContent = insecable(dit);
       if (calme.matches) { this.t = t; this.m = this.vise; return this.pose(); }
       cancelAnimationFrame(this.boucle); this.avant = performance.now(); this.boucle = requestAnimationFrame((x) => this.image(x));
     }
@@ -252,13 +369,17 @@
   });
 
   /* Panier */
-  const nombre = (n) => $$('[data-panier-nombre]').forEach((x) => { x.textContent = n; x.hidden = !n; });
-  const remplace = (html, cible) => {
-    const neuf = $('[data-panier-corps]', new DOMParser().parseFromString(html, 'text/html'));
+  const nombre = (n) => $$('[data-panier-nombre]').forEach((x) => { if (x.textContent !== `${n}`) { x.classList.remove('saute'); void x.offsetWidth; x.classList.add('saute'); } x.textContent = n; x.hidden = !n; });
+  const remplace = (texte, cible) => {
+    const neuf = $('[data-panier-corps]', new DOMParser().parseFromString(texte, 'text/html'));
     if (!neuf || !cible) return;
+    const avant = +($('[data-palier]', cible)?.dataset.palier || 0), haut = $('.panier__lignes', cible)?.scrollTop;
     cible.replaceChildren(...neuf.childNodes); cible.dataset.nombre = neuf.dataset.nombre; nombre(+neuf.dataset.nombre);
-    peintCouleur(cible); peintTextes(cible);
+    if (haut) $('.panier__lignes', cible)?.scrollTo(0, haut);
+    peintCouleur(cible); peintTextes(cible); dates(cible); peintCode(cible);
+    if (+($('[data-palier]', cible)?.dataset.palier || 0) > avant && cible.closest('dialog,main')) palierGagne = true;
   };
+  let palierGagne = false, cadeauDemande = false, refus = '';
   const envoie = async (route, corps) => {
     const f = corps instanceof FormData;
     if (f) { corps.append('sections', 'cart-drawer'); corps.append('sections_url', location.pathname); }
@@ -269,11 +390,20 @@
     return j;
   };
   const actualise = async (sections) => {
+    palierGagne = false;
     remplace(sections?.['cart-drawer'] || await (await fetch(`${racine}?section_id=cart-drawer`)).text(), $('t-panier [data-panier-corps]'));
     if (document.body.matches('.page-cart')) remplace(await (await fetch(location.pathname)).text(), $('main [data-panier-corps]'));
+    const payante = $('[data-plus-offerte]');
+    if (payante) {
+      await actualise((await envoie('cart/change.js', { id: payante.dataset.ligne, quantity: 0 })).sections);
+      annonce(cadeauDemande ? 'La plaque offerte n’est pas disponible pour ce panier.' : 'La plaque offerte est repartie : votre panier est passé sous le palier.', true);
+    } else if (palierGagne) fete();
+    cadeauDemande = false;
   };
-  const occupe = (zone, f) => { zone?.classList.add('charge'); return f().catch((e) => annonce(e.message)).finally(() => zone?.classList.remove('charge')); };
-  const change = (ligne, quantite) => occupe(ligne, async () => { await actualise((await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: quantite })).sections); annonce('Panier mis à jour.'); });
+  /* Le code choisi est renvoyé après chaque changement : Shopify le retient dès que le panier l'atteint */
+  const suite = async (j) => actualise((etat.code ? await envoie('cart/update.js', { discount: etat.code }).catch(() => j) : j).sections);
+  const occupe = (zone, f) => { zone?.classList.add('charge'); return f().catch((e) => annonce(e.message, true)).finally(() => zone?.classList.remove('charge')); };
+  const change = (ligne, quantite) => occupe(ligne, async () => { await suite(await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: quantite })); annonce('Panier mis à jour.'); });
   document.addEventListener('click', (e) => {
     const ligne = e.target.closest?.('[data-ligne]'); if (!ligne) return;
     const q = $('[data-quantite]', ligne), offre = e.target.closest('[data-pack-offre]');
@@ -282,17 +412,76 @@
     else if (e.target.closest('[data-supprimer]')) { e.preventDefault(); change(ligne, 0); }
     else if (e.target.closest('[data-pack-prendre]')) {
       const tel = $('[data-pack-tel]', offre);
-      if (tel.value.replace(/\D/g, '').length < 8) { tel.setAttribute('aria-invalid', 'true'); tel.focus(); return annonce('Écrivez votre numéro pour la deuxième plaque.'); }
+      if (tel.value.replace(/\D/g, '').length < 8) { tel.setAttribute('aria-invalid', 'true'); tel.focus(); return annonce('Écrivez votre numéro pour la deuxième plaque.', true); }
       occupe(ligne, async () => {
-        await envoie('cart/add.js', { items: [{ id: +offre.dataset.id, quantity: +q.value, properties: { 'Prénom': offre.dataset.prenom, 'Téléphone': nettoieTel(tel.value).trim() } }] });
-        await actualise((await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: 0 })).sections); annonce('Vous avez maintenant le Pack Balade.');
+        await envoie('cart/add.js', { items: [{ id: +offre.dataset.id, quantity: +q.value, properties: { 'Prénom': offre.dataset.pour, 'Téléphone': nettoieTel(tel.value).trim() } }] });
+        await suite(await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: 0 })); annonce('Vous avez maintenant le Pack Balade.', true);
       });
     }
   });
+
+  /* La plaque offerte : un mot au choix */
+  document.addEventListener('click', (e) => {
+    const zone = e.target.closest('[data-offert]'), idee = e.target.closest('[data-idee]'), prendre = e.target.closest('[data-offert-prendre]');
+    if (!zone || !(idee || prendre)) { if (e.target.closest('.copain')) { etat.prenom = ''; etat.taille = ''; garde(); } return; }
+    const champ = $('[data-offert-texte]', zone);
+    if (idee) champ.value = idee.dataset.idee;
+    const mot = nettoie(champ.value).trim();
+    if (!mot) { champ.focus(); return annonce('Choisissez ou écrivez un mot.', true); }
+    if (idee) return champ.focus();
+    occupe(zone, async () => { const j = await envoie('cart/add.js', { items: [{ id: +zone.dataset.id, quantity: 1, properties: { Texte: mot, _cadeau: '1' } }] }); cadeauDemande = true; await suite(j); if ($('[data-panier-corps] .ligne__cadeau')) { fete(); annonce(`Plaque ${mot} offerte, elle est dans le panier.`, true); } });
+  });
+
+  /* Codes de réduction : un seul à la fois, gardé pendant la visite */
+  const peintCode = (zone = document) => {
+    $$('[data-prendre-code]', zone).forEach((b) => {
+      const pris = b.dataset.prendreCode === etat.code, dit = $('[data-dit]', b);
+      if (b.matches('.bouton')) { b.dataset.texte ||= b.textContent; b.textContent = pris ? 'C’est gardé' : b.dataset.texte; }
+      if (dit) { dit.dataset.texte ||= dit.innerHTML; if (pris) dit.textContent = `Code gardé : −${b.dataset.montant} € dès ${b.dataset.des} € d’achat avec`; else dit.innerHTML = dit.dataset.texte; }
+    });
+    $$('[data-code]', zone).forEach((z) => {
+      const etatCode = $('[data-code-etat]', z), propose = $('[data-code-propose]', z), c = etat.code, manque = etat.des * 100 - z.dataset.base, applique = !!c && z.dataset.applique.toUpperCase().split(',').includes(c);
+      const texte = refus ? `${refus} ne s’applique pas à ce panier.` : !c ? '' : applique ? `${c} est appliqué.` : manque > 0 ? `${c} est gardé : encore ${prix(manque)} et il s’applique.` : z.dataset.auto === '1' ? `${c} est bon, mais votre palier fait mieux : on garde la plus forte remise.` : `${c} n’est plus disponible.`;
+      etatCode.textContent = insecable(texte); etatCode.hidden = !texte; etatCode.classList.toggle('bon', applique);
+      if (c && !refus) { const b = document.createElement('button'); b.type = 'button'; b.dataset.codeRetirer = ''; b.textContent = 'Retirer'; etatCode.append(' ', b); }
+      if (propose && (c || refus)) propose.hidden = true;
+    });
+  };
+  const poseCode = async (code, des = 0) => {
+    const connu = $$('[data-prendre-code]').find((b) => b.dataset.prendreCode.toUpperCase() === code);
+    refus = ''; etat.code = code; etat.des = +(des || connu?.dataset.des || 0); garde(); peintCode();
+    await suite({});
+    const z = $('[data-code]'), applique = z?.dataset.applique.toUpperCase().split(',').includes(code);
+    if (z && !applique && !connu && !des && z.dataset.auto !== '1') { refus = code; etat.code = ''; etat.des = 0; garde(); await envoie('cart/update.js', { discount: '' }).catch(() => {}); peintCode(); return annonce(`${code} ne s’applique pas à ce panier.`); }
+    if (applique) { fete(); annonce(`Code ${code} appliqué.`); }
+    return applique;
+  };
+  document.addEventListener('click', (e) => {
+    const prendre = e.target.closest('[data-prendre-code]'), retirer = e.target.closest('[data-code-retirer]'), appliquer = e.target.closest('[data-code-appliquer]');
+    if (prendre && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      const code = prendre.dataset.prendreCode.toUpperCase(), des = prendre.dataset.des;
+      if (etat.code === code && !prendre.closest('[data-code]')) { const p = $('t-panier [data-panier-corps]'); if (+p?.dataset.nombre) return ouvre('panier'); return location.assign(new URL(prendre.href || racine, location).searchParams.get('redirect') || racine); }
+      occupe(prendre.closest('[data-code]'), async () => { const ok = await poseCode(code, des), base = +($('[data-code]')?.dataset.base || 0); if (ok) { if (!prendre.closest('dialog')) annonce(`Code ${code} appliqué à votre panier.`, true); } else if (base < des * 100) { fete(); annonce(`Code ${code} gardé. Il s’applique tout seul dès ${des} € d’achat.`, true); } else annonce($('[data-code-etat]')?.firstChild?.textContent || '', !prendre.closest('dialog')); });
+    } else if (retirer) occupe(retirer.closest('[data-code]'), async () => { etat.code = ''; etat.des = 0; refus = ''; garde(); await actualise((await envoie('cart/update.js', { discount: '' })).sections); peintCode(); annonce('Code retiré.'); });
+    else if (appliquer) { const z = appliquer.closest('[data-code]'), c = $('[data-code-saisie]', z).value.trim().toUpperCase(); if (c) occupe(z, () => poseCode(c)); else $('[data-code-saisie]', z).focus(); }
+  });
+
+  /* Une offre finie disparaît, même si la page est restée ouverte */
+  const dates = (zone = document) => {
+    const j = jourParis(); let courante = false;
+    $$('[data-au]', zone).forEach((x) => {
+      const fini = j > x.dataset.au || j < x.dataset.du, reste = Math.round((Date.parse(x.dataset.au) - Date.parse(j)) / 864e5) + 1, r = $('[data-reste]', x);
+      if (fini) x.hidden = true; else courante = true;
+      if (r) r.textContent = reste === 1 ? 'Dernier jour.' : `Encore ${reste} jours.`;
+      $$('[data-pattes] svg', x).forEach((s, i, t) => s.classList.toggle('passe', i < t.length - reste));
+    });
+    if (zone === document && !courante) $$('[data-hors-offre]').forEach((x) => (x.hidden = false));
+  };
   document.addEventListener('change', (e) => { const l = e.target.matches?.('[data-quantite]') && e.target.closest('[data-ligne]'); if (l) change(l, Math.max(0, parseInt(e.target.value, 10) || 0)); });
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || !e.target.matches?.('[data-pack-tel],[data-quantite]')) return;
-    e.preventDefault(); if (e.target.matches('[data-pack-tel]')) $('[data-pack-prendre]', e.target.closest('[data-pack-offre]')).click(); else e.target.blur();
+    const c = e.target; if (e.key !== 'Enter' || !c.matches?.('[data-pack-tel],[data-quantite],[data-code-saisie],[data-offert-texte]')) return;
+    e.preventDefault(); const b = c.matches('[data-pack-tel]') ? $('[data-pack-prendre]', c.closest('[data-pack-offre]')) : c.matches('[data-code-saisie]') ? $('[data-code-appliquer]', c.closest('[data-code]')) : c.matches('[data-offert-texte]') ? $('[data-offert-prendre]', c.closest('[data-offert]')) : null; if (b) b.click(); else c.blur();
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
@@ -302,15 +491,17 @@
       this.formulaire = $('form', this); if (!this.formulaire) return;
       this.formulaire.noValidate = true; this.variantes = JSON.parse($('[data-variantes]', this).textContent);
       this.radios = $$('[data-option]', this);
-      const force = params.has('variant'), coche = (nom, f) => { const r = this.radios.find((x) => x.name === nom && f(x.value.toLowerCase())); if (r) r.checked = true; };
+      const force = params.has('variant'), choisit = (nom, f) => { const r = this.radios.find((x) => x.name === nom && f(x.value.toLowerCase())); if (r) r.checked = true; };
       if (force) { const r = this.radios.find((x) => x.dataset.champ === 'couleur' && x.checked); if (r && COULEURS.includes(r.value.toLowerCase())) etat.couleur = r.value.toLowerCase(); }
-      else { coche('option-couleur', (v) => v === etat.couleur); if (etat.formule) coche('option-formule', (v) => v.includes('pack') === (etat.formule === 'pack')); }
+      else { choisit('option-couleur', (v) => v === etat.couleur); if (etat.formule) choisit('option-formule', (v) => v.includes('pack') === (etat.formule === 'pack')); if (etat.taille) choisit('option-taille', (v) => v === etat.taille.toLowerCase()); }
       this.formulaire.addEventListener('change', (e) => { if (e.target.dataset.option) { efface(e.target); this.maj(e.target); } });
       this.formulaire.addEventListener('input', () => this.resume());
+      document.addEventListener('tirpa:couleur', this.repeint = () => { const r = this.radios.find((x) => x.dataset.champ === 'couleur' && x.checked); if (r) this.maj(r); });
       this.formulaire.addEventListener('submit', (e) => this.ajoute(e));
       this.galerie(); this.barre(); this.delai(); this.maj();
       if (etat.formule === 'pack' && !force) this.va('pack', 'instant');
     }
+    disconnectedCallback() { document.removeEventListener('tirpa:couleur', this.repeint); }
     valeur(p) { return this.radios.find((r) => +r.dataset.option === p && r.checked)?.value; }
     maj(champ) {
       const formule = $('[data-formule]:checked', this)?.value || '', pack = /pack/i.test(formule);
@@ -327,23 +518,24 @@
       const zone = $('[data-pack]', this);
       if (zone) { zone.hidden = !pack; const t = $('input', zone); t.disabled = !pack; t.required = pack; }
       if (champ?.dataset.formule !== undefined) { etat.formule = pack ? 'pack' : 'harnais'; garde(); this.va(pack ? 'pack' : 'harnais'); }
-      if (champ?.dataset.champ === 'couleur' && !/harnais|face|chien|pack|laisse/.test(this.vue || 'harnais')) this.va('harnais');
+      if (champ?.name === 'option-taille') { etat.taille = champ.value; garde(); }
+      if (champ?.dataset.champ === 'couleur' && !/harnais|face|pack|laisse|meute/.test(this.vue || 'harnais')) this.va('harnais');
       this.resume();
     }
     resume() {
       const r = $('[data-resume]', this), taille = $('input[name=option-taille]:checked', this)?.value, couleur = $('[data-champ=couleur]:checked', this)?.value;
       if (!r) return;
-      r.hidden = !(etat.prenom && taille); r.textContent = r.hidden ? '' : `Relisez : ${etat.prenom.trim()}, ${couleur ? couleur.toLowerCase() + ', ' : ''}taille ${taille}.`;
+      r.hidden = !(etat.prenom && taille); r.textContent = r.hidden ? '' : `Relisez\u00a0: ${etat.prenom.trim()}, ${couleur ? couleur.toLowerCase() + ', ' : ''}taille ${taille}.`;
     }
     galerie() {
       const piste = $('.galerie__piste', this), boutons = $$('[data-va]', this);
       this.piste = piste; if (!piste) return;
-      const marque = (v) => { this.vue = v; boutons.forEach((b) => b.setAttribute('aria-current', b.dataset.va === v)); };
+      const marque = (v) => { this.vue = v; boutons.forEach((b) => { const ici = b.dataset.va === v, r = b.parentNode; b.setAttribute('aria-current', ici); if (ici && r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: immobile() ? 'instant' : 'smooth' }); }); };
       const guette = new IntersectionObserver((L) => L.forEach((x) => { if (x.isIntersecting) marque(x.target.dataset.vue); }), { root: piste, threshold: .6 });
       $$('[data-vue]', piste).forEach((v) => guette.observe(v));
       boutons.forEach((b) => b.addEventListener('click', () => this.va(b.dataset.va)));
     }
-    va(nom, behavior = calme.matches ? 'instant' : 'smooth') { const v = $(`[data-vue="${nom}"]`, this.piste); if (v) this.piste.scrollTo({ left: v.offsetLeft - this.piste.offsetLeft, behavior }); }
+    va(nom, behavior = immobile() ? 'instant' : 'smooth') { const v = $(`[data-vue="${nom}"]`, this.piste); if (v) this.piste.scrollTo({ left: v.offsetLeft - this.piste.offsetLeft, behavior }); }
     barre() {
       const barre = $('[data-barre]', this), bouton = $('[data-ajouter]', this); if (!barre || !bouton) return;
       const pied = $('.pied'); let vu = true, fin = false; const maj = () => (barre.hidden = vu || fin);
@@ -362,10 +554,10 @@
       if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (prenom && !prenom.value.trim()) { erreur(groupe('prenom'), 'Écrivez le texte de la plaque.'); manque.push(groupe('prenom')); }
       if (tel && !tel.disabled && tel.value.replace(/\D/g, '').length < 8) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }
-      if (manque.length) { const c = saisie(manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: calme.matches ? 'auto' : 'smooth' }); return; }
+      if (manque.length) { const c = saisie(manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: immobile() ? 'auto' : 'smooth' }); return; }
       const bouton = $('[data-ajouter]', this), souci = $('[data-erreur-panier]', this); if (bouton.getAttribute('aria-busy')) return;
       bouton.setAttribute('aria-busy', 'true'); souci.hidden = true;
-      try { const j = await envoie('cart/add.js', new FormData(this.formulaire)); await actualise(j.sections); ouvre('panier'); annonce('Ajouté au panier.'); }
+      try { const j = await envoie('cart/add.js', new FormData(this.formulaire)); ouvre('panier'); await suite(j); annonce('Ajouté au panier.'); }
       catch (x) { souci.textContent = x.message; souci.hidden = false; }
       bouton.removeAttribute('aria-busy');
     }
@@ -398,7 +590,9 @@
   if (params.get('contact_posted') === 'true' && retour?.page.includes('view=') && !params.has('view')) { range.ecrit('tirpa-retour', null); location.replace(`${retour.page}&contact_posted=true${retour.ancre}`); }
 
   /* Départ */
-  const depart = () => { peintCouleur(); peintTextes(); };
+  const depart = () => { peintCouleur(); peintTextes(); dates(); peintCode(); };
+  Chien.noel = 'neige' in page.dataset;
   depart(); garde(); document.fonts.ready.then(() => peintTextes());
+  if (range.lit('tirpa-fige')) fige(true);
   document.addEventListener('shopify:section:load', depart);
 })();

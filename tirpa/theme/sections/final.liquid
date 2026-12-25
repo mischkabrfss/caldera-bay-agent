@@ -2,23 +2,24 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien = harnais.url | default: routes.all_products_collection_url
 -%}
-<section class="final jaune">
-  <div class="page final__grille">
-    <div class="final__texte">
+<section class="parc coupe">
+  {% render 'paysage' %}
+  <div class="page parc__cadre">
+    <div class="parc__texte">
       <h2 class="titre titre--grand">{{ section.settings.titre | escape }}</h2>
-      <form class="demande" action="{{ lien }}" method="get">
+      <form class="parc__carte feutre demande" action="{{ lien }}" method="get">
         <div class="demande__champ">{% render 'champ-prenom', id: 'prenom-final', libelle: 'Son prénom' %}</div>
         <button class="bouton" type="submit">{{ section.settings.bouton | escape }}</button>
       </form>
     </div>
-    <div class="final__photo">{% render 'vue', type: 'trio', sizes: '(min-width: 990px) 56vw, 110vw' %}</div>
+    <t-chien class="parc__chien" pose="attend" race="nala" data-bonnet></t-chien>
   </div>
 </section>
 {% schema %}
 {
   "name": "Dernier appel",
   "settings": [
-    { "type": "text", "id": "titre", "label": "Titre", "default": "Et le vôtre, il s’appelle comment ?" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Alors, on sort ?" },
     { "type": "text", "id": "bouton", "label": "Bouton", "default": "Créer son harnais" }
   ],
   "presets": [{ "name": "Dernier appel" }]

@@ -1,0 +1,19 @@
+{%- comment -%} Les cinq tailles côte à côte, à l'échelle. @param lien : page du harnais {%- endcomment -%}
+{%- liquid
+  assign lignes = settings.tailles | newline_to_br | split: '<br />'
+  assign chiens = 'moka;-192 -341 432 357;1.21;30|ruby;-261 -347 524 363;1.443;44|gina;-150 -376 391 392;.997;46|max;-274 -392 570 407;1.4;80|oslo;-166 -425 442 441;1.002;82' | split: '|'
+-%}
+<div class="toise">
+  {%- for ligne in lignes -%}
+    {%- assign t = ligne | strip | split: '|' -%}
+    {%- if t.size > 2 and forloop.index <= chiens.size -%}
+      {%- assign c = chiens[forloop.index0] | split: ';' -%}
+      {%- assign nom = t[0] | strip | escape -%}
+      <a class="toise__un" href="{{ lien }}?taille={{ nom | url_encode }}" style="--f:{{ c[3] }};--a:{{ c[2] }}" data-reveille data-taille-de="{{ nom }}">
+        <t-chien race="{{ c[0] }}" pose="debout" nom="{{ nom }}" data-vue="{{ c[1] }}" data-survol></t-chien>
+        <strong><span class="cache">Taille </span>{{ nom }}</strong>
+        <small>{{ t[1] | strip | escape }}–{{ t[2] | strip | escape }} <br>cm</small>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

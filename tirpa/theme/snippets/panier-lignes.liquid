@@ -1,5 +1,5 @@
 {%- comment -%} Lignes du panier, communes au volet et à la page. {%- endcomment -%}
-{%- assign connus = 'noir,orange,rouge,bleu,vert' | split: ',' -%}
+{%- assign connus = 'orange,noir,rouge,rose,turquoise,kaki' | split: ',' -%}
 {%- assign pack_propose = false -%}
 <ul class="lignes" role="list">
   {%- for item in cart.items -%}
@@ -27,9 +27,13 @@
         assign vue = 'laisse'
       endif
       assign prenom = item.properties['Prénom'] | default: item.properties['Texte']
+      assign offerte = false
+      if item.properties['_cadeau'] != blank
+        assign offerte = true
+      endif
     -%}
-    <li class="ligne" data-ligne="{{ item.key }}">
-      <a class="ligne__photo" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    <li class="ligne" data-ligne="{{ item.key }}" {% if offerte and item.final_line_price > 0 %}data-plus-offerte{% endif %}>
+      <a class="ligne__photo" href="{{ item.url }}" tabindex="-1" aria-hidden="true" data-monde="{{ couleur }}">
         {%- if vue != blank -%}
           {% render 'vue', type: vue, couleur: couleur, sizes: '120px', fixe: true, prenom: prenom, tel: item.properties['Téléphone'], alt: '' %}
         {%- elsif item.image -%}
@@ -44,13 +48,15 @@
           {%- if propriete.last != blank and debut != '_' -%}<p>{{ propriete.first }} : <strong>{{ propriete.last | escape }}</strong></p>{%- endif -%}
         {%- endfor -%}
         <div class="ligne__bas">
+          {%- if offerte -%}<input type="hidden" name="updates[]" value="{{ item.quantity }}">{%- else -%}
           <span class="quantite">
             <button type="button" data-moins aria-label="Retirer un exemplaire">{% render 'icone', nom: 'moins' %}</button>
             <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="Quantité de {{ item.product.title | escape }}" data-quantite>
             <button type="button" data-plus aria-label="Ajouter un exemplaire">{% render 'icone', nom: 'plus' %}</button>
           </span>
+          {%- endif -%}
           <a class="lien" href="{{ item.url_to_remove }}" data-supprimer>Retirer</a>
-          <strong class="ligne__prix">{% render 'prix', centimes: item.final_line_price %}</strong>
+          <strong class="ligne__prix">{% if item.original_line_price > item.final_line_price %}<s>{% render 'prix', centimes: item.original_line_price %}</s>{% endif %}{% if item.final_line_price == 0 %}<span class="ligne__cadeau">Offerte</span>{% else %}{% render 'prix', centimes: item.final_line_price %}{% endif %}</strong>
         </div>
       </div>
       {%- if vue == 'harnais' and pack_propose == false -%}
@@ -61,9 +67,9 @@
         {%- if pack_id != blank -%}
           {%- assign pack_propose = true -%}
           {%- assign ecart = pack_prix | minus: item.final_price -%}
-          <div class="ligne__pack" data-pack-offre data-id="{{ pack_id }}" data-prenom="{{ prenom | escape }}">
+          <div class="ligne__pack" data-pack-offre data-id="{{ pack_id }}" data-pour="{{ prenom | escape }}">
             <p><strong>Ajouter la laisse et la plaque avec votre numéro, {% render 'prix', centimes: ecart %} de plus ?</strong></p>
-            <span class="ligne__pack-saisie"><input class="champ" type="tel" inputmode="tel" maxlength="17" placeholder="06 39 98 12 34" aria-label="Votre numéro pour la deuxième plaque" data-pack-tel><button class="bouton bouton--clair" type="button" data-pack-prendre>Passer au pack</button></span>
+            <span class="ligne__pack-saisie"><input class="champ" type="tel" inputmode="tel" maxlength="17" placeholder="06 39 98 12 34" aria-label="Votre numéro pour la deuxième plaque" data-pack-tel><button class="bouton bouton--clair" type="button" data-pack-prendre>Prendre le pack</button></span>
           </div>
         {%- endif -%}
       {%- endif -%}

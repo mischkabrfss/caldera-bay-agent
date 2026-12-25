@@ -1,17 +1,37 @@
+{%- liquid
+  assign monde = 'orange'
+  assign choisie = false
+  if request.page_type == 'product' and product.selected_variant != blank
+    for option in product.options_with_values
+      if option.name == 'Couleur'
+        assign monde = option.selected_value | handleize
+        assign choisie = true
+      endif
+    endfor
+  endif
+  assign neige = false
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  if offre contains '|neige|'
+    assign neige = true
+  endif
+-%}
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-monde="{{ monde }}" {% if choisie %}data-choisie="1"{% endif %} {% if neige %}data-neige{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="{{ settings.jaune }}">
+  <meta name="theme-color" content="#D9F24A">
   {% render 'meta' %}
   {{ 'anybody.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
   {{ 'instrument-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
   {% render 'base' %}
   {% render 'visuels' %}
+  <script src="{{ 'chien.js' | asset_url }}" defer></script>
   <script src="{{ 'tirpa.js' | asset_url }}" defer></script>
   {{ content_for_header }}
-  <noscript><style>.demo,.videos__outils,.clip__lecture,.clip__son,.clip__fil{display:none}</style></noscript>
+  <noscript><style>.demo,.defile__bas,.videos .fleches,.clip__lecture,.clip__son,.clip__fil,.code,.offert,.fige-tout{display:none}</style></noscript>
 </head>
 <body class="page-{{ request.page_type | handleize }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -20,6 +40,6 @@
   <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
   {% sections 'footer-group' %}
   {% section 'cart-drawer' %}
-  <div class="cache" id="statut" role="status"></div>
+  <div class="cache" role="status"></div>
 </body>
 </html>

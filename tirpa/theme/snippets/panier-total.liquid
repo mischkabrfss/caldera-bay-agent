@@ -1,8 +1,34 @@
-{%- comment -%} Total et bouton de commande. @param page : vrai sur la page panier {%- endcomment -%}
+{%- comment -%} Remises, code, total et bouton de commande. {%- endcomment -%}
+{%- liquid
+  assign base = 0
+  assign remise = 0
+  assign par_code = false
+  assign codes = ''
+  for item in cart.items
+    assign base = base | plus: item.final_line_price
+  endfor
+  for r in cart.cart_level_discount_applications
+    assign remise = remise | plus: r.total_allocated_amount
+    if r.type == 'discount_code'
+      assign par_code = true
+      assign codes = codes | append: r.title | append: ','
+    endif
+  endfor
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  assign o = offre | strip | split: '|'
+  assign des = o[4] | times: 100
+-%}
 <div class="total">
-  {%- for remise in cart.cart_level_discount_applications -%}<p class="total__ligne"><span>{{ remise.title | escape }}</span><span>−{% render 'prix', centimes: remise.total_allocated_amount %}</span></p>{%- endfor -%}
+  {%- for r in cart.cart_level_discount_applications -%}<p class="total__ligne total__ligne--remise"><span>{{ r.title | escape }}</span><span>−{% render 'prix', centimes: r.total_allocated_amount %}</span></p>{%- endfor -%}
+  <div class="code" data-code data-base="{{ base }}" data-applique="{{ codes | escape }}" data-auto="{% if remise > 0 and par_code == false %}1{% else %}0{% endif %}">
+    <span class="code__saisie"><input class="champ" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code de réduction" aria-label="Code de réduction" data-code-saisie><button class="bouton bouton--clair" type="button" data-code-appliquer>Appliquer</button></span>
+    {%- if o.size > 9 and remise == 0 and base >= des -%}<p class="code__etat" data-du="{{ o[0] }}" data-au="{{ o[1] }}" data-code-propose><button type="button" data-prendre-code="{{ o[2] | escape }}" data-montant="{{ o[3] }}" data-des="{{ o[4] }}">Appliquer {{ o[2] | escape }}, −{{ o[3] | escape }} €</button></p>{%- endif -%}
+    <p class="code__etat" role="status" data-code-etat hidden></p>
+  </div>
   <p class="total__ligne"><span>Livraison en France</span><span>Comprise</span></p>
   <p class="total__ligne total__ligne--grand"><span>Total</span><strong>{% render 'prix', centimes: cart.total_price %}</strong></p>
-  <button class="bouton bouton--large" type="submit" name="checkout">Commander</button>
+  <button class="bouton bouton--large" type="submit" name="checkout"><span>Commander</span></button>
   <p class="note">Garantie légale de 2 ans. 14 jours pour changer d’avis.</p>
 </div>

@@ -1,8 +1,9 @@
-<section class="faq bande" id="questions">
+<section class="faq sur-clair coupe bande" id="questions">
   <div class="page faq__grille">
     <div class="faq__tete">
       <h2 class="titre">{{ section.settings.titre | escape }}</h2>
       <p class="chapeau">{{ section.settings.texte }} <a href="{% render 'lien-page', page: 'contact' %}">Écrivez-nous</a>.</p>
+      <t-chien class="faq__chien" pose="flaire" race="filou" data-bonnet></t-chien>
     </div>
     <div class="faq__liste">
       {%- for block in section.blocks -%}

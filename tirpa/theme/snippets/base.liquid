@@ -1,7 +1,7 @@
-{%- comment -%} Polices, couleurs des réglages et feuille de style. {%- endcomment -%}
+{%- comment -%} Polices et feuille de style. La couleur choisie est posée sur la page avant le premier affichage. {%- endcomment -%}
+<script>(()=>{let c;try{c=JSON.parse(sessionStorage.getItem('tirpa'))||{}}catch{c={}}const u=(new URLSearchParams(location.search).get('couleur')||'').toLowerCase(),h=document.documentElement;if(!h.dataset.choisie)c=/^(orange|noir|rouge|rose|turquoise|kaki)$/.test(u)?u:c.couleur;else c=0;if(c)h.dataset.monde=c})()</script>
 {% style %}
   @font-face{font-family:Anybody;src:url({{ 'anybody.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
   @font-face{font-family:'Instrument Sans';src:url({{ 'instrument-sans.woff2' | asset_url }}) format('woff2');font-weight:400 700;font-display:swap}
-  :root{--jaune:{{ settings.jaune }};--encre:{{ settings.encre }};--orange:{{ settings.orange }};--gris:{{ settings.gris }}}
 {% endstyle %}
 {{ 'tirpa.css' | asset_url | stylesheet_tag: preload: true }}

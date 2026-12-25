@@ -1,0 +1,64 @@
+{%- comment -%} La progression vers le prochain palier. Rien n'est promis si Shopify n'a pas appliqué la remise. {%- endcomment -%}
+{%- if settings.paliers_actifs -%}
+  {%- liquid
+    assign p1 = settings.palier_1 | times: 100
+    assign p2 = settings.palier_2 | times: 100
+    assign p3 = settings.palier_3 | times: 100
+    assign g2 = settings.gain_2 | times: 100
+    assign g3 = settings.gain_3 | times: 100
+    assign base = 0
+    assign cadeau = 0
+    assign qui = ''
+    for item in cart.items
+      assign base = base | plus: item.final_line_price
+      unless item.product.tags contains 'plaque'
+        assign cadeau = cadeau | plus: item.final_line_price
+      endunless
+      if qui == blank and item.properties['Prénom'] != blank
+        assign qui = item.properties['Prénom'] | downcase | capitalize | escape
+      endif
+    endfor
+    if qui == blank
+      assign qui = 'Votre chien'
+    endif
+    assign remise = 0
+    for r in cart.cart_level_discount_applications
+      assign remise = remise | plus: r.total_allocated_amount
+    endfor
+    assign rang = 0
+    assign pose = 'debout'
+    if cadeau >= p1
+      assign rang = 1
+      assign pose = 'assis'
+    endif
+    if base >= p2
+      assign rang = 2
+      assign pose = 'patte'
+    endif
+    if base >= p3
+      assign rang = 3
+      assign pose = 'roule'
+    endif
+    assign va = base | times: 100 | divided_by: p3 | at_most: 100
+    assign i1 = p1 | times: 97 | divided_by: p3
+    assign i2 = p2 | times: 97 | divided_by: p3
+    assign montre = true
+    if rang > 1 and remise == 0
+      assign montre = false
+    endif
+  -%}
+  {%- if montre -%}
+    <div class="palier" data-palier="{{ rang }}">
+      <t-chien pose="{{ pose }}" race="nala" data-bonnet></t-chien>
+      <p class="palier__dit">
+        {%- case rang -%}
+          {%- when 0 -%}{%- assign reste = p1 | minus: cadeau -%}Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} s’assoit : une plaque offerte.
+          {%- when 1 -%}{%- assign reste = p2 | minus: base -%}Assis, plaque offerte ! Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} donne la patte : −{% render 'prix', centimes: g2 %}.
+          {%- when 2 -%}{%- assign reste = p3 | minus: base -%}Patte donnée ! Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} se roule par terre : −{% render 'prix', centimes: g3 %}.
+          {%- else -%}Roulade réussie ! {{ qui }} ne connaît pas de meilleur tour : −{% render 'prix', centimes: g3 %}.
+        {%- endcase -%}
+      </p>
+      <div class="palier__laisse" aria-hidden="true" style="--va:{{ va }}%"><i></i><span style="--ici:{{ i1 }}%" {% if rang > 0 %}class="fait"{% endif %}></span><span style="--ici:{{ i2 }}%" {% if rang > 1 %}class="fait"{% endif %}></span><span style="--ici:97%" {% if rang > 2 %}class="fait"{% endif %}></span></div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

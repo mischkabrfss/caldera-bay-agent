@@ -1,7 +1,7 @@
 {%- comment -%}
   Une vue du produit avec le prénom écrit en direct.
-  @param type : harnais, face, chien, pack, laisse, plaque, plaque-prenom, nuit, trio
-  @param couleur : noir, orange, rouge, bleu, vert ; @param sizes ; @param priorite ; @param alt
+  @param type : harnais, face, chien, pack, laisse, plaque, plaque-prenom, nuit, meute1 à meute8
+  @param couleur : orange, noir, rouge, rose, turquoise, kaki ; @param sizes ; @param priorite ; @param alt
   @param fixe : la vue ne suit pas les choix en cours (lignes du panier) ; @param prenom, tel : textes imposés dans ce cas
 {%- endcomment -%}
 {%- liquid
@@ -11,6 +11,7 @@
   assign h = 1264
   assign ls = 700
   assign colore = true
+  assign photo = false
   case type
     when 'harnais'
       assign l = 1500
@@ -39,22 +40,21 @@
       assign texte_alt = 'Plaque noire à accrocher sur le harnais'
     when 'plaque-prenom'
       assign l = 1136
-      assign h = 1408
+      assign h = 1136
       assign ls = 640
-      assign colore = false
-      assign texte_alt = 'Une main accroche la plaque NALA sur le côté du harnais'
+      assign texte_alt = 'Une main accroche la plaque sur le côté du harnais'
     when 'nuit'
       assign l = 1600
       assign h = 1200
       assign ls = 820
       assign colore = false
       assign texte_alt = 'De nuit, le liseré du harnais brille dans la lumière des phares'
-    when 'trio'
-      assign l = 1360
-      assign h = 920
-      assign ls = 820
-      assign colore = false
-      assign texte_alt = 'Trois chiens assis, petit, moyen et grand, en harnais noir, orange et rouge'
+    else
+      assign l = 960
+      assign h = 1200
+      assign ls = 480
+      assign photo = true
+      assign texte_alt = 'Un chien porte son harnais Tirpa en promenade'
   endcase
   if colore
     assign nom = type | append: '-' | append: couleur
@@ -76,7 +76,7 @@
   assign grand = nom | append: '.webp' | asset_url
   assign petit = nom | append: '-s.webp' | asset_url
 -%}
-<span class="vue vue--{{ type }}">
+<span class="vue vue--{% if photo %}photo{% else %}{{ type }}{% endif %}">
   {%- if perso != blank -%}
     <img src="{{ perso | image_url: width: 1500 }}" srcset="{{ perso | image_url: width: 760 }} 760w, {{ perso | image_url: width: 1500 }} 1500w" sizes="{{ sizes }}" width="{{ perso.width }}" height="{{ perso.height }}" alt="{{ alt | escape }}" {% if priorite %}fetchpriority="high"{% else %}loading="lazy"{% endif %} {% if fixe != true %}data-colore {% render 'vue-perso' %}{% endif %}>
   {%- else -%}
@@ -92,11 +92,9 @@
     {%- when 'pack' -%}
       {% render 'plaque', x: '23.9', y: '80', l: '19.1', max: 420, base: 140, role: role, texte: prenom %}
       {% render 'plaque', x: '47.3', y: '80', l: '19', max: 470, role: role_tel, texte: tel %}
+    {%- when 'plaque-prenom' -%}
+      {% render 'plaque', x: '49.6', y: '44.1', l: '36.3', r: '8.8', i: '0.8', max: 440, base: 168, role: role, texte: prenom %}
     {%- when 'plaque' -%}
       {% render 'plaque', x: '50', y: '50', l: '75', max: 440, base: 160, role: role, texte: prenom %}
-    {%- when 'trio' -%}
-      {% render 'plaque', x: '16.8', y: '63', l: '6.3', max: 430, base: 150, role: 'fixe', texte: 'FILOU' %}
-      {% render 'plaque', x: '43.2', y: '51.9', l: '7.6', max: 430, base: 150, role: role, texte: prenom %}
-      {% render 'plaque', x: '76.8', y: '46.3', l: '9.2', max: 430, base: 150, role: 'fixe', texte: 'OSLO' %}
   {%- endcase -%}
 </span>

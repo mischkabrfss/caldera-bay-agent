@@ -9,7 +9,7 @@
   endif
   assign choisie = product.selected_variant
   assign premiere = product.selected_or_first_available_variant
-  assign connus = 'noir,orange,rouge,bleu,vert' | split: ','
+  assign connus = 'orange,noir,rouge,rose,turquoise,kaki' | split: ','
   assign couleur = 'orange'
   for option in product.options_with_values
     if option.name == 'Couleur' and choisie != blank
@@ -20,8 +20,10 @@
     endif
   endfor
   assign lignes = settings.tailles | newline_to_br | split: '<br />'
+  assign petits = 'moka;-446 -884 940 900|ruby;-390 -734 783 750|gina;-281 -609 653 625|max;-281 -544 585 560|oslo;-180 -434 470 450' | split: '|'
+  assign palier_1 = settings.palier_1 | times: 100
   if perso
-    assign vues = 'harnais,face,chien,plaque-prenom,nuit,pack'
+    assign vues = 'harnais,meute2,meute1,face,meute3,plaque-prenom,meute4,meute5,nuit,meute6,pack,meute7'
   elsif plaque_seule
     assign vues = 'plaque,plaque-prenom'
   elsif product.tags contains 'laisse'
@@ -64,7 +66,7 @@
         {%- elsif vues.size > 0 -%}
           {%- for vue in vues -%}
             {%- assign premier = forloop.first -%}
-            <li class="galerie__vue galerie__vue--{{ vue }}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: premier %}</li>
+            <li class="galerie__vue galerie__vue--{% if vue contains 'meute' %}photo{% else %}{{ vue }}{% endif %}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: premier %}</li>
           {%- endfor -%}
         {%- else -%}
           <li class="galerie__vue">{{ 'product-1' | placeholder_svg_tag }}</li>
@@ -88,48 +90,58 @@
       {%- form 'product', product, id: 'achat', class: 'achat__formulaire' -%}
         <input type="hidden" name="id" value="{{ premiere.id }}" data-id>
         {%- unless product.has_only_default_variant -%}
+          {%- assign c_couleur = '' -%}{%- assign c_taille = '' -%}{%- assign c_formule = '' -%}{%- assign c_autres = '' -%}
           {%- for option in product.options_with_values -%}
             {%- assign cle = option.name | handleize -%}
             {%- assign position = option.position -%}
-            <fieldset class="choix choix--{{ cle }}" data-groupe="{{ cle }}">
-              {%- if cle == 'couleur' -%}
-                <legend>{{ option.name }} : <span data-couleur-nom>{{ option.selected_value }}</span></legend>
-                <div class="pastilles">
-                  {%- for valeur in option.values -%}
-                    {%- assign coche = false -%}{%- if option.selected_value == valeur -%}{%- assign coche = true -%}{%- endif -%}
-                    {% render 'pastille', nom: 'option-couleur', valeur: valeur, coche: coche, position: position %}
-                  {%- endfor -%}
-                </div>
-              {%- elsif cle == 'formule' -%}
-                <legend>{{ option.name }}</legend>
-                <div class="formules">
-                  {%- for valeur in option.values -%}
-                    {%- assign v = product.variants | where: 'option1', valeur | first -%}
-                    <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small></span></label>
-                  {%- endfor -%}
-                </div>
-              {%- elsif cle == 'taille' -%}
-                <legend>{{ option.name }} <span>(tour de poitrine en cm)</span></legend>
-                <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Trouver sa taille</button>
-                <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
-                <div class="tailles">
-                  {%- for valeur in option.values -%}
-                    {%- assign plage = '' -%}
-                    {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
-                    <label class="taille"><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
-                  {%- endfor -%}
-                </div>
-              {%- else -%}
-                <legend>{{ option.name }}</legend>
-                <div class="tailles tailles--libre">
-                  {%- for valeur in option.values -%}
-                    <label class="taille"><input type="radio" name="option-{{ position }}" value="{{ valeur | escape }}" data-option="{{ position }}" {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong></span></label>
-                  {%- endfor -%}
-                </div>
-              {%- endif -%}
-              <p class="erreur" data-erreur hidden></p>
-            </fieldset>
+            {%- capture champ -%}
+              <fieldset class="choix choix--{{ cle }}" data-groupe="{{ cle }}">
+                {%- if cle == 'couleur' -%}
+                  <legend>{{ option.name }} : <span data-couleur-nom>{{ option.selected_value }}</span></legend>
+                  <div class="pastilles">
+                    {%- for valeur in option.values -%}
+                      {%- assign coche = false -%}{%- if option.selected_value == valeur -%}{%- assign coche = true -%}{%- endif -%}
+                      {% render 'pastille', nom: 'option-couleur', valeur: valeur, coche: coche, position: position %}
+                    {%- endfor -%}
+                  </div>
+                {%- elsif cle == 'formule' -%}
+                  <legend>{{ option.name }}</legend>
+                  <div class="formules">
+                    {%- for valeur in option.values -%}
+                      {%- assign v = product.variants | where: 'option1', valeur | first -%}
+                      <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small>{% if settings.paliers_actifs and v.price >= palier_1 %}<em>3e plaque offerte, mot au choix</em>{% endif %}</span></label>
+                    {%- endfor -%}
+                  </div>
+                {%- elsif cle == 'taille' -%}
+                  <legend>{{ option.name }} <span>(tour de poitrine en cm)</span></legend>
+                  <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Trouver sa taille</button>
+                  <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
+                  <div class="tailles">
+                    {%- for valeur in option.values -%}
+                      {%- assign plage = '' -%}
+                      {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
+                      <label class="taille" data-reveille><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}><span>{% if perso and forloop.index <= petits.size %}{%- assign p = petits[forloop.index0] | split: ';' -%}<t-chien race="{{ p[0] }}" pose="debout" nom="{{ valeur | escape }}" data-vue="{{ p[1] }}" data-survol></t-chien>{% endif %}<strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <legend>{{ option.name }}</legend>
+                  <div class="tailles tailles--libre">
+                    {%- for valeur in option.values -%}
+                      <label class="taille"><input type="radio" name="option-{{ position }}" value="{{ valeur | escape }}" data-option="{{ position }}" {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong></span></label>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                <p class="erreur" data-erreur hidden></p>
+              </fieldset>
+            {%- endcapture -%}
+            {%- case cle -%}
+              {%- when 'couleur' -%}{%- assign c_couleur = champ -%}
+              {%- when 'taille' -%}{%- assign c_taille = champ -%}
+              {%- when 'formule' -%}{%- assign c_formule = champ -%}
+              {%- else -%}{%- assign c_autres = c_autres | append: champ -%}
+            {%- endcase -%}
           {%- endfor -%}
+          {{ c_couleur }}{{ c_taille }}{{ c_autres }}
           <noscript><label>Variante <select class="champ" name="id">{%- for v in product.variants -%}<option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>{{ v.title }}</option>{%- endfor -%}</select></label></noscript>
         {%- endunless -%}
         {%- if perso -%}
@@ -137,15 +149,18 @@
             {% render 'champ-prenom', id: 'prenom-achat', nom: 'properties[Prénom]', libelle: 'Son prénom, tel qu’il sera écrit', obligatoire: true %}
             <p class="erreur" data-erreur hidden></p>
           </div>
+        {%- elsif plaque_seule -%}
+          <div class="saisie" data-groupe="prenom">
+            {% render 'champ-prenom', id: 'texte-achat', nom: 'properties[Texte]', libelle: 'Texte de la plaque', obligatoire: true %}
+            <p class="erreur" data-erreur hidden></p>
+          </div>
+        {%- endif -%}
+        {{ c_formule }}
+        {%- if perso -%}
           <div class="saisie" data-groupe="tel" data-pack>
             <label class="champ__libelle" for="tel-achat">Votre numéro, sur la deuxième plaque</label>
             <input class="champ" id="tel-achat" name="properties[Téléphone]" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="06 39 98 12 34" data-champ="tel">
             <p class="note">Il sera lisible par tous sur le harnais. Choisissez un numéro que vous acceptez de montrer.</p>
-            <p class="erreur" data-erreur hidden></p>
-          </div>
-        {%- elsif plaque_seule -%}
-          <div class="saisie" data-groupe="prenom">
-            {% render 'champ-prenom', id: 'texte-achat', nom: 'properties[Texte]', libelle: 'Texte de la plaque', obligatoire: true %}
             <p class="erreur" data-erreur hidden></p>
           </div>
         {%- endif -%}

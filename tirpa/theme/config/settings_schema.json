@@ -2,38 +2,14 @@
   {
     "name": "theme_info",
     "theme_name": "Tirpa",
-    "theme_version": "1.0.0",
+    "theme_version": "2.0.0",
     "theme_author": "Tirpa",
     "theme_documentation_url": "https://help.shopify.com/fr/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/fr"
   },
   {
-    "name": "Couleurs et icône",
+    "name": "Icône et partage",
     "settings": [
-      {
-        "type": "color",
-        "id": "jaune",
-        "label": "Jaune (haut de page, boutons sur fond sombre)",
-        "default": "#D9F24A"
-      },
-      {
-        "type": "color",
-        "id": "encre",
-        "label": "Encre (textes, boutons, pied de page)",
-        "default": "#14171A"
-      },
-      {
-        "type": "color",
-        "id": "orange",
-        "label": "Orange (laisse, détails)",
-        "default": "#FF6A1A"
-      },
-      {
-        "type": "color",
-        "id": "gris",
-        "label": "Gris clair (fonds)",
-        "default": "#EEF2F1"
-      },
       {
         "type": "image_picker",
         "id": "favicon",
@@ -69,6 +45,103 @@
         "type": "product",
         "id": "plaque",
         "label": "Plaque supplémentaire"
+      }
+    ]
+  },
+  {
+    "name": "Offres et paliers",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Le thème affiche les offres. Shopify les applique : chaque code et chaque réduction automatique doit exister dans Réductions, avec les mêmes montants et les mêmes dates."
+      },
+      {
+        "type": "header",
+        "content": "Calendrier des offres"
+      },
+      {
+        "type": "textarea",
+        "id": "offres",
+        "label": "Une offre par ligne : début | fin | code | montant € | dès € | titre | phrase | décor",
+        "default": "2026-12-26 | 2027-01-06 | NOEL | 5 | 50 | Les douze pattes de Noël | Le Père Noël a oublié quelqu’un ? Il a laissé 5 € dans la niche. | neige\n2027-02-01 | 2027-02-14 | COEUR | 5 | 50 | Le grand amour a quatre pattes | Celui qui vous attend derrière la porte mérite un cadeau. |\n2027-07-01 | 2027-07-31 | VACANCES | 5 | 50 | Il part avec vous | Son prénom sur le dos, votre numéro à côté : prêt pour la route. |\n2027-08-24 | 2027-08-28 | JOURNEEDUCHIEN | 5 | 50 | C’est sa journée | Le 26 août, on fête les chiens. Le vôtre d’abord. |\n2027-10-25 | 2027-10-31 | OUAF | 5 | 50 | Même pas peur du noir | Le liseré brille dans les phares, le prénom aussi. |\n2027-11-26 | 2027-11-29 | NOIR | 5 | 50 | Le week-end des promeneurs | Quatre jours, un code, rien à calculer. |\n2027-12-01 | 2027-12-24 | NOEL27 | 5 | 50 | Lui aussi a été sage | Un cadeau à son nom, sous le sapin ou sous la table. | neige",
+        "info": "Dates en AAAA-MM-JJ, fin comprise. Hors des dates, l’offre disparaît toute seule. Décor : neige, ou rien."
+      },
+      {
+        "type": "number",
+        "id": "offre_limite",
+        "label": "Nombre maximum d’utilisations par code",
+        "default": 100,
+        "info": "Le même que dans Shopify. 0 pour ne rien afficher."
+      },
+      {
+        "type": "header",
+        "content": "Paliers du panier"
+      },
+      {
+        "type": "checkbox",
+        "id": "paliers_actifs",
+        "label": "Afficher les paliers",
+        "default": true,
+        "info": "À décocher si les trois réductions automatiques n’existent pas dans Shopify."
+      },
+      {
+        "type": "number",
+        "id": "palier_1",
+        "label": "Assis : plaque offerte dès (€)",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "palier_2",
+        "label": "Donne la patte : dès (€)",
+        "default": 85
+      },
+      {
+        "type": "number",
+        "id": "gain_2",
+        "label": "Donne la patte : remise (€)",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "palier_3",
+        "label": "Roule-toi : dès (€)",
+        "default": 120
+      },
+      {
+        "type": "number",
+        "id": "gain_3",
+        "label": "Roule-toi : remise (€)",
+        "default": 20
+      },
+      {
+        "type": "text",
+        "id": "idees",
+        "label": "Mots proposés pour la plaque offerte",
+        "default": "GENTIL, CHEF, AFFAMÉ, CÂLIN, PAS TOUCHE, FRISBEE",
+        "info": "12 caractères au plus par mot."
+      },
+      {
+        "type": "header",
+        "content": "Bienvenue"
+      },
+      {
+        "type": "text",
+        "id": "bienvenue_code",
+        "label": "Code donné aux inscrits",
+        "default": "BIENVENUE"
+      },
+      {
+        "type": "number",
+        "id": "bienvenue_montant",
+        "label": "Montant (€)",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "bienvenue_des",
+        "label": "Dès (€)",
+        "default": 50
       }
     ]
   },
@@ -132,6 +205,13 @@
         "label": "Une taille par ligne : nom | tour mini | tour maxi | poids",
         "default": "XS | 38 | 46 | 4 à 6 kg\nS | 44 | 55 | 5 à 11 kg\nM | 55 | 67 | 10 à 20 kg\nL | 67 | 84 | 21 à 30 kg\nXL | 80 | 107 | 32 à 40 kg",
         "info": "Tour de poitrine en centimètres. Les noms doivent être ceux des variantes du produit."
+      },
+      {
+        "type": "textarea",
+        "id": "races",
+        "label": "Tailles habituelles par race : race | taille",
+        "default": "Beagle | M\nBerger allemand | L ou XL\nBerger australien | L\nBichon frisé | S\nBorder collie | M ou L\nBoston terrier | S ou M\nBouledogue français | M\nBouvier bernois | XL\nBoxer | L ou XL\nBeauceron | XL\nCane corso | XL\nCaniche moyen | M\nCaniche toy | trop petit\nCarlin | M\nCavalier king charles | S ou M\nChihuahua | trop petit\nCocker | M\nCorgi | M\nDalmatien | L\nÉpagneul breton | M ou L\nFox-terrier | S ou M\nGolden retriever | L\nHusky | L\nJack Russell | S\nLabrador | L\nMalinois | L\nRottweiler | XL\nSetter | L\nShiba | M\nShih tzu | S\nStaffie | L\nTeckel | S\nWestie | S ou M\nWhippet | M\nYorkshire | trop petit",
+        "info": "Un ordre de grandeur. Le site demande toujours de mesurer."
       }
     ]
   },
@@ -144,13 +224,13 @@
       },
       {
         "type": "image_picker",
-        "id": "vue_noir",
-        "label": "Harnais noir"
+        "id": "vue_orange",
+        "label": "Harnais orange"
       },
       {
         "type": "image_picker",
-        "id": "vue_orange",
-        "label": "Harnais orange"
+        "id": "vue_noir",
+        "label": "Harnais noir"
       },
       {
         "type": "image_picker",
@@ -159,13 +239,18 @@
       },
       {
         "type": "image_picker",
-        "id": "vue_bleu",
-        "label": "Harnais bleu"
+        "id": "vue_rose",
+        "label": "Harnais rose"
       },
       {
         "type": "image_picker",
-        "id": "vue_vert",
-        "label": "Harnais vert"
+        "id": "vue_turquoise",
+        "label": "Harnais turquoise"
+      },
+      {
+        "type": "image_picker",
+        "id": "vue_kaki",
+        "label": "Harnais kaki"
       },
       {
         "type": "text",

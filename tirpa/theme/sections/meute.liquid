@@ -1,0 +1,86 @@
+{%- liquid
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lien = harnais.url | default: routes.all_products_collection_url
+  assign teintes = 'orange,noir,rouge,rose,turquoise,kaki' | split: ','
+-%}
+<t-meute class="meute coupe" id="meute">
+  <div class="page meute__tete">
+    <div>
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <p class="chapeau">{{ section.settings.texte }}</p>
+    </div>
+    <fieldset class="essais"><legend class="cache">Couleur du harnais</legend>{% render 'couleurs', nom: 'monde', photo: true %}</fieldset>
+  </div>
+  <div class="defile">
+    {%- for teinte in teintes -%}
+      {%- assign lignes = section.settings[teinte] | newline_to_br | split: '<br />' -%}
+      {%- assign siennes = 0 -%}
+      {%- for block in section.blocks -%}{%- if block.settings.couleur == teinte and block.settings.image != blank -%}{%- assign siennes = siennes | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      <ul class="defile__piste" role="list" tabindex="0" aria-label="Le harnais {{ teinte }} sur plusieurs chiens" data-serie="{{ teinte }}" {% unless teinte == 'orange' %}hidden{% endunless %}>
+        {%- if siennes > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.couleur == teinte and block.settings.image != blank -%}
+              <li class="photo" {{ block.shopify_attributes }}><a href="{{ lien }}?couleur={{ teinte }}{% if block.settings.taille != blank %}&taille={{ block.settings.taille | url_encode }}{% endif %}">
+                <span class="photo__cadre">{{ block.settings.image | image_url: width: 960 | image_tag: widths: '480, 960', sizes: '(min-width: 990px) 400px, 78vw', loading: 'lazy' }}<span class="photo__meme">Je veux le même</span></span>
+                <span class="photo__bas"><b class="nom">{{ block.settings.nom | upcase | escape }}</b><small>{{ block.settings.race | escape }}{% if block.settings.taille != blank %}, taille {{ block.settings.taille | escape }}{% endif %}</small></span>
+              </a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for ligne in lignes -%}
+            {%- assign p = ligne | strip | split: '|' -%}
+            {%- if p.size > 1 -%}
+              {%- assign nom = p[0] | strip -%}{%- assign race = p[1] | strip -%}{%- assign taille = p[2] | strip -%}
+              {%- assign fichier = 'meute' | append: forloop.index | append: '-' | append: teinte -%}
+              <li class="photo"><a href="{{ lien }}?couleur={{ teinte }}{% if taille != blank %}&taille={{ taille }}{% endif %}">
+                <span class="photo__cadre"><img src="{{ fichier | append: '.webp' | asset_url }}" srcset="{{ fichier | append: '-s.webp' | asset_url }} 480w, {{ fichier | append: '.webp' | asset_url }} 960w" sizes="(min-width: 990px) 400px, 78vw" width="960" height="1200" loading="lazy" alt="{{ race | escape }} avec le harnais Tirpa {{ teinte }}"><span class="photo__meme">Je veux le même</span></span>
+                <span class="photo__bas"><b class="nom">{{ nom | upcase | escape }}</b><small>{{ race | escape }}{% if taille != blank %}, souvent en {{ taille | escape }}{% endif %}</small></span>
+              </a></li>
+              {%- if forloop.index == 2 -%}
+                <li class="photo photo--vous"><a href="{{ lien }}?couleur={{ teinte }}">
+                  <span class="photo__cadre">{% render 'vue', type: 'harnais', couleur: teinte, sizes: '(min-width: 990px) 400px, 78vw' %}<span class="photo__meme">Créer le sien</span></span>
+                  <span class="photo__bas"><b class="nom" data-prenom>NALA</b><small>Et le vôtre ?</small></span>
+                </a></li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+  <div class="page">
+    <div class="defile__bas">
+      <span class="fil-laisse" data-fil aria-hidden="true"><i></i></span>
+      <div class="fleches"><button class="rond" type="button" data-pas="-1">{% render 'icone', nom: 'precedent' %}<span class="cache">Photos précédentes</span></button><button class="rond" type="button" data-pas="1">{% render 'icone', nom: 'suivant' %}<span class="cache">Photos suivantes</span></button></div>
+    </div>
+    {%- if section.settings.note != blank -%}<p class="petit defile__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</t-meute>
+{% schema %}
+{
+  "name": "La meute par couleur",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Choisissez sa couleur, rencontrez la meute" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Touchez une couleur : toute la boutique s’habille avec." },
+    { "type": "text", "id": "note", "label": "Petite ligne sous les photos", "default": "Images d’ambiance créées pour illustrer les couleurs. La taille dépend du tour de poitrine : mesurez-le avant de commander." },
+    { "type": "header", "content": "Photos du thème : prénom | race | taille, une ligne par photo" },
+    { "type": "textarea", "id": "orange", "label": "Orange", "default": "Max | Golden retriever | L\nCaramel | Croisé épagneul | L\nTwist | Croisé jack russell | S\nUgo | Épagneul breton | M\nOscar | Basset hound | L\nPixel | Border collie | M\nRocky | Croisé terrier | M\nBiscuit | Croisé berger | M" },
+    { "type": "textarea", "id": "noir", "label": "Noir", "default": "Oslo | Husky | L\nSushi | Shiba | M\nDomino | Dalmatien | L\nRex | Berger allemand | XL\nNeige | Samoyède | L\nYuki | Shiba | M\nRocco | Croisé staffie | L\nIgloo | Berger blanc | XL" },
+    { "type": "textarea", "id": "rouge", "label": "Rouge", "default": "Ours | Croisé bouvier | XL\nJazz | Berger australien | L\nRéglisse | Labrador noir | L\nTitou | Westie | S\nRuby | Cocker | M\nLuna | Border collie | M\nToast | Corgi | M\nBruno | Croisé berger | L" },
+    { "type": "textarea", "id": "rose", "label": "Rose", "default": "Daisy | Croisée cavalier | S\nPompon | Bichon frisé | S\nLila | Golden retriever | L\nCoco | Caniche | M\nSakura | Bouledogue français | M\nNouka | Berger australien | L\nGina | Bouledogue français | M\nPerle | Croisée lévrier | M" },
+    { "type": "textarea", "id": "turquoise", "label": "Turquoise", "default": "Tao | Labrador noir | L\nNanouk | Husky | L\nGus | Boston terrier | S\nLola | Croisée terrier | S\nPlouf | Golden retriever | L\nZeus | Braque de Weimar | L\nSky | Husky roux | L\nPacha | Croisé épagneul | M" },
+    { "type": "textarea", "id": "kaki", "label": "Kaki", "default": "Moka | Labrador chocolat | L\nRobin | Croisé pointer | L\nFilou | Griffon | M\nSaucisse | Teckel à poil dur | S\nOtto | Braque hongrois | L\nAthos | Croisé doberman | XL\nRio | Croisé berger | L\nArgos | Bouvier bernois | XL" }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Votre photo", "settings": [
+      { "type": "paragraph", "content": "Dès qu’une couleur a une de vos photos, celles du thème disparaissent pour cette couleur." },
+      { "type": "image_picker", "id": "image", "label": "Photo verticale" },
+      { "type": "text", "id": "nom", "label": "Prénom" },
+      { "type": "text", "id": "race", "label": "Race" },
+      { "type": "text", "id": "taille", "label": "Taille portée" },
+      { "type": "select", "id": "couleur", "label": "Couleur du harnais", "default": "orange", "options": [{ "value": "orange", "label": "Orange" }, { "value": "noir", "label": "Noir" }, { "value": "rouge", "label": "Rouge" }, { "value": "rose", "label": "Rose" }, { "value": "turquoise", "label": "Turquoise" }, { "value": "kaki", "label": "Kaki" }] }
+    ] }
+  ],
+  "presets": [{ "name": "La meute par couleur" }]
+}
+{% endschema %}

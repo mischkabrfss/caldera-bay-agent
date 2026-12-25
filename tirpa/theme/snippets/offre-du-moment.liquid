@@ -1,0 +1,40 @@
+{%- comment -%}
+  L'offre en cours d'après le calendrier des réglages, sur une ligne, champs séparés par une barre :
+  0 début | 1 fin | 2 code | 3 montant | 4 dès | 5 titre | 6 phrase | 7 décor | 8 fin en toutes lettres | 9 durée en jours | 10 jours passés
+  Vide quand aucune offre ne court.
+{%- endcomment -%}
+{%- liquid
+  assign mois = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
+  assign jour = 'now' | date: '%Y%m%d' | plus: 0
+  assign lignes = settings.offres | newline_to_br | split: '<br />'
+  for ligne in lignes
+    assign o = ligne | strip | split: '|'
+    if o.size < 6
+      continue
+    endif
+    assign debut = o[0] | strip
+    assign fin = o[1] | strip
+    assign du = debut | remove: '-' | plus: 0
+    assign au = fin | remove: '-' | plus: 0
+    if jour >= du and jour <= au
+      assign a = debut | append: ' 12:00:00' | date: '%s' | plus: 0
+      assign b = fin | append: ' 12:00:00' | date: '%s' | plus: 0
+      assign n = 'now' | date: '%Y-%m-%d' | append: ' 12:00:00' | date: '%s' | plus: 0
+      assign duree = b | minus: a | plus: 43200 | divided_by: 86400 | plus: 1
+      assign passes = n | minus: a | plus: 43200 | divided_by: 86400
+      assign m = fin | split: '-'
+      assign rang = m[1] | plus: 0 | minus: 1
+      assign quand = m[2] | plus: 0
+      if quand == 1
+        assign quand = '1er'
+      endif
+      echo debut | append: '|' | append: fin
+      for i in (2..7)
+        assign champ = o[i] | strip
+        echo '|' | append: champ
+      endfor
+      echo '|' | append: quand | append: ' ' | append: mois[rang] | append: '|' | append: duree | append: '|' | append: passes
+      break
+    endif
+  endfor
+-%}

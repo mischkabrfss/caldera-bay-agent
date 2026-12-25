@@ -1,0 +1,28 @@
+{%- comment -%} Le bon de réduction de l'offre en cours : montant, code, jours restants. Rien quand aucune offre ne court. {%- endcomment -%}
+{%- capture offre -%}{% render 'offre-du-moment' %}{%- endcapture -%}
+{%- assign o = offre | strip | split: '|' -%}
+{%- if o.size > 9 -%}
+  {%- liquid
+    assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+    assign lien = harnais.url | default: routes.all_products_collection_url
+    assign duree = o[9] | plus: 0
+    assign passes = o[10] | plus: 0
+    assign reste = duree | minus: passes
+  -%}
+  <div class="coupon" id="offre" data-du="{{ o[0] }}" data-au="{{ o[1] }}">
+    <p class="coupon__gain"><span class="cache">Réduction de </span><span aria-hidden="true">−</span>{{ o[3] | escape }} €</p>
+    <div class="coupon__texte">
+      <h3>{{ o[5] | escape }}</h3>
+      {%- if o[6] != blank -%}<p>{{ o[6] | escape }}</p>{%- endif -%}
+      <p><strong>Jusqu’au {{ o[8] }}, à minuit.</strong> <span data-reste>{% if reste == 1 %}Dernier jour.{% else %}Encore {{ reste }} jours.{% endif %}</span></p>
+      {%- if duree < 15 -%}
+        <p class="pattes" aria-hidden="true" data-pattes>{%- for i in (1..duree) -%}<svg viewBox="0 0 24 24" {% if i <= passes %}class="passe"{% endif %}><path d="M12 11.2c3.2 0 6.3 3 6.3 6.1 0 2.3-1.7 3.2-3.3 3.2-1.2 0-2-.5-3-.5s-1.8.5-3 .5c-1.6 0-3.3-.9-3.3-3.2 0-3.1 3.1-6.1 6.3-6.1Z"/><ellipse cx="4.2" cy="11.6" rx="2.1" ry="2.9" transform="rotate(-24 4.2 11.6)"/><ellipse cx="8.8" cy="6.4" rx="2.2" ry="3.2" transform="rotate(-8 8.8 6.4)"/><ellipse cx="15.2" cy="6.4" rx="2.2" ry="3.2" transform="rotate(8 15.2 6.4)"/><ellipse cx="19.8" cy="11.6" rx="2.1" ry="2.9" transform="rotate(24 19.8 11.6)"/></svg>{%- endfor -%}</p>
+      {%- endif -%}
+    </div>
+    <div class="coupon__prendre">
+      <span class="coupon__code">{{ o[2] | escape }}</span>
+      <a class="bouton" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien }}" data-prendre-code="{{ o[2] | escape }}" data-montant="{{ o[3] }}" data-des="{{ o[4] }}">Prendre le code</a>
+    </div>
+    <p class="petit">Dès {{ o[4] }} € d’achat, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes{% endif %}. Il s’applique tout seul dans votre panier. Il ne s’ajoute pas à la remise des paliers : la plus forte des deux est gardée.</p>
+  </div>
+{%- endif -%}

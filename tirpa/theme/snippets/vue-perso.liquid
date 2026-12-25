@@ -1,6 +1,6 @@
 {%- comment -%} Photos du marchand par couleur, lues par le script quand le client change de coloris. {%- endcomment -%}
 {%- liquid
-  assign cles = 'vue_noir,vue_orange,vue_rouge,vue_bleu,vue_vert' | split: ','
+  assign cles = 'vue_orange,vue_noir,vue_rouge,vue_rose,vue_turquoise,vue_kaki' | split: ','
   capture adresses
     for cle in cles
       if settings[cle] != blank
@@ -12,4 +12,4 @@
     endfor
   endcapture
 -%}
-{%- if adresses != '||||' -%}data-perso="{{ adresses }}"{%- endif -%}
+{%- if adresses != '|||||' -%}data-perso="{{ adresses }}"{%- endif -%}

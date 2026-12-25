@@ -10,12 +10,19 @@
   assign p_laisse = laisse.price | default: 2490
   assign p_plaque = plaque.price | default: 690
   assign p_separe = p_seul | plus: p_laisse | plus: p_plaque
+  assign gain = p_separe | minus: p_pack
+  assign palier_1 = settings.palier_1 | times: 100
+  assign palier_2 = settings.palier_2 | times: 100
+  assign palier_3 = settings.palier_3 | times: 100
+  assign gain_2 = settings.gain_2 | times: 100
+  assign gain_3 = settings.gain_3 | times: 100
 -%}
-<section class="offre bande" id="formules">
+<section class="offre sur-monde coupe bande" id="formules">
   <div class="page">
     <h2 class="titre">{{ section.settings.titre | escape }}</h2>
     <p class="chapeau">{{ section.settings.texte }}</p>
     <div class="offre__grille">
+      <t-chien class="offre__balade" pose="balade" race="filou" data-gens="maman" data-bonnet></t-chien>
       <article class="formule">
         <div class="formule__vue">{% render 'vue', type: 'harnais', sizes: '(min-width: 990px) 34vw, 90vw' %}</div>
         <div class="formule__texte">
@@ -24,38 +31,58 @@
           <ul class="liste" role="list">
             <li>{% render 'icone', nom: 'coche' %}<span>Le harnais, dans la couleur de votre choix</span></li>
             <li>{% render 'icone', nom: 'coche' %}<span>Une plaque à son prénom</span></li>
-            <li>{% render 'icone', nom: 'coche' %}<span>La livraison en France</span></li>
           </ul>
           <a class="bouton bouton--clair" href="{{ lien }}?formule=harnais">Choisir le harnais seul</a>
         </div>
       </article>
-      <article class="formule formule--pack">
-        <div class="formule__vue">{% render 'vue', type: 'pack', sizes: '(min-width: 990px) 50vw, 90vw' %}</div>
+      <article class="formule formule--pack encre">
+        <div class="formule__vue">{% render 'vue', type: 'pack', sizes: '(min-width: 990px) 30vw, 90vw' %}</div>
         <div class="formule__texte">
           <h3>Pack Balade <span class="conseil">{{ section.settings.conseil | escape }}</span></h3>
           <p class="formule__prix">{% render 'prix', centimes: p_pack %}</p>
-          <ul class="liste" role="list">
+          {%- if gain > 0 -%}<p class="formule__gain">{% render 'prix', centimes: gain %} de moins qu’à l’unité</p>{%- endif -%}
+          <ul class="liste liste--oui" role="list">
             <li>{% render 'icone', nom: 'coche' %}<span>Le harnais et sa plaque à son prénom</span></li>
-            <li>{% render 'icone', nom: 'coche' %}<span>La laisse assortie, <strong>{% render 'prix', centimes: p_laisse %}</strong> seule</span></li>
-            <li>{% render 'icone', nom: 'coche' %}<span>Une deuxième plaque avec votre numéro, <strong>{% render 'prix', centimes: p_plaque %}</strong> seule</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>La laisse assortie, {% render 'prix', centimes: p_laisse %} seule</span></li>
+            <li>{% render 'icone', nom: 'coche' %}<span>Une plaque avec votre numéro, {% render 'prix', centimes: p_plaque %} seule</span></li>
+            {%- if settings.paliers_actifs and p_pack >= palier_1 -%}<li>{% render 'icone', nom: 'coche' %}<span><strong>Offerte en plus :</strong> une plaque avec le mot de votre choix</span></li>{%- endif -%}
           </ul>
           <a class="bouton" href="{{ lien }}?formule=pack">Choisir le Pack Balade</a>
-          {%- if p_separe > p_pack -%}
-            <p class="note">Les trois achetés un par un : {% render 'prix', centimes: p_separe %}.</p>
-          {%- endif -%}
         </div>
       </article>
     </div>
+    {% render 'coupon' %}
+    {%- if settings.paliers_actifs -%}
+      <div class="tours">
+        <h3 class="sous-titre">{{ section.settings.titre_tours | escape }}</h3>
+        <p class="chapeau">{{ section.settings.texte_tours }}</p>
+        <ol class="tours__liste" role="list">
+          <li class="tour"><t-chien pose="assis" race="nala" data-bonnet></t-chien><b>Assis !</b><strong>Dès {% render 'prix', centimes: palier_1 %}, une plaque offerte</strong><span>Un deuxième mot à accrocher, au choix.</span></li>
+          <li class="tour"><t-chien pose="patte" race="max" data-bonnet></t-chien><b>Donne la patte !</b><strong>Dès {% render 'prix', centimes: palier_2 %}, −{% render 'prix', centimes: gain_2 %}</strong><span>Et la plaque offerte aussi.</span></li>
+          <li class="tour"><t-chien pose="roule" race="ruby"></t-chien><b>Roule-toi !</b><strong>Dès {% render 'prix', centimes: palier_3 %}, −{% render 'prix', centimes: gain_3 %}</strong><span>Et la plaque offerte aussi.</span></li>
+        </ol>
+        <p class="petit">Tout s’applique seul dans le panier. La plaque offerte demande {% render 'prix', centimes: palier_1 %} de harnais ou de laisse, une par commande. Les remises en euros ne s’ajoutent pas entre elles : la plus forte est gardée.</p>
+      </div>
+    {%- endif -%}
+    <ul class="promesses promesses--rang" role="list">
+      <li>{% render 'icone', nom: 'camion' %}<span>Livraison comprise en France</span></li>
+      <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
+      <li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? On vous renvoie la bonne</span></li>
+      <li>{% render 'icone', nom: 'bouclier' %}<span>Garantie légale de 2 ans</span></li>
+    </ul>
   </div>
 </section>
+{% if request.design_mode and settings.paliers_actifs %}<p class="page alerte"><strong>Paliers affichés :</strong> les trois réductions automatiques doivent exister dans Shopify, sinon décochez « Afficher les paliers » dans les paramètres du thème. Les montants sont dans la notice. Ce message n’est visible que dans l’éditeur.</p>{% endif %}
 {% schema %}
 {
-  "name": "Les deux formules",
+  "name": "Formules et paliers",
   "settings": [
-    { "type": "text", "id": "titre", "label": "Titre", "default": "Deux formules, aucun faux rabais" },
-    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Pas de compte à rebours, pas de prix barré gonflé." },
-    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" }
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Tout seul, ou prêt à partir ?" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le prix affiché est le prix payé, livraison comprise." },
+    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" },
+    { "type": "text", "id": "titre_tours", "label": "Titre des paliers", "default": "Trois tours, trois récompenses" },
+    { "type": "inline_richtext", "id": "texte_tours", "label": "Texte des paliers", "default": "Votre panier monte, il fait son tour, la récompense tombe toute seule." }
   ],
-  "presets": [{ "name": "Les deux formules" }]
+  "presets": [{ "name": "Formules et paliers" }]
 }
 {% endschema %}

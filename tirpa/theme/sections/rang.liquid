@@ -1,0 +1,22 @@
+{%- assign noms = section.settings.noms | split: ',' -%}
+<div class="rang" aria-hidden="true">
+  <div class="rang__ruban">
+    {%- for i in (1..2) -%}
+      <ul role="list">
+        {%- for nom in noms -%}
+          {%- if forloop.index0 == 0 or forloop.index0 == 8 -%}<li><span class="nom" data-prenom>NALA</span></li>{%- endif -%}
+          <li><span class="nom">{{ nom | strip | upcase | escape }}</span></li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Rang de plaques",
+  "settings": [
+    { "type": "textarea", "id": "noms", "label": "Prénoms, séparés par des virgules", "default": "Biscuit, Oslo, Cannelle, Filou, Balto, Ruby, Cookie, Max, Capri, Gina, Bowie, Caramel, Moka, Banjo, Luna, Chipie", "info": "Le prénom tapé par le visiteur s’ajoute tout seul." }
+  ],
+  "presets": [{ "name": "Rang de plaques" }]
+}
+{% endschema %}

@@ -1,11 +1,6 @@
 {
   "current": "Default",
   "presets": {
-    "Default": {
-      "jaune": "#D9F24A",
-      "encre": "#14171A",
-      "orange": "#FF6A1A",
-      "gris": "#EEF2F1"
-    }
+    "Default": {}
   }
 }

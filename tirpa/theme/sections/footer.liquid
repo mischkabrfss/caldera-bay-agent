@@ -2,7 +2,7 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien_harnais = harnais.url | default: routes.all_products_collection_url
 -%}
-<footer class="pied encre">
+<footer class="pied encre coupe">
   {%- if request.design_mode -%}
     {%- capture manque -%}
       {%- if settings.societe == blank %}nom ou société, {% endif -%}
@@ -18,6 +18,26 @@
       <p class="page alerte"><strong>Avant d’ouvrir :</strong> dans « Paramètres du thème » puis « Informations légales », il manque {{ manque | append: '.' | replace: ',.', '.' }} Ce message n’est visible que dans l’éditeur.</p>
     {%- endif -%}
   {%- endif -%}
+  <div class="page">
+    <div class="courrier" id="courrier">
+      <div>
+        <h2 class="courrier__titre">{{ section.settings.titre_courrier | escape }}</h2>
+        <p>{{ section.settings.texte_courrier }}</p>
+      </div>
+      {%- form 'customer', id: 'inscription', class: 'demande' -%}
+        <input type="hidden" name="contact[tags]" value="nouvelles">
+        {%- if form.posted_successfully? -%}
+          <p role="status"><strong>Bienvenue dans la meute.</strong> Votre code : <b class="nom">{{ settings.bienvenue_code | escape }}</b></p>
+          <a class="bouton" href="/discount/{{ settings.bienvenue_code | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ settings.bienvenue_code | escape }}" data-montant="{{ settings.bienvenue_montant }}" data-des="{{ settings.bienvenue_des }}">Le prendre</a>
+        {%- else -%}
+          <div class="demande__champ"><label class="champ__libelle" for="courriel-pied">Votre e-mail</label><input class="champ" id="courriel-pied" type="email" name="contact[email]" autocomplete="email" required placeholder="vous@exemple.fr"></div>
+          <button class="bouton" type="submit">M’inscrire</button>
+          {%- if form.errors -%}<p class="erreur" role="alert">Vérifiez votre adresse e-mail, puis réessayez.</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      <p class="petit">Vous acceptez de recevoir nos e-mails. Un lien en bas de chacun suffit pour arrêter. <a href="{% if shop.privacy_policy != blank %}{{ shop.privacy_policy.url }}{% else %}{% render 'lien-page', page: 'confidentialite' %}{% endif %}">Vos données</a>.</p>
+    </div>
+  </div>
   <div class="page pied__haut">
     <p class="pied__phrase">{{ section.settings.phrase | escape }}</p>
     <nav class="pied__liens" aria-label="Pied de page">
@@ -40,6 +60,7 @@
           <li><a href="{% if shop.privacy_policy != blank %}{{ shop.privacy_policy.url }}{% else %}{% render 'lien-page', page: 'confidentialite' %}{% endif %}">Confidentialité</a></li>
           <li><a href="{% render 'lien-page', page: 'mentions-legales' %}">Mentions légales</a></li>
           <li hidden data-cookies><button type="button">Gérer les cookies</button></li>
+          <li><button type="button" data-fige-bouton>Arrêter les animations</button></li>
         </ul>
       </div>
       {%- if settings.tiktok != blank or settings.instagram != blank or settings.facebook != blank or settings.youtube != blank -%}
@@ -70,6 +91,8 @@
   "name": "Pied de page",
   "settings": [
     { "type": "text", "id": "phrase", "label": "Phrase", "default": "Le harnais qui porte son prénom." },
+    { "type": "text", "id": "titre_courrier", "label": "Lettre : titre", "default": "5 € pour faire connaissance" },
+    { "type": "inline_richtext", "id": "texte_courrier", "label": "Lettre : texte", "default": "Inscrivez-vous, le code s’affiche tout de suite. Valable dès 50 € d’achat, une fois." },
     { "type": "link_list", "id": "menu", "label": "Liens en plus" }
   ]
 }

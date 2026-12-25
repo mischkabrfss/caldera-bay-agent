@@ -11,7 +11,7 @@
     assign titre = 'Harnais anti-traction personnalisé au prénom de votre chien'
   endif
   if resume == blank and request.page_type == 'index'
-    assign resume = 'Le harnais anti-traction qui porte le prénom de votre chien. Attache sur le poitrail, liseré réfléchissant, cinq couleurs, du XS au XL. Livraison comprise en France.'
+    assign resume = 'Le harnais anti-traction qui porte le prénom de votre chien. Attache sur le poitrail, liseré réfléchissant, six couleurs, du XS au XL. Livraison comprise en France.'
   endif
 -%}
 <title>{{ titre | strip }}{% if current_tags %} : {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – page {{ current_page }}{% endif %}{% unless titre contains shop.name %} | {{ shop.name }}{% endunless %}</title>
