@@ -10,7 +10,7 @@
     assign reste = duree | minus: passes
   -%}
   <div class="coupon" id="offre" data-du="{{ o[0] }}" data-au="{{ o[1] }}">
-    <p class="coupon__gain"><span class="cache">Réduction de </span><span aria-hidden="true">−</span>{{ o[3] | escape }} €</p>
+    {%- if o[2] == 'JEU' -%}<p class="coupon__gain"><small>jusqu’à</small> {{ o[11] | escape }}</p>{%- else -%}<p class="coupon__gain"><span class="cache">Réduction de </span>{{ o[11] | escape }}</p>{%- endif -%}
     <div class="coupon__texte">
       <h3>{{ o[5] | escape }}</h3>
       {%- if o[6] != blank -%}<p>{{ o[6] | escape }}</p>{%- endif -%}
@@ -20,9 +20,14 @@
       {%- endif -%}
     </div>
     <div class="coupon__prendre">
-      <span class="coupon__code">{{ o[2] | escape }}</span>
-      <a class="bouton" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien }}" data-prendre-code="{{ o[2] | escape }}" data-montant="{{ o[3] }}" data-des="{{ o[4] }}">Prendre le code</a>
+      {%- if o[2] == 'JEU' -%}
+        <span class="coupon__code" data-code-gagne hidden></span>
+        <button class="bouton" type="button" data-ouvre-jeu>Jouer 12 secondes</button>
+      {%- else -%}
+        <span class="coupon__code">{{ o[2] | escape }}</span>
+        <a class="bouton" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien }}" data-prendre-code="{{ o[2] | escape }}" data-gain="{{ o[11] | escape }}" data-des="{{ o[4] }}">Prendre le code</a>
+      {%- endif -%}
     </div>
-    <p class="petit">Dès {{ o[4] }} € d’achat, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes{% endif %}. Il s’applique tout seul dans votre panier. Il ne s’ajoute pas à la remise des paliers : la plus forte des deux est gardée.</p>
+    <p class="petit">Dès {{ o[4] }} € d’achat, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes{% if o[2] == 'JEU' %} de chaque code{% endif %}{% endif %}. {% if o[2] == 'JEU' %}Le code{% else %}Il{% endif %} s’applique tout seul dans votre panier. Il ne s’ajoute pas à la remise des paliers : la plus forte des deux est gardée.</p>
   </div>
 {%- endif -%}

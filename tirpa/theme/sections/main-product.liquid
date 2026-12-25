@@ -19,6 +19,16 @@
       endif
     endif
   endfor
+  assign gain_pack = 0
+  if perso
+    assign laisse = settings.laisse | default: all_products['laisse-tirpa']
+    assign plaque = settings.plaque | default: all_products['plaque-tirpa']
+    assign v_seul = product.variants | where: 'option1', 'Harnais seul' | first
+    assign v_pack = product.variants | where: 'option1', 'Pack Balade' | first
+    if v_seul != blank and v_pack != blank and laisse.price > 0 and plaque.price > 0
+      assign gain_pack = v_seul.price | plus: laisse.price | plus: plaque.price | minus: v_pack.price
+    endif
+  endif
   assign lignes = settings.tailles | newline_to_br | split: '<br />'
   assign petits = 'moka;-446 -884 940 900|ruby;-390 -734 783 750|gina;-281 -609 653 625|max;-281 -544 585 560|oslo;-180 -434 470 450' | split: '|'
   assign palier_1 = settings.palier_1 | times: 100
@@ -39,6 +49,10 @@
     endunless
   endfor
   assign position = 0
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  assign o = offre | strip | split: '|'
 -%}
 <t-produit class="produit" data-url="{{ product.url }}">
   <div class="page produit__grille">
@@ -109,7 +123,7 @@
                   <div class="formules">
                     {%- for valeur in option.values -%}
                       {%- assign v = product.variants | where: 'option1', valeur | first -%}
-                      <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small>{% if settings.paliers_actifs and v.price >= palier_1 %}<em>3e plaque offerte, mot au choix</em>{% endif %}</span></label>
+                      <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small>{% if valeur contains 'Pack' %}<span class="formule-choix__plus">{% if gain_pack > 0 %}<em>{% render 'prix', centimes: gain_pack %} de moins qu’à l’unité</em>{% endif %}{% if settings.paliers_actifs and v.price >= palier_1 %}<em>3e plaque offerte, mot au choix</em>{% endif %}</span>{% endif %}</span></label>
                     {%- endfor -%}
                   </div>
                 {%- elsif cle == 'taille' -%}
@@ -168,6 +182,9 @@
         <button class="bouton bouton--large" type="submit" name="add" {% unless product.available %}disabled{% endunless %} data-ajouter><span>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</span><span data-prix-bouton>{% render 'prix', centimes: premiere.price %}</span></button>
         <p class="erreur" role="alert" data-erreur-panier hidden></p>
       {%- endform -%}
+      {%- if perso and o[2] == 'JEU' -%}
+        <button class="achat__jeu" type="button" data-ouvre-jeu data-du="{{ o[0] }}" data-au="{{ o[1] }}"><b data-dit-gain>{{ o[11] | escape }}</b><span data-dit>Jusqu’à {{ o[11] | escape }} sur le Pack Balade : jouez 12 secondes.</span>{% render 'icone', nom: 'suivant' %}</button>
+      {%- endif -%}
       <ul class="promesses" role="list">
         <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
         <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
@@ -200,7 +217,7 @@
       </div>
     </div>
   </div>
-  <div class="barre-achat" data-barre hidden>
+  <div class="barre-achat" data-barre="[data-ajouter]" hidden>
     <span class="barre-achat__texte"><strong>{{ product.title | escape }}</strong><span data-prix>{% render 'prix', centimes: premiere.price %}</span></span>
     <button class="bouton" type="submit" form="achat" {% unless product.available %}disabled{% endunless %}>Ajouter</button>
   </div>

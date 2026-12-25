@@ -2,16 +2,16 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien = harnais.url | default: routes.all_products_collection_url
   assign prix = harnais.price_min | default: 3490
-  assign neige = false
+  assign feux = false
   capture offre
     render 'offre-du-moment'
   endcapture
-  if offre contains '|neige|'
-    assign neige = true
+  if offre contains '|feux|'
+    assign feux = true
   endif
 -%}
 <t-hero class="hero">
-  {% render 'paysage', gens: true, neige: neige %}
+  {% render 'paysage', gens: true, feux: feux %}
   {% render 'fige' %}
   <div class="page hero__cadre">
     <h1 class="hero__titre">
@@ -36,6 +36,10 @@
     </form>
   </div>
 </t-hero>
+<div class="barre-achat" data-barre=".hero__carte,.offre__grille,.parc__carte" hidden>
+  <span class="barre-achat__texte"><strong>Harnais <span data-prenom>NALA</span></strong><span>{% render 'prix', centimes: prix %}</span></span>
+  <a class="bouton" href="{{ lien }}">{{ section.settings.bouton | escape }}</a>
+</div>
 {% schema %}
 {
   "name": "Haut de page",

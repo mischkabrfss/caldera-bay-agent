@@ -1,0 +1,50 @@
+{%- comment -%} La fenêtre du mini-jeu « Les 12 coups de Tirpa ». Son script et son habillage ne sont chargés qu'au premier appui. @param offre {%- endcomment -%}
+{%- liquid
+  assign o = offre | strip | split: '|'
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lien = harnais.url | default: routes.all_products_collection_url
+  assign lignes = settings.jeu_gains | newline_to_br | split: '<br />'
+  assign gains = ''
+  for ligne in lignes
+    assign g = ligne | strip | split: '|'
+    if g.size == 3
+      assign n = g[0] | strip
+      assign p = g[1] | strip
+      assign c = g[2] | strip | upcase | base64_encode
+      assign gains = gains | append: n | append: ':' | append: p | append: ':' | append: c | append: ';'
+    endif
+  endfor
+-%}
+<dialog class="jeu sur-nuit" id="jeu" aria-labelledby="jeu-titre" data-du="{{ o[0] }}" data-au="{{ o[1] }}" data-des="{{ o[4] }}" data-gains="{{ gains }}" data-essais="{{ settings.jeu_essais }}" data-fiche="{{ lien }}" data-js="{{ 'jeu.js' | asset_url }}" data-css="{{ 'jeu.css' | asset_url }}">
+  <svg class="jeu__sol" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="c1" d="M-20 190C190 90 420 110 640 170S1010 220 1230 130s290-40 390-10V420H-20Z"/><path class="c2" d="M-20 280C240 216 520 234 800 272s560 20 820-26V420H-20Z"/></svg>
+  <canvas class="jeu__bouquet" aria-hidden="true"></canvas>
+  <div class="jeu__terrain" data-terrain tabindex="-1" aria-hidden="true"><t-chien class="jeu__chien" pose="jeu" race="nala" data-chapeau></t-chien></div>
+  <div class="jeu__tete">
+    <button class="outil" type="button" data-jeu-son aria-pressed="true">{% render 'icone', nom: 'son' %}{% render 'icone', nom: 'muet' %}<span class="cache">Sons du jeu</span></button>
+    <div class="jeu__horloge" data-horloge aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="56"/>{%- for i in (0..11) -%}{%- assign a = i | times: 30 -%}<rect x="-3.5" y="-51" width="7" height="13" rx="3.5" transform="rotate({{ a }})"/>{%- endfor -%}</svg><b data-score>0</b></div>
+    <button class="outil" type="button" data-ferme>{% render 'icone', nom: 'fermer' %}<span class="cache">Fermer le jeu</span></button>
+  </div>
+  <p class="jeu__compte" data-compte-a-rebours aria-hidden="true"></p>
+  <div class="jeu__ecran" data-ecran="debut">
+    <div class="jeu__entree"><t-chien pose="attend" race="nala" data-chapeau></t-chien><h2 class="titre" id="jeu-titre">{{ o[5] | escape }}</h2></div>
+    <p>Suivez les friandises du doigt, à la souris ou avec les flèches. Au douzième coup, c’est fini.</p>
+    {% render 'jeu-gains' %}
+    <div class="jeu__carte feutre">
+      <div>{% render 'champ-prenom', id: 'prenom-jeu', libelle: 'Comment s’appelle votre chien ?' %}</div>
+      <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur-jeu' %}</fieldset>
+      <button class="bouton" type="button" data-jeu-joue autofocus><span data-jeu-dit>Jouer</span></button>
+      <p class="hero__note" data-jeu-note></p>
+    </div>
+    <button class="lien" type="button" data-jeu-prend="0">Prendre 5 % sans jouer</button>
+    <p class="petit">Gratuit, sans obligation d’achat. Code valable dès {{ o[4] }} € d’achat, jusqu’au {{ o[8] }}.</p>
+    <details class="jeu__regles"><summary>Les règles</summary><p class="petit">{{ settings.jeu_essais }} essais par jour, le meilleur score est gardé. Un code par commande, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes de chaque code{% endif %}. Il ne s’ajoute pas à la remise des paliers du panier : la plus forte des deux est gardée. La plaque offerte dès {{ settings.palier_1 }} € reste offerte.</p></details>
+  </div>
+  <div class="jeu__ecran" data-ecran="fin" hidden>
+    <h2 class="titre" tabindex="-1" data-jeu-bilan></h2>
+    <p class="coupon__gain" data-jeu-gain></p>
+    <p data-jeu-phrase></p>
+    <button class="bouton" type="button" data-jeu-prend></button>
+    <button class="bouton bouton--clair" type="button" data-jeu-joue data-jeu-encore></button>
+    <p class="petit" data-jeu-rappel></p>
+  </div>
+</dialog>

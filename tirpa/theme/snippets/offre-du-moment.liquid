@@ -1,6 +1,7 @@
 {%- comment -%}
   L'offre en cours d'après le calendrier des réglages, sur une ligne, champs séparés par une barre :
-  0 début | 1 fin | 2 code | 3 montant | 4 dès | 5 titre | 6 phrase | 7 décor | 8 fin en toutes lettres | 9 durée en jours | 10 jours passés
+  0 début | 1 fin | 2 code | 3 montant | 4 dès | 5 titre | 6 phrase | 7 décor | 8 fin en toutes lettres | 9 durée en jours | 10 jours passés | 11 remise écrite (−5 € ou −15 %)
+  Le code JEU annonce le mini-jeu : les vrais codes sont dans le réglage « Récompenses ».
   Vide quand aucune offre ne court.
 {%- endcomment -%}
 {%- liquid
@@ -28,12 +29,16 @@
       if quand == 1
         assign quand = '1er'
       endif
+      assign gain = o[3] | strip
+      unless gain contains '%'
+        assign gain = gain | append: ' €'
+      endunless
       echo debut | append: '|' | append: fin
       for i in (2..7)
         assign champ = o[i] | strip
         echo '|' | append: champ
       endfor
-      echo '|' | append: quand | append: ' ' | append: mois[rang] | append: '|' | append: duree | append: '|' | append: passes
+      echo '|' | append: quand | append: ' ' | append: mois[rang] | append: '|' | append: duree | append: '|' | append: passes | append: '|−' | append: gain
       break
     endif
   endfor

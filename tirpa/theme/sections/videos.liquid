@@ -1,10 +1,11 @@
 {%- liquid
-  assign neige = false
+  assign feux = false
   capture offre
     render 'offre-du-moment'
   endcapture
-  if offre contains '|neige|'
-    assign neige = true
+  assign o = offre | strip | split: '|'
+  if offre contains '|feux|'
+    assign feux = true
   endif
 -%}
 <t-videos class="videos sur-nuit coupe bande" id="videos">
@@ -13,13 +14,13 @@
       <h2 class="titre">{{ section.settings.titre | escape }}</h2>
       <p class="chapeau">{{ section.settings.texte }}</p>
     </div>
-    <t-chien class="videos__public" pose="assis" race="oslo" data-bonnet></t-chien>
+    <t-chien class="videos__public" pose="assis" race="oslo" data-chapeau></t-chien>
   </div>
   <div class="defile">
     <ul class="defile__piste" role="list" tabindex="0" aria-label="{{ section.settings.titre | escape }}">
       {%- for block in section.blocks -%}
         {%- liquid
-          if block.settings.saison and neige == false
+          if block.settings.saison and feux == false
             continue
           endif
           assign nom = block.settings.fichier | strip
@@ -30,7 +31,7 @@
             assign affiche = block.settings.video.preview_image | image_url: width: 720
           endif
         -%}
-        <li class="clip" {{ block.shopify_attributes }}>
+        <li class="clip" {% if block.settings.saison %}data-du="{{ o[0] }}" data-au="{{ o[1] }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="clip__cadre">
             <video muted loop playsinline preload="none" poster="{{ affiche }}" width="720" height="1280" aria-label="{{ block.settings.titre | escape }}">
               {%- if block.settings.video != blank -%}
@@ -68,7 +69,7 @@
       { "type": "video", "id": "video", "label": "Votre vidéo verticale", "info": "Remplace celle du thème." },
       { "type": "image_picker", "id": "affiche", "label": "Image d’attente" },
       { "type": "text", "id": "fichier", "label": "Vidéo fournie avec le thème", "info": "De video-1 à video-8." },
-      { "type": "checkbox", "id": "saison", "label": "Seulement pendant une offre avec la neige", "default": false }
+      { "type": "checkbox", "id": "saison", "label": "Seulement pendant une offre avec les feux d’artifice", "default": false }
     ] }
   ],
   "presets": [{ "name": "Carrousel de vidéos", "blocks": [

@@ -20,7 +20,11 @@
 {%- capture offre -%}{% render 'offre-du-moment' %}{%- endcapture -%}
 {%- assign o = offre | strip | split: '|' -%}
 {%- if o.size > 9 -%}
-  <a class="annonce" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ o[2] | escape }}" data-montant="{{ o[3] }}" data-des="{{ o[4] }}" data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’au {{ o[8] }} : <b>−{{ o[3] | escape }} €</b> dès {{ o[4] | escape }} € avec</span> <b class="nom">{{ o[2] | escape }}</b></a>
+  {%- if o[2] == 'JEU' -%}
+    <button class="annonce" type="button" data-ouvre-jeu data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’à <b>{{ o[11] | escape }}</b> en 12 secondes</span> <b class="nom" data-dit-code>Jouer</b></button>
+  {%- else -%}
+    <a class="annonce" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ o[2] | escape }}" data-gain="{{ o[11] | escape }}" data-des="{{ o[4] }}" data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’au {{ o[8] }} : <b>{{ o[11] | escape }}</b> dès {{ o[4] | escape }} € avec</span> <b class="nom">{{ o[2] | escape }}</b></a>
+  {%- endif -%}
 {%- endif -%}
 {%- if section.settings.annonce != blank -%}
   <aside class="annonce" aria-label="Livraison et retour" {% if o.size > 9 %}hidden data-hors-offre{% endif %}>{{ section.settings.annonce | escape }}</aside>
@@ -42,7 +46,7 @@
 <dialog class="volet volet--gauche" id="menu" aria-label="Menu">
   <div class="volet__tete"><span class="logo">Tirpa.</span><button class="outil" type="button" data-ferme>{% render 'icone', nom: 'fermer' %}<span class="cache">Fermer</span></button></div>
   <nav aria-label="Menu mobile"><ul class="volet__liens" role="list">{{ liens }}<li><a href="{{ routes.search_url }}">Rechercher</a></li></ul></nav>
-  <t-chien class="volet__chien" pose="balade" race="ruby" data-gens="fille" data-bonnet></t-chien>
+  <t-chien class="volet__chien" pose="balade" race="ruby" data-gens="fille" data-chapeau></t-chien>
 </dialog>
 {% schema %}
 {

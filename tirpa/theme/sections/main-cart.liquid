@@ -4,7 +4,7 @@
     {%- if cart.item_count > 0 -%}
       <form class="panier-page" action="{{ routes.cart_url }}" method="post">
         <div>{% render 'panier-paliers' %}{% render 'panier-lignes' %}{% render 'panier-suite' %}<noscript><button class="bouton bouton--clair" type="submit" name="update">Actualiser</button></noscript></div>
-        <div class="panier-page__total">{% render 'panier-total' %}{%- if additional_checkout_buttons -%}<div class="express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}</div>
+        <div class="panier-page__total">{% render 'panier-total' %}{%- capture manque -%}{%- for item in cart.items -%}{% render 'ligne-manque', item: item %}{%- endfor -%}{%- endcapture -%}{%- assign manque = manque | strip -%}{%- if additional_checkout_buttons and manque == blank -%}<div class="express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}</div>
       </form>
     {%- else -%}
       {% render 'panier-vide' %}

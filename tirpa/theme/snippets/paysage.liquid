@@ -1,7 +1,8 @@
-{%- comment -%} Le parc dessiné : soleil, nuages, collines, arbres. @param gens : des promeneurs passent au loin ; @param neige {%- endcomment -%}
+{%- comment -%} Le parc dessiné : soleil, nuages, collines, arbres. @param gens : des promeneurs passent au loin ; @param feux : le ciel du Nouvel An {%- endcomment -%}
 <div class="paysage" aria-hidden="true">
   <span class="paysage__soleil"></span>
   {%- for i in (1..3) -%}<svg class="paysage__nuage" viewBox="0 0 240 90"><path d="M40 90a34 34 0 0 1-3-68 46 46 0 0 1 80-9 38 38 0 0 1 62 19 30 30 0 0 1 19 58Z"/></svg>{%- endfor -%}
+  {%- if feux -%}{% render 'feux' %}{%- endif -%}
   <svg class="paysage__sol" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice">
     <path class="c1" d="M-20 210C160 110 330 130 520 190S880 250 1050 160s380-80 570 20V640H-20Z"/>
     <g class="c3">
@@ -9,8 +10,8 @@
     </g>
   </svg>
   {%- if gens -%}
-    <t-chien class="promeneur" pose="balade" race="oslo" couleur="turquoise" nom="OSLO" data-gens="fille" data-bonnet></t-chien>
-    <t-chien class="promeneur" pose="balade" race="ruby" couleur="rouge" nom="RUBY" data-gens="garcon" data-debut="3" data-bonnet></t-chien>
+    <t-chien class="promeneur" pose="balade" race="oslo" couleur="turquoise" nom="OSLO" data-gens="fille" data-chapeau></t-chien>
+    <t-chien class="promeneur" pose="balade" race="ruby" couleur="rouge" nom="RUBY" data-gens="garcon" data-debut="3" data-chapeau></t-chien>
   {%- endif -%}
   <svg class="paysage__sol" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice">
     <path class="c2" d="M-20 320C190 236 420 250 640 310s420 60 640-14 260-46 340-20V640H-20Z"/>
@@ -18,4 +19,4 @@
     <g class="c2"><path d="M90 470q8-30 14 0 8-38 16 0 8-26 14 0ZM560 560q8-30 14 0 8-38 16 0 8-26 14 0ZM1010 480q8-30 14 0 8-38 16 0 8-26 14 0ZM1440 540q8-30 14 0 8-38 16 0 8-26 14 0Z"/></g>
   </svg>
 </div>
-{%- if neige -%}<div class="neige" aria-hidden="true"><i></i><i></i></div>{%- endif -%}
+{%- if feux -%}<div class="confettis" aria-hidden="true"><i></i><i></i></div>{%- endif -%}

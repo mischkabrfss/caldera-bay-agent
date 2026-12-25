@@ -28,7 +28,7 @@
         <input type="hidden" name="contact[tags]" value="nouvelles">
         {%- if form.posted_successfully? -%}
           <p role="status"><strong>Bienvenue dans la meute.</strong> Votre code : <b class="nom">{{ settings.bienvenue_code | escape }}</b></p>
-          <a class="bouton" href="/discount/{{ settings.bienvenue_code | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ settings.bienvenue_code | escape }}" data-montant="{{ settings.bienvenue_montant }}" data-des="{{ settings.bienvenue_des }}">Le prendre</a>
+          <a class="bouton" href="/discount/{{ settings.bienvenue_code | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ settings.bienvenue_code | escape }}" data-gain="−{{ settings.bienvenue_montant }} €" data-des="{{ settings.bienvenue_des }}">Le prendre</a>
         {%- else -%}
           <div class="demande__champ"><label class="champ__libelle" for="courriel-pied">Votre e-mail</label><input class="champ" id="courriel-pied" type="email" name="contact[email]" autocomplete="email" required placeholder="vous@exemple.fr"></div>
           <button class="bouton" type="submit">M’inscrire</button>

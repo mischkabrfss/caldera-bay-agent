@@ -3,7 +3,7 @@
     <div class="faq__tete">
       <h2 class="titre">{{ section.settings.titre | escape }}</h2>
       <p class="chapeau">{{ section.settings.texte }} <a href="{% render 'lien-page', page: 'contact' %}">Écrivez-nous</a>.</p>
-      <t-chien class="faq__chien" pose="flaire" race="filou" data-bonnet></t-chien>
+      <t-chien class="faq__chien" pose="flaire" race="filou" data-chapeau></t-chien>
     </div>
     <div class="faq__liste">
       {%- for block in section.blocks -%}

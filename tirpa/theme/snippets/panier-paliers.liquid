@@ -49,7 +49,7 @@
   -%}
   {%- if montre -%}
     <div class="palier" data-palier="{{ rang }}">
-      <t-chien pose="{{ pose }}" race="nala" data-bonnet></t-chien>
+      <t-chien pose="{{ pose }}" race="nala" data-chapeau></t-chien>
       <p class="palier__dit">
         {%- case rang -%}
           {%- when 0 -%}{%- assign reste = p1 | minus: cadeau -%}Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} s’assoit : une plaque offerte.

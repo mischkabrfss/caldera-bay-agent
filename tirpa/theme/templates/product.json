@@ -77,8 +77,8 @@
         "clip3": {
           "type": "clip",
           "settings": {
-            "titre": "Lui aussi a été sage",
-            "texte": "Le cadeau qu’il n’a pas demandé.",
+            "titre": "Bonne année, Nala !",
+            "texte": "Minuit, un feu d’artifice, et son prénom.",
             "fichier": "video-8",
             "saison": true
           }

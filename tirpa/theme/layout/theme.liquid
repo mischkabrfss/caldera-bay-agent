@@ -9,16 +9,13 @@
       endif
     endfor
   endif
-  assign neige = false
   capture offre
     render 'offre-du-moment'
   endcapture
-  if offre contains '|neige|'
-    assign neige = true
-  endif
+  assign o = offre | strip | split: '|'
 -%}
 <!doctype html>
-<html lang="fr" data-monde="{{ monde }}" {% if choisie %}data-choisie="1"{% endif %} {% if neige %}data-neige{% endif %}>
+<html lang="fr" data-monde="{{ monde }}" {% if choisie %}data-choisie="1"{% endif %} {% if offre contains '|feux|' %}data-fete="{{ o[1] }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +28,7 @@
   <script src="{{ 'chien.js' | asset_url }}" defer></script>
   <script src="{{ 'tirpa.js' | asset_url }}" defer></script>
   {{ content_for_header }}
-  <noscript><style>.demo,.defile__bas,.videos .fleches,.clip__lecture,.clip__son,.clip__fil,.code,.offert,.fige-tout{display:none}</style></noscript>
+  <noscript><style>.demo,.defile__bas,.videos .fleches,.clip__lecture,.clip__son,.clip__fil,.code,.offert,.fige-tout,.douze,[data-ouvre-jeu]{display:none}</style></noscript>
 </head>
 <body class="page-{{ request.page_type | handleize }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -40,6 +37,7 @@
   <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
   {% sections 'footer-group' %}
   {% section 'cart-drawer' %}
+  {%- if o[2] == 'JEU' -%}{% render 'jeu', offre: offre %}{%- endif -%}
   <div class="cache" role="status"></div>
 </body>
 </html>

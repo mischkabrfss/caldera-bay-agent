@@ -1,0 +1,15 @@
+{%- comment -%} Ce qu'il manque à une ligne pour être fabriquée, par exemple « Prénom,Téléphone, ». Vide quand tout est là. @param item {%- endcomment -%}
+{%- liquid
+  if item.product.tags contains 'personnalisable'
+    if item.properties['Prénom'] == blank
+      echo 'Prénom,'
+    endif
+    if item.variant.title contains 'Pack' and item.properties['Téléphone'] == blank
+      echo 'Téléphone,'
+    endif
+  elsif item.product.tags contains 'plaque'
+    if item.properties['Texte'] == blank
+      echo 'Texte,'
+    endif
+  endif
+-%}

@@ -102,7 +102,7 @@ function texte(m,x,y,t,c,o={}){return`<text x="${r1(x)}" y="${r1(y)}" font-size=
 const HC={orange:'#FF6A1A',noir:'#2A2E33',rouge:'#D8232E',rose:'#EB2D83',turquoise:'#12A5B5',kaki:'#66753F'};
 const GENS={fille:{coiffe:'couette',haut:'#FFD23F',bas:'#E2458B',cheveux:'#2A1A14',peau:'#B97A50',accent:'#FF6A1A',s:1,tete:1.34},garcon:{coiffe:'bonnet',haut:'#12A5B5',accent:'#D8232E',cheveux:'#A65A2A',peau:'#F6C39F',s:1,tete:1.34},maman:{coiffe:'long',haut:'#7A3FF2',cheveux:'#4A2B20',peau:'#F2B48C',s:1.3}};
 const sol=(x,l,o=.15)=>oval(x,3,l,l*.085,'#14171A',0,`opacity="${o}"`),fil=(a,b,mou,c,l=11)=>trait(`M${r1(a[0])} ${r1(a[1])}Q${r1((a[0]+b[0])/2)} ${r1((a[1]+b[1])/2+mou*1.6)} ${r1(b[0])} ${r1(b[1])}`,c,l);
-const bonnet=(p,s,rot=0)=>g(tr(p[0],p[1],s,rot),forme('M-52-52C-46-128 26-150 84-104C96-94 100-82 98-70C76-92 58-80 50-50Z','#D8232E'),boite(-62,-64,122,30,15,'#FFF1D6'),rond(98,-64,17,'#FFF1D6'));
+const CONES=[['#EB2D83','#FFD23F'],['#12A5B5','#FFF1D6'],['#FFD23F','#EB2D83'],['#7A3FF2','#FFD23F'],['#D8232E','#FFF1D6'],['#FF6A1A','#FFF1D6'],['#FFF1D6','#EB2D83']],chapeau=(p,s,rot,dir,[c,d])=>g(`translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(rot)}) scale(${r1(s*100)/100*dir} ${r1(s*100)/100})`,forme('M-47-46Q-3-24 45-50L9-168Q0-178-9-168Z',c),forme('M-37-79Q2-60 36-79L26-112Q0-98-28-109ZM-18-140Q0-131 17-142L9-168Q0-178-9-168Z',d),[0,1,2,3,4,5,6].map(i=>oval(Math.cos(i*TAU/7)*13,-178+Math.sin(i*TAU/7)*13,11,7,i%2?c:d,i*51.4)).join(''),rond(0,-178,9,'#fff'));
 const nul=[[0,0],[0,0],[0,0],[0,0]];
 /* Chaque scène reçoit le temps en secondes et rend le dessin */
 const SCENES={
@@ -115,12 +115,13 @@ const SCENES={
  saute:(t,o)=>{const u=t%1.5,h=cloche(u,.28,.78);return sol(0,150*(1-.4*h))+chien({...o,y:-120*h,tasse:1-.1*cloche(u,.1,.3)-.12*cloche(u,.76,.98),pose:{pattes:h>.1?[[30,-26],[20,-30],[-24,-22],[-30,-26]]:nul,joie:1,bouche:.8,queue:Math.sin(t*20)*26,oreille:h*34}})},
  flaire:(t,o)=>sol(0,150)+chien({...o,pose:{tete:[26+Math.sin(t*2.2)*16,86+Math.sin(t*9)*5,26],corps:[0,4,3],queue:Math.sin(t*8)*18,oreille:-10,regard:[2,3]}}),
  attend:(t,o)=>{const p={assis:0,queue:Math.sin(t*15)*26,bouche:.12,tete:[0,Math.sin(t*3)*4,Math.sin(t*1.6)*8],oreille:Math.sin(t*3)*7,joie:t%4>2.9?1:0,corps:[0,-4*Math.abs(Math.sin(t*7.5)),0]},D=chien({...o,pose:p}),[x,y]=ANCRE.gueule,b=Math.sin(t*3)*9;return sol(0,150)+D+trait(`M${r1(x-26)} ${r1(y+2)}C${r1(x+30)} ${r1(y+16)} ${r1(x+58+b)} ${r1(y+74)} ${r1(x+24+b)} ${r1(y+122)}S${r1(x-44+b)} ${r1(y+92)} ${r1(x-20)} ${r1(y+14)}`,o.harnais,15)+trait(`M${r1(x-26)} ${r1(y+2)}C${r1(x+30)} ${r1(y+16)} ${r1(x+58+b)} ${r1(y+74)} ${r1(x+24+b)} ${r1(y+122)}S${r1(x-44+b)} ${r1(y+92)} ${r1(x-20)} ${r1(y+14)}`,'#14171A',3.5,'stroke-dasharray="2 12"')},
+ jeu:(t,o)=>{const j=o.jeu||{},v=Math.abs(j.v||0),c=borne(j.croque||0),b=v>.1?galop(t*2.5,70+22*Math.min(1,v)):{queue:Math.sin(t*17)*25,corps:[0,-5*Math.abs(Math.sin(t*7)),0],oreille:Math.sin(t*5)*7},q=b.tete||[0,0,0];return sol(0,140,.3)+chien({...o,y:-c*26,pose:{...b,tete:[q[0]*.5+4,q[1]-16-c*10,-20+c*16],bouche:c>.55?.12:.9,joie:c>.05||j.joie?1:0,regard:[2,-3]}})},
  balade:(t,o)=>{const f=t*1.35,G={...GENS[o.gens||'fille']},P=personne({...G,x:-250,y:0,pose:{...marcheP(f),mains:[[74,-176],[-58,-160]],joie:t%5<2.6?1:0,bouche:.4}}),m=MAIN[0],D=chien({...o,x:150,s:.92,pose:{...marche(f),bouche:.6,joie:t%5>3?1:0}});return sol(-250,70)+sol(150,140)+P+fil(m,ANCRE.poitrail,78,o.harnais)+D}
 };
-const VUES={balade:'-350 -440 720 460',galop:'-300 -400 600 440',saute:'-230 -520 470 545',attend:'-215 -410 500 430'},calme=matchMedia('(prefers-reduced-motion: reduce)'),fige=()=>calme.matches||'fige' in document.documentElement.dataset;
-const moi=window.Chien={prenom:'NALA',couleur:'orange',noel:false,tous:new Set(),actualise(){this.tous.forEach(c=>c.dessine())},reprend(){cancelAnimationFrame(boucle);dernier=0;boucle=requestAnimationFrame(image)}};
+const VUES={balade:'-350 -440 720 460',galop:'-300 -400 600 440',saute:'-230 -520 470 545',attend:'-215 -410 500 430',jeu:'-330 -450 660 470'},calme=matchMedia('(prefers-reduced-motion: reduce)'),fige=()=>calme.matches||'fige' in document.documentElement.dataset;
+const moi=window.Chien={prenom:'NALA',couleur:'orange',fete:false,seul:null,tous:new Set(),actualise(){this.tous.forEach(c=>c.dessine())},reprend(){cancelAnimationFrame(boucle);dernier=0;boucle=requestAnimationFrame(image)}};
 let boucle=0,dernier=0;
-const image=x=>{if(x-dernier>39){dernier=x;let n=0;moi.tous.forEach(c=>{if(c.vu&&(c.vit||!('survol' in c.dataset))){c.t+=.042;c.dessine();n++}});if(!n||fige())return void(boucle=0)}boucle=requestAnimationFrame(image)};
+const image=x=>{if(x-dernier>39){dernier=x;let n=0;moi.tous.forEach(c=>{if((moi.seul?c===moi.seul:c.vu)&&(c.vit||!('survol' in c.dataset))){c.t+=.042;c.dessine();n++}});if(!n||fige())return void(boucle=0)}boucle=requestAnimationFrame(image)};
 customElements.define('t-chien',class extends HTMLElement{
  static observedAttributes=['pose'];
  connectedCallback(){this.t=+this.dataset.debut||1.3;if(!this.firstElementChild)this.innerHTML='<svg aria-hidden="true" focusable="false"></svg>';this.svg=this.firstElementChild;moi.tous.add(this);this.dessine();
@@ -128,10 +129,10 @@ customElements.define('t-chien',class extends HTMLElement{
   if('survol' in this.dataset){const z=this.closest('[data-reveille]')||this,va=v=>{this.vit=v;if(v&&!boucle&&!fige())moi.reprend()};z.addEventListener('pointerenter',()=>va(true));z.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')va(false)});if(matchMedia('(hover: none)').matches)this.vit=true}}
  disconnectedCallback(){this.guette?.disconnect();moi.tous.delete(this)}
  attributeChangedCallback(){if(this.svg){this.t=0;this.dessine();if(!boucle&&!fige())moi.reprend()}}
- dessine(){const pose=this.getAttribute('pose')||'debout',c=this.getAttribute('couleur')||moi.couleur,nom=this.getAttribute('nom')??(moi.prenom.trim()||'NALA'),race=this.getAttribute('race')||'nala',nu='nu' in this.dataset,o={race,harnais:nu?undefined:HC[c]||HC.orange,nom:nu?'':nom,gens:this.dataset.gens};
+ dessine(){const pose=this.getAttribute('pose')||'debout',c=this.getAttribute('couleur')||moi.couleur,nom=this.getAttribute('nom')??(moi.prenom.trim()||'NALA'),race=this.getAttribute('race')||'nala',nu='nu' in this.dataset,o={race,harnais:nu?undefined:HC[c]||HC.orange,nom:nu?'':nom,gens:this.dataset.gens,dir:+this.dataset.dir||1,jeu:this.jeu};
   this.svg.setAttribute('viewBox',this.dataset.vue||VUES[pose]||'-230 -420 460 440');
   let s=(SCENES[pose]||SCENES.debout)(this.t,o);
-  if(moi.noel&&'bonnet' in this.dataset&&pose!=='roule'){const a=ANCRE.tete,q=RACES[race].tete/73;s+=bonnet([a[0]-10*q,a[1]-20*q],.82*q,-14)}
+  if(moi.fete&&'chapeau' in this.dataset&&pose!=='roule'){const a=ANCRE.tete,q=RACES[race].tete/73;s+=chapeau([a[0]-8*q*o.dir,a[1]-22*q],.74*q,-10*o.dir,o.dir,CONES[Object.keys(RACES).indexOf(race)]||CONES[0])}
   this.svg.innerHTML=s}
 });
 

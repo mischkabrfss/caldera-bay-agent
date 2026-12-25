@@ -22,7 +22,7 @@
     <h2 class="titre">{{ section.settings.titre | escape }}</h2>
     <p class="chapeau">{{ section.settings.texte }}</p>
     <div class="offre__grille">
-      <t-chien class="offre__balade" pose="balade" race="filou" data-gens="maman" data-bonnet></t-chien>
+      <t-chien class="offre__balade" pose="balade" race="filou" data-gens="maman" data-chapeau></t-chien>
       <article class="formule">
         <div class="formule__vue">{% render 'vue', type: 'harnais', sizes: '(min-width: 990px) 34vw, 90vw' %}</div>
         <div class="formule__texte">
@@ -57,8 +57,8 @@
         <h3 class="sous-titre">{{ section.settings.titre_tours | escape }}</h3>
         <p class="chapeau">{{ section.settings.texte_tours }}</p>
         <ol class="tours__liste" role="list">
-          <li class="tour"><t-chien pose="assis" race="nala" data-bonnet></t-chien><b>Assis !</b><strong>Dès {% render 'prix', centimes: palier_1 %}, une plaque offerte</strong><span>Un deuxième mot à accrocher, au choix.</span></li>
-          <li class="tour"><t-chien pose="patte" race="max" data-bonnet></t-chien><b>Donne la patte !</b><strong>Dès {% render 'prix', centimes: palier_2 %}, −{% render 'prix', centimes: gain_2 %}</strong><span>Et la plaque offerte aussi.</span></li>
+          <li class="tour"><t-chien pose="assis" race="nala" data-chapeau></t-chien><b>Assis !</b><strong>Dès {% render 'prix', centimes: palier_1 %}, une plaque offerte</strong><span>Un deuxième mot à accrocher, au choix.</span></li>
+          <li class="tour"><t-chien pose="patte" race="max" data-chapeau></t-chien><b>Donne la patte !</b><strong>Dès {% render 'prix', centimes: palier_2 %}, −{% render 'prix', centimes: gain_2 %}</strong><span>Et la plaque offerte aussi.</span></li>
           <li class="tour"><t-chien pose="roule" race="ruby"></t-chien><b>Roule-toi !</b><strong>Dès {% render 'prix', centimes: palier_3 %}, −{% render 'prix', centimes: gain_3 %}</strong><span>Et la plaque offerte aussi.</span></li>
         </ol>
         <p class="petit">Tout s’applique seul dans le panier. La plaque offerte demande {% render 'prix', centimes: palier_1 %} de harnais ou de laisse, une par commande. Les remises en euros ne s’ajoutent pas entre elles : la plus forte est gardée.</p>

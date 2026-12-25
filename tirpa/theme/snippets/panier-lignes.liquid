@@ -1,6 +1,9 @@
 {%- comment -%} Lignes du panier, communes au volet et à la page. {%- endcomment -%}
 {%- assign connus = 'orange,noir,rouge,rose,turquoise,kaki' | split: ',' -%}
 {%- assign pack_propose = false -%}
+{%- assign laisse = settings.laisse | default: all_products['laisse-tirpa'] -%}
+{%- assign plaque = settings.plaque | default: all_products['plaque-tirpa'] -%}
+{%- assign separe = laisse.price | plus: plaque.price -%}
 <ul class="lignes" role="list">
   {%- for item in cart.items -%}
     {%- liquid
@@ -31,8 +34,12 @@
       if item.properties['_cadeau'] != blank
         assign offerte = true
       endif
+      capture manque
+        render 'ligne-manque', item: item
+      endcapture
+      assign manque = manque | strip | split: ','
     -%}
-    <li class="ligne" data-ligne="{{ item.key }}" {% if offerte and item.final_line_price > 0 %}data-plus-offerte{% endif %}>
+    <li class="ligne" data-ligne="{{ item.key }}" data-nombre="{{ item.quantity }}" {% if offerte and item.final_line_price > 0 %}data-plus-offerte{% endif %}>
       <a class="ligne__photo" href="{{ item.url }}" tabindex="-1" aria-hidden="true" data-monde="{{ couleur }}">
         {%- if vue != blank -%}
           {% render 'vue', type: vue, couleur: couleur, sizes: '120px', fixe: true, prenom: prenom, tel: item.properties['Téléphone'], alt: '' %}
@@ -59,7 +66,14 @@
           <strong class="ligne__prix">{% if item.original_line_price > item.final_line_price %}<s>{% render 'prix', centimes: item.original_line_price %}</s>{% endif %}{% if item.final_line_price == 0 %}<span class="ligne__cadeau">Offerte</span>{% else %}{% render 'prix', centimes: item.final_line_price %}{% endif %}</strong>
         </div>
       </div>
-      {%- if vue == 'harnais' and pack_propose == false -%}
+      {%- capture deja -%}{{ '{' }}{%- for p in item.properties -%}{{ p.first | json }}:{{ p.last | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{{ '}' }}{%- endcapture -%}
+      {%- for cle in manque -%}
+        <div class="ligne__pack ligne__manque" data-manque="{{ cle }}" data-deja="{{ deja | escape }}">
+          <p><strong>{% if cle == 'Téléphone' %}Il manque votre numéro, pour la deuxième plaque.{% else %}Il manque le texte de la plaque.{% endif %}</strong></p>
+          <span class="ligne__pack-saisie"><input class="champ" autocomplete="off" {% if cle == 'Téléphone' %}type="tel" inputmode="tel" maxlength="17" placeholder="06 39 98 12 34" aria-label="Votre numéro pour la deuxième plaque"{% else %}type="text" maxlength="12" spellcheck="false" placeholder="Son prénom" aria-label="Texte de la plaque, 12 caractères au plus"{% endif %}><button class="bouton" type="button" data-manque-valider>Valider</button></span>
+        </div>
+      {%- endfor -%}
+      {%- if vue == 'harnais' and pack_propose == false and manque.size == 0 -%}
         {%- assign pack_id = '' -%}
         {%- for v in item.product.variants -%}
           {%- if v.option1 contains 'Pack' and v.option2 == item.variant.option2 and v.option3 == item.variant.option3 and v.available -%}{%- assign pack_id = v.id -%}{%- assign pack_prix = v.price -%}{%- endif -%}
@@ -68,7 +82,7 @@
           {%- assign pack_propose = true -%}
           {%- assign ecart = pack_prix | minus: item.final_price -%}
           <div class="ligne__pack" data-pack-offre data-id="{{ pack_id }}" data-pour="{{ prenom | escape }}">
-            <p><strong>Ajouter la laisse et la plaque avec votre numéro, {% render 'prix', centimes: ecart %} de plus ?</strong></p>
+            <p><strong>Ajouter la laisse et la plaque avec votre numéro ? {% render 'prix', centimes: ecart %} de plus{% if separe > ecart %}, au lieu de {% render 'prix', centimes: separe %}{% endif %}.</strong></p>
             <span class="ligne__pack-saisie"><input class="champ" type="tel" inputmode="tel" maxlength="17" placeholder="06 39 98 12 34" aria-label="Votre numéro pour la deuxième plaque" data-pack-tel><button class="bouton bouton--clair" type="button" data-pack-prendre>Prendre le pack</button></span>
           </div>
         {%- endif -%}

@@ -10,15 +10,16 @@
   const pente = (t, a, b) => { const x = borne((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const racine = (window.Shopify?.routes?.root || '/');
   const VISUELS = JSON.parse($('#visuels')?.textContent || '{}');
-  const range = { lit: (c) => { try { return JSON.parse(sessionStorage.getItem(c)); } catch { return null; } }, ecrit: (c, v) => { try { sessionStorage.setItem(c, JSON.stringify(v)); } catch {} } };
+  const range = { lit: (c, ou = 'sessionStorage') => { try { return JSON.parse(window[ou].getItem(c)); } catch { return null; } }, ecrit: (c, v, ou = 'sessionStorage') => { try { window[ou].setItem(c, JSON.stringify(v)); } catch {} } };
+  const trace = (nom, donnees = {}) => { try { window.Shopify?.analytics?.publish?.(nom, donnees); } catch {} };
   const prix = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: window.Shopify?.currency?.active || 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
-  const insecable = (t) => t.replace(/ (?=[:;?!€»])/g, '\u00a0');
+  const insecable = (t) => t.replace(/ (?=[:;?!€%»])/g, '\u00a0');
   const jourParis = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date());
 
   /* Messages : lus par les lecteurs d'écran, et affichés quand ils comptent pour tous */
   const annonce = (texte, visible) => {
     texte = insecable(texte);
-    const hote = $('dialog[open]') || document.body;
+    const hote = $$('dialog[open]').at(-1) || document.body;
     let s = $(':scope > [role=status]', hote);
     if (!s) { s = document.createElement('div'); s.className = 'cache'; s.setAttribute('role', 'status'); hote.append(s); }
     s.textContent = ''; setTimeout(() => (s.textContent = texte), 60);
@@ -31,20 +32,23 @@
     const z = document.createElement('div'), C = ['var(--harnais)', 'var(--monde)', 'var(--encre)', 'var(--creme)'], a = (min, max) => min + Math.random() * (max - min);
     z.className = 'fete'; z.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 44; i++) { const e = document.createElement('i'); e.style.cssText = `--x:${a(0, 100)}%;--c:${C[i % 4]};--d:${a(-120, 120)}px;--t:${a(1.5, 2.8)}s;--r:${a(-700, 700)}deg;animation-delay:${a(0, .4)}s`; z.append(e); }
-    ($('dialog[open]') || document.body).append(z); setTimeout(() => z.remove(), 3400);
+    ($$('dialog[open]').at(-1) || document.body).append(z); setTimeout(() => z.remove(), 3400);
   };
 
-  /* Ce que le client a choisi, gardé d'une page à l'autre */
-  const nettoie = (t) => t.replace(/[’`´]/g, "'").replace(/[^\p{L}\p{M}\p{N} '\-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
+  /* Ce que le client a choisi : gardé 30 jours dans son navigateur, sauf le numéro, oublié à la fin de la visite */
+  const nettoie = (t) => t.normalize('NFC').replace(/[’‘`´]/g, "'").replace(/[‐‑–—]/g, '-').replace(/[^\p{Script=Latin}0-9 '\-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
   const nettoieTel = (t) => t.replace(/[^\d+ .]/g, '').slice(0, 17);
+  const telBon = (t) => { const n = t.replace(/\D/g, ''); return /^\s*0[1-9]/.test(t) ? n.length === 10 : n.length > 7 && n.length < 16; };
   const params = new URLSearchParams(location.search);
-  const etat = Object.assign({ prenom: '', couleur: 'orange', formule: '', tel: '', taille: '', code: '', des: 0 }, range.lit('tirpa'));
+  const garde30 = range.lit('tirpa', 'localStorage');
+  const etat = Object.assign({ prenom: '', couleur: 'orange', formule: '', taille: '', code: '', des: 0, gain: '', au: '' }, Date.now() - (garde30?.quand || 0) < 2592e6 ? garde30 : null, { tel: range.lit('tirpa-tel') || '' });
+  if (etat.au && jourParis() > etat.au) Object.assign(etat, { code: '', des: 0, gain: '', au: '' });
   if (params.get('prenom')) etat.prenom = nettoie(params.get('prenom')).trim();
   if (COULEURS.includes((params.get('couleur') || '').toLowerCase())) etat.couleur = params.get('couleur').toLowerCase();
   if (!COULEURS.includes(etat.couleur)) etat.couleur = 'orange';
   if (params.get('formule')) etat.formule = params.get('formule').toLowerCase().includes('pack') ? 'pack' : 'harnais';
   if (params.get('taille')) etat.taille = params.get('taille').toUpperCase().slice(0, 4);
-  const garde = () => range.ecrit('tirpa', etat);
+  const garde = () => { const { tel, ...reste } = etat; range.ecrit('tirpa', { ...reste, quand: Date.now() }, 'localStorage'); range.ecrit('tirpa-tel', tel); };
 
   const ajuste = (t) => {
     const base = +t.dataset.base, max = +t.dataset.max;
@@ -113,6 +117,7 @@
     if (type === 'prenom' && !e.isComposing) {
       const v = nettoie(c.value), p = c.selectionStart;
       if (v !== c.value) { c.value = v; c.setSelectionRange(p, p); }
+      if (!etat.prenom && v) trace('tirpa_prenom');
       etat.prenom = v; $('t-hero')?.arrete(); peintTextes(); garde(); efface(c);
     } else if (type === 'tel') { const v = nettoieTel(c.value); if (v !== c.value) c.value = v; etat.tel = v.trim(); peintTextes(); garde(); efface(c); }
     else if (c.matches?.('[data-tour]')) trouve(c);
@@ -173,7 +178,7 @@
   const ouvre = (id) => { const d = document.getElementById(id); if (d && !d.open) { d.showModal(); peintTextes(d); } };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ouvre],[data-ferme],[data-deplie],[data-panier],dialog a[href]');
-    if (e.target.matches('dialog')) return e.target.close();
+    if (e.target.matches('dialog:not(.jeu)')) return e.target.close();
     if (!b) return;
     if (b.dataset.ouvre) ouvre(b.dataset.ouvre);
     else if ('ferme' in b.dataset) b.closest('dialog').close();
@@ -283,7 +288,7 @@
   /* Vidéos : une seule joue à la fois, sans le son tant qu'on ne le demande pas */
   customElements.define('t-videos', class extends HTMLElement {
     connectedCallback() {
-      this.piste = $('.defile__piste', this); this.clips = $$('.clip', this); this.son = false; this.actif = null;
+      this.piste = $('.defile__piste', this); this.son = false; this.actif = null;
       this.auto = !immobile() && !navigator.connection?.saveData;
       this.dit = carrousel(this, (pas) => this.va(this.clips.indexOf(this.actif || this.clips[0]) + pas));
       this.addEventListener('click', (e) => {
@@ -304,6 +309,7 @@
       this.guette.observe(this.piste);
       document.addEventListener('tirpa:fige', this.arret = () => { this.auto = !immobile(); if (immobile()) this.clips.forEach((c) => $('video', c).pause()); else if (this.visible) this.proche(); });
     }
+    get clips() { return $$('.clip:not([hidden])', this); }
     disconnectedCallback() { this.guette?.disconnect(); document.removeEventListener('tirpa:fige', this.arret); }
     proche() {
       const p = this.piste.getBoundingClientRect(), mobile = innerWidth < 750, repere = mobile ? p.left + p.width / 2 : p.left + parseFloat(getComputedStyle(this.piste).scrollPaddingLeft || 0);
@@ -411,12 +417,18 @@
   document.addEventListener('click', (e) => {
     const ligne = e.target.closest?.('[data-ligne]'); if (!ligne) return;
     const q = $('[data-quantite]', ligne), offre = e.target.closest('[data-pack-offre]');
+    const manque = e.target.closest('[data-manque-valider]') && e.target.closest('[data-manque]');
+    if (manque) {
+      const c = $('input', manque), cle = manque.dataset.manque, numero = cle === 'Téléphone', v = (numero ? nettoieTel(c.value) : nettoie(c.value)).trim();
+      if (numero ? !telBon(v) : !v) { c.setAttribute('aria-invalid', 'true'); c.focus(); return annonce(numero ? 'Écrivez un numéro complet.' : 'Écrivez le texte de la plaque.', true); }
+      return occupe(ligne, async () => { await suite(await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: +ligne.dataset.nombre, properties: { ...JSON.parse(manque.dataset.deja || '{}'), [cle]: v } })); annonce('C’est noté.', true); });
+    }
     if (e.target.closest('[data-plus]')) change(ligne, +q.value + 1);
     else if (e.target.closest('[data-moins]')) change(ligne, Math.max(0, +q.value - 1));
     else if (e.target.closest('[data-supprimer]')) { e.preventDefault(); change(ligne, 0); }
     else if (e.target.closest('[data-pack-prendre]')) {
       const tel = $('[data-pack-tel]', offre);
-      if (tel.value.replace(/\D/g, '').length < 8) { tel.setAttribute('aria-invalid', 'true'); tel.focus(); return annonce('Écrivez votre numéro pour la deuxième plaque.', true); }
+      if (!telBon(tel.value)) { tel.setAttribute('aria-invalid', 'true'); tel.focus(); return annonce('Écrivez un numéro complet pour la deuxième plaque.', true); }
       occupe(ligne, async () => {
         await envoie('cart/add.js', { items: [{ id: +offre.dataset.id, quantity: +q.value, properties: { 'Prénom': offre.dataset.pour, 'Téléphone': nettoieTel(tel.value).trim() } }] });
         await suite(await envoie('cart/change.js', { id: ligne.dataset.ligne, quantity: 0 })); annonce('Vous avez maintenant le Pack Balade.', true);
@@ -436,13 +448,24 @@
     occupe(zone, async () => { const j = await envoie('cart/add.js', { items: [{ id: +zone.dataset.id, quantity: 1, properties: { Texte: mot, _cadeau: '1' } }] }); cadeauDemande = true; await suite(j); if ($('[data-panier-corps] .ligne__cadeau')) { fete(); annonce(`Plaque ${mot} offerte, elle est dans le panier.`, true); } });
   });
 
-  /* Codes de réduction : un seul à la fois, gardé pendant la visite */
+  /* Codes de réduction : un seul à la fois, gardé jusqu'à sa date de fin. Ceux du mini-jeu ne sont pas écrits en clair dans la page */
+  const jeu = $('#jeu'), lots = (jeu?.dataset.gains || '').split(';').filter(Boolean).map((l) => { const [n, p, c] = l.split(':'); return { n: +n, p: +p, gain: insecable(`−${p} %`), code: atob(c) }; }).sort((a, b) => a.n - b.n);
+  const connait = (code) => {
+    const lot = lots.find((l) => l.code === code), b = $$('[data-prendre-code]').find((x) => x.dataset.prendreCode.toUpperCase() === code);
+    return lot ? { des: +jeu.dataset.des, gain: lot.gain, au: jeu.dataset.au } : b && { des: +b.dataset.des, gain: b.dataset.gain, au: b.closest('[data-au]')?.dataset.au || '' };
+  };
   const peintCode = (zone = document) => {
     $$('[data-prendre-code]', zone).forEach((b) => {
       const pris = b.dataset.prendreCode === etat.code, dit = $('[data-dit]', b);
       if (b.matches('.bouton')) { b.dataset.texte ||= b.textContent; b.textContent = pris ? 'C’est gardé' : b.dataset.texte; }
-      if (dit) { dit.dataset.texte ||= dit.innerHTML; if (pris) dit.textContent = `Code gardé : −${b.dataset.montant} € dès ${b.dataset.des} € d’achat avec`; else dit.innerHTML = dit.dataset.texte; }
+      if (dit) { dit.dataset.texte ||= dit.innerHTML; if (pris) dit.textContent = `Code gardé : ${b.dataset.gain} dès ${b.dataset.des} € d’achat avec`; else dit.innerHTML = dit.dataset.texte; }
     });
+    const lot = lots.find((l) => l.code === etat.code);
+    $$('[data-ouvre-jeu]', zone).forEach((b) => {
+      const pose = (s, t) => { const x = $(s, b); if (x) { x.dataset.texte ||= x.innerHTML; if (lot) x.textContent = insecable(t); else x.innerHTML = x.dataset.texte; } };
+      pose('[data-dit]', `${etat.code} gardé : ${etat.gain} dès ${etat.des} €`); pose('[data-dit-code]', 'Rejouer'); pose('[data-dit-gain]', etat.gain);
+    });
+    $$('[data-code-gagne]', zone).forEach((x) => { x.hidden = !lot; x.textContent = etat.code; });
     $$('[data-code]', zone).forEach((z) => {
       const etatCode = $('[data-code-etat]', z), propose = $('[data-code-propose]', z), c = etat.code, manque = etat.des * 100 - z.dataset.base, applique = !!c && z.dataset.applique.toUpperCase().split(',').includes(c);
       const texte = refus ? `${refus} ne s’applique pas à ce panier.` : !c ? '' : applique ? `${c} est appliqué.` : manque > 0 ? `${c} est gardé : encore ${prix(manque)} et il s’applique.` : z.dataset.auto === '1' ? `${c} est bon, mais votre palier fait mieux : on garde la plus forte remise.` : `${c} n’est plus disponible.`;
@@ -451,12 +474,13 @@
       if (propose && (c || refus)) propose.hidden = true;
     });
   };
-  const poseCode = async (code, des = 0) => {
-    const connu = $$('[data-prendre-code]').find((b) => b.dataset.prendreCode.toUpperCase() === code);
-    refus = ''; etat.code = code; etat.des = +(des || connu?.dataset.des || 0); garde(); peintCode();
+  const oublie = () => { Object.assign(etat, { code: '', des: 0, gain: '', au: '' }); garde(); };
+  const poseCode = async (code) => {
+    const connu = connait(code);
+    refus = ''; Object.assign(etat, { code, des: 0, gain: '', au: '' }, connu); garde(); peintCode(); if (connu) trace('tirpa_code', { code });
     await suite({});
     const z = $('[data-code]'), applique = z?.dataset.applique.toUpperCase().split(',').includes(code);
-    if (z && !applique && !connu && !des && z.dataset.auto !== '1') { refus = code; etat.code = ''; etat.des = 0; garde(); await envoie('cart/update.js', { discount: '' }).catch(() => {}); peintCode(); return annonce(`${code} ne s’applique pas à ce panier.`); }
+    if (z && !applique && !connu && z.dataset.auto !== '1') { refus = code; oublie(); await envoie('cart/update.js', { discount: '' }).catch(() => {}); peintCode(); return annonce(`${code} ne s’applique pas à ce panier.`); }
     if (applique) { fete(); annonce(`Code ${code} appliqué.`); }
     return applique;
   };
@@ -466,8 +490,8 @@
       e.preventDefault();
       const code = prendre.dataset.prendreCode.toUpperCase(), des = prendre.dataset.des;
       if (etat.code === code && !prendre.closest('[data-code]')) { const p = $('t-panier [data-panier-corps]'); if (+p?.dataset.nombre) return ouvre('panier'); return location.assign(new URL(prendre.href || racine, location).searchParams.get('redirect') || racine); }
-      occupe(prendre.closest('[data-code]'), async () => { const ok = await poseCode(code, des), base = +($('[data-code]')?.dataset.base || 0); if (ok) { if (!prendre.closest('dialog')) annonce(`Code ${code} appliqué à votre panier.`, true); } else if (base < des * 100) { fete(); annonce(`Code ${code} gardé. Il s’applique tout seul dès ${des} € d’achat.`, true); } else annonce($('[data-code-etat]')?.firstChild?.textContent || '', !prendre.closest('dialog')); });
-    } else if (retirer) occupe(retirer.closest('[data-code]'), async () => { etat.code = ''; etat.des = 0; refus = ''; garde(); await actualise((await envoie('cart/update.js', { discount: '' })).sections); peintCode(); annonce('Code retiré.'); });
+      occupe(prendre.closest('[data-code]'), async () => { const ok = await poseCode(code), base = +($('[data-code]')?.dataset.base || 0); if (ok) { if (!prendre.closest('dialog')) annonce(`Code ${code} appliqué à votre panier.`, true); } else if (base < des * 100) { fete(); annonce(`Code ${code} gardé. Il s’applique tout seul dès ${des} € d’achat.`, true); } else annonce($('[data-code-etat]')?.firstChild?.textContent || '', !prendre.closest('dialog')); });
+    } else if (retirer) occupe(retirer.closest('[data-code]'), async () => { refus = ''; oublie(); await actualise((await envoie('cart/update.js', { discount: '' })).sections); peintCode(); annonce('Code retiré.'); });
     else if (appliquer) { const z = appliquer.closest('[data-code]'), c = $('[data-code-saisie]', z).value.trim().toUpperCase(); if (c) occupe(z, () => poseCode(c)); else $('[data-code-saisie]', z).focus(); }
   });
 
@@ -480,14 +504,38 @@
       if (r) r.textContent = reste === 1 ? 'Dernier jour.' : `Encore ${reste} jours.`;
       $$('[data-pattes] svg', x).forEach((s, i, t) => s.classList.toggle('passe', i < t.length - reste));
     });
-    if (zone === document && !courante) $$('[data-hors-offre]').forEach((x) => (x.hidden = false));
+    if (zone !== document) return;
+    if (!courante) $$('[data-hors-offre]').forEach((x) => (x.hidden = false));
+    if (page.dataset.fete < j) page.removeAttribute('data-fete');
+    Chien.fete = 'fete' in page.dataset;
   };
   document.addEventListener('change', (e) => { const l = e.target.matches?.('[data-quantite]') && e.target.closest('[data-ligne]'); if (l) change(l, Math.max(0, parseInt(e.target.value, 10) || 0)); });
   document.addEventListener('keydown', (e) => {
-    const c = e.target; if (e.key !== 'Enter' || !c.matches?.('[data-pack-tel],[data-quantite],[data-code-saisie],[data-offert-texte]')) return;
-    e.preventDefault(); const b = c.matches('[data-pack-tel]') ? $('[data-pack-prendre]', c.closest('[data-pack-offre]')) : c.matches('[data-code-saisie]') ? $('[data-code-appliquer]', c.closest('[data-code]')) : c.matches('[data-offert-texte]') ? $('[data-offert-prendre]', c.closest('[data-offert]')) : null; if (b) b.click(); else c.blur();
+    const c = e.target; if (e.key !== 'Enter' || !c.matches?.('[data-pack-tel],[data-quantite],[data-code-saisie],[data-offert-texte],[data-manque] input')) return;
+    e.preventDefault(); const b = c.matches('[data-manque] input') ? $('[data-manque-valider]', c.closest('[data-manque]')) : c.matches('[data-pack-tel]') ? $('[data-pack-prendre]', c.closest('[data-pack-offre]')) : c.matches('[data-code-saisie]') ? $('[data-code-appliquer]', c.closest('[data-code]')) : c.matches('[data-offert-texte]') ? $('[data-offert-prendre]', c.closest('[data-offert]')) : null; if (b) b.click(); else c.blur();
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+  /* Le mini-jeu : son script et son habillage arrivent au premier appui, pas avant */
+  let pret;
+  const charge = () => (pret ||= Promise.all([['link', { rel: 'stylesheet', href: jeu.dataset.css }], ['script', { src: jeu.dataset.js }]].map(([nom, a]) => new Promise((ok, non) => document.head.append(Object.assign(document.createElement(nom), a, { onload: ok, onerror: non }))))).catch((e) => { pret = null; throw e; }));
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ouvre-jeu]'); if (!b || !jeu || jeu.hidden) return;
+    b.setAttribute('aria-busy', 'true');
+    try { await charge(); ouvre('jeu'); window.TirpaJeu(); } catch { annonce('Le jeu ne se charge pas. Réessayez dans un instant.', true); }
+    b.removeAttribute('aria-busy');
+  });
+  window.Tirpa = { etat, lots, range, jourParis, immobile, insecable, annonce, trace, ouvre, poseCode, efface: (c) => efface(c) };
+
+  /* Ce qui bouge en boucle s'arrête dès qu'on ne le voit plus */
+  const repos = new IntersectionObserver((L) => L.forEach((x) => x.target.classList.toggle('dort', !x.isIntersecting)), { rootMargin: '60px' });
+  $$('.paysage,.confettis,.rang,.feux').forEach((z) => repos.observe(z));
+
+  /* Barre d'achat du téléphone : là seulement quand aucun vrai bouton d'achat n'est à l'écran */
+  $$('[data-barre]').forEach((barre) => {
+    const vus = new Set(), guette = new IntersectionObserver((L) => { L.forEach((x) => vus[x.isIntersecting ? 'add' : 'delete'](x.target)); barre.hidden = vus.size > 0; });
+    $$(`${barre.dataset.barre},.pied`).forEach((x) => guette.observe(x));
+  });
 
   /* Fiche produit */
   customElements.define('t-produit', class extends HTMLElement {
@@ -502,7 +550,7 @@
       this.formulaire.addEventListener('input', () => this.resume());
       document.addEventListener('tirpa:couleur', this.repeint = () => { const r = this.radios.find((x) => x.dataset.champ === 'couleur' && x.checked); if (r) this.maj(r); });
       this.formulaire.addEventListener('submit', (e) => this.ajoute(e));
-      this.galerie(); this.barre(); this.delai(); this.maj();
+      this.galerie(); this.delai(); this.maj();
       if (etat.formule === 'pack' && !force) this.va('pack', 'instant');
     }
     disconnectedCallback() { document.removeEventListener('tirpa:couleur', this.repeint); }
@@ -540,12 +588,6 @@
       boutons.forEach((b) => b.addEventListener('click', () => this.va(b.dataset.va)));
     }
     va(nom, behavior = immobile() ? 'instant' : 'smooth') { const v = $(`[data-vue="${nom}"]`, this.piste); if (v) this.piste.scrollTo({ left: v.offsetLeft - this.piste.offsetLeft, behavior }); }
-    barre() {
-      const barre = $('[data-barre]', this), bouton = $('[data-ajouter]', this); if (!barre || !bouton) return;
-      const pied = $('.pied'); let vu = true, fin = false; const maj = () => (barre.hidden = vu || fin);
-      new IntersectionObserver(([x]) => { vu = x.isIntersecting; maj(); }).observe(bouton);
-      if (pied) new IntersectionObserver(([x]) => { fin = x.isIntersecting; maj(); }).observe(pied);
-    }
     delai() {
       const d = $('[data-delai]', this); if (!d) return;
       const jour = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x; }, a = jour(+d.dataset.min), b = jour(+d.dataset.max), dit = (x, o) => x.toLocaleDateString('fr-FR', o).replace(/^1(?= |$)/, '1er');
@@ -557,7 +599,7 @@
       const manque = [], groupe = (n) => $(`[data-groupe=${n}]`, this), prenom = $('[data-champ=prenom]', this), tel = $('[data-champ=tel]', this);
       if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (prenom && !prenom.value.trim()) { erreur(groupe('prenom'), 'Écrivez le texte de la plaque.'); manque.push(groupe('prenom')); }
-      if (tel && !tel.disabled && tel.value.replace(/\D/g, '').length < 8) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }
+      if (tel && !tel.disabled && !telBon(tel.value)) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }
       if (manque.length) { const c = saisie(manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: immobile() ? 'auto' : 'smooth' }); return; }
       const bouton = $('[data-ajouter]', this), souci = $('[data-erreur-panier]', this); if (bouton.getAttribute('aria-busy')) return;
       bouton.setAttribute('aria-busy', 'true'); souci.hidden = true;
@@ -594,8 +636,7 @@
   if (params.get('contact_posted') === 'true' && retour?.page.includes('view=') && !params.has('view')) { range.ecrit('tirpa-retour', null); location.replace(`${retour.page}&contact_posted=true${retour.ancre}`); }
 
   /* Départ */
-  const depart = () => { peintCouleur(); peintTextes(); dates(); peintCode(); };
-  Chien.noel = 'neige' in page.dataset;
+  const depart = () => { dates(); peintCouleur(); peintTextes(); peintCode(); };
   depart(); garde(); document.fonts.ready.then(() => peintTextes());
   if (range.lit('tirpa-fige')) fige(true);
   document.addEventListener('shopify:section:load', depart);
