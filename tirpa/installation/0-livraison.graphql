@@ -1,0 +1,3 @@
+query Livraison {
+  deliveryProfiles(first: 5) { nodes { id name default profileLocationGroups { locationGroup { id } locationGroupZones(first: 20) { nodes { zone { id name countries { code { countryCode restOfWorld } } } methodDefinitions(first: 10) { nodes { id name active rateProvider { ... on DeliveryRateDefinition { price { amount currencyCode } } } } } } } } } }
+}

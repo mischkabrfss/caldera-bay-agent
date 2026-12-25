@@ -1,0 +1,8 @@
+query Controle {
+  shop { name currencyCode ianaTimezone taxesIncluded shopAddress { countryCodeV2 } }
+  publications(first: 10) { nodes { id catalog { title } } }
+  themes(first: 20) { nodes { id name role processing } }
+  products(first: 10) { nodes { id handle status variantsCount { count } mediaCount { count } resourcePublicationsCount { count } } }
+  pages(first: 20) { nodes { handle title isPublished } }
+  discountNodes(first: 30) { nodes { id discount { __typename ... on DiscountCodeBasic { title status startsAt endsAt usageLimit } ... on DiscountAutomaticBasic { title status startsAt } ... on DiscountAutomaticBxgy { title status startsAt } } } }
+}

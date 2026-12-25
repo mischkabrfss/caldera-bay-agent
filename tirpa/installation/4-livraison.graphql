@@ -1,0 +1,3 @@
+mutation Livraison($profil: ID!, $groupe: ID!, $france: ID!, $anciensTarifs: [ID!]!, $autresZones: [ID!]!) {
+  deliveryProfileUpdate(id: $profil, profile: {methodDefinitionsToDelete: $anciensTarifs, zonesToDelete: $autresZones, locationGroupsToUpdate: [{id: $groupe, zonesToUpdate: [{id: $france, methodDefinitionsToCreate: [{name: "Livraison suivie offerte", active: true, rateDefinition: {price: {amount: "0.00", currencyCode: EUR}}}]}]}]}) { profile { id } userErrors { field message } }
+}

@@ -171,7 +171,7 @@
       <ul class="promesses" role="list">
         <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
         <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
-        {%- if perso -%}<li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? On vous renvoie la bonne</span></li>{%- endif -%}
+        {%- if perso -%}<li>{% render 'icone', nom: 'regle' %}<span>Mauvaise taille ? 30 jours pour l’échanger, même à son prénom. La plaque reste à vous</span></li>{%- endif -%}
       </ul>
       <div class="plis">
         {%- for block in section.blocks -%}

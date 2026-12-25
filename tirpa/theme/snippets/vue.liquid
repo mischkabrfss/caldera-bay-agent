@@ -47,7 +47,6 @@
       assign l = 1600
       assign h = 1200
       assign ls = 820
-      assign colore = false
       assign texte_alt = 'De nuit, le liseré du harnais brille dans la lumière des phares'
     else
       assign l = 960
@@ -89,6 +88,8 @@
       {% render 'plaque', x: x, y: y, l: lp, r: r, i: i, role: role, texte: prenom %}
     {%- when 'chien' -%}
       {% render 'plaque', x: '50.2', y: '39.6', l: '16.2', max: 380, base: 128, role: role, texte: prenom %}
+    {%- when 'nuit' -%}
+      {% render 'plaque', x: '50.2', y: '46', l: '14', max: 380, base: 128, role: role, texte: prenom %}
     {%- when 'pack' -%}
       {% render 'plaque', x: '23.9', y: '80', l: '19.1', max: 420, base: 140, role: role, texte: prenom %}
       {% render 'plaque', x: '47.3', y: '80', l: '19', max: 470, role: role_tel, texte: tel %}

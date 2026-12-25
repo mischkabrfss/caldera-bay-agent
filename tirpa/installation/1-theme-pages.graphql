@@ -1,0 +1,9 @@
+mutation ThemeEtPages {
+  theme: themeCreate(name: "Tirpa", role: UNPUBLISHED, source: "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/refs/heads/claude/epic-hawking-6w9dpt/tirpa/tirpa-theme.zip") { theme { id name role processing } userErrors { field message code } }
+  cgv: pageCreate(page: {title: "Conditions générales de vente", handle: "cgv", isPublished: true}) { page { id handle } userErrors { field message code } }
+  mentionslegales: pageCreate(page: {title: "Mentions légales", handle: "mentions-legales", isPublished: true}) { page { id handle } userErrors { field message code } }
+  confidentialite: pageCreate(page: {title: "Confidentialité", handle: "confidentialite", isPublished: true}) { page { id handle } userErrors { field message code } }
+  livraisonretours: pageCreate(page: {title: "Livraison et retours", handle: "livraison-retours", isPublished: true}) { page { id handle } userErrors { field message code } }
+  retractation: pageCreate(page: {title: "Renoncer au contrat", handle: "retractation", isPublished: true}) { page { id handle } userErrors { field message code } }
+  guidedestailles: pageCreate(page: {title: "Guide des tailles", handle: "guide-des-tailles", isPublished: true}) { page { id handle } userErrors { field message code } }
+}

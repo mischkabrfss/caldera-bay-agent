@@ -1,0 +1,168 @@
+{
+ "iharnaisorange": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-orange.jpg",
+  "alt": "Aperçu : harnais Tirpa orange, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "iharnaisnoir": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-noir.jpg",
+  "alt": "Aperçu : harnais Tirpa noir, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "iharnaisrouge": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-rouge.jpg",
+  "alt": "Aperçu : harnais Tirpa rouge, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "iharnaisrose": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-rose.jpg",
+  "alt": "Aperçu : harnais Tirpa rose, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "iharnaisturquoise": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-turquoise.jpg",
+  "alt": "Aperçu : harnais Tirpa turquoise, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "iharnaiskaki": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/harnais-kaki.jpg",
+  "alt": "Aperçu : harnais Tirpa kaki, prénom sur la plaque",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladeorange": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-orange.jpg",
+  "alt": "Aperçu : Pack Balade orange, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladenoir": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-noir.jpg",
+  "alt": "Aperçu : Pack Balade noir, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladerouge": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-rouge.jpg",
+  "alt": "Aperçu : Pack Balade rouge, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladerose": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-rose.jpg",
+  "alt": "Aperçu : Pack Balade rose, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladeturquoise": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-turquoise.jpg",
+  "alt": "Aperçu : Pack Balade turquoise, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "ipackbaladekaki": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/pack-balade-kaki.jpg",
+  "alt": "Aperçu : Pack Balade kaki, harnais, laisse et deux plaques",
+  "contentType": "IMAGE"
+ },
+ "oharnaisseul": {
+  "optionName": "Formule",
+  "name": "Harnais seul"
+ },
+ "oorange": {
+  "optionName": "Couleur",
+  "name": "Orange"
+ },
+ "oxs": {
+  "optionName": "Taille",
+  "name": "XS"
+ },
+ "os": {
+  "optionName": "Taille",
+  "name": "S"
+ },
+ "om": {
+  "optionName": "Taille",
+  "name": "M"
+ },
+ "ol": {
+  "optionName": "Taille",
+  "name": "L"
+ },
+ "oxl": {
+  "optionName": "Taille",
+  "name": "XL"
+ },
+ "onoir": {
+  "optionName": "Couleur",
+  "name": "Noir"
+ },
+ "orouge": {
+  "optionName": "Couleur",
+  "name": "Rouge"
+ },
+ "orose": {
+  "optionName": "Couleur",
+  "name": "Rose"
+ },
+ "oturquoise": {
+  "optionName": "Couleur",
+  "name": "Turquoise"
+ },
+ "okaki": {
+  "optionName": "Couleur",
+  "name": "Kaki"
+ },
+ "opackbalade": {
+  "optionName": "Formule",
+  "name": "Pack Balade"
+ },
+ "dharnaistirpa": "<p>Un harnais qui laisse le cou libre, avec le prénom de votre chien sur une plaque qui s’accroche et se retire.</p><p>Il a deux anneaux. Dans le dos, pour les promenades tranquilles. Sur le poitrail, pour les jours où il tire : la laisse le fait pivoter vers vous au lieu de lui donner un appui.</p><ul><li>Une plaque à son prénom, 12 caractères au maximum</li><li>Deux anneaux : poitrail et dos</li><li>Une poignée pour le retenir un instant</li><li>Un liseré réfléchissant pour les sorties du soir</li><li>Cinq tailles, de 38 à 107 cm de tour de poitrine</li></ul><p>Le Pack Balade ajoute la laisse assortie et une deuxième plaque avec votre numéro de téléphone.</p>",
+ "sharnaistirpa": {
+  "title": "Harnais chien anti-traction personnalisé avec prénom | Tirpa",
+  "description": "Le harnais anti-traction qui porte le prénom de votre chien. Attache sur le poitrail et dans le dos, liseré réfléchissant, 6 couleurs, du XS au XL. Livraison comprise en France."
+ },
+ "ilaisseorange": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-orange.jpg",
+  "alt": "Aperçu : laisse Tirpa orange",
+  "contentType": "IMAGE"
+ },
+ "ilaissenoir": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-noir.jpg",
+  "alt": "Aperçu : laisse Tirpa noir",
+  "contentType": "IMAGE"
+ },
+ "ilaisserouge": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-rouge.jpg",
+  "alt": "Aperçu : laisse Tirpa rouge",
+  "contentType": "IMAGE"
+ },
+ "ilaisserose": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-rose.jpg",
+  "alt": "Aperçu : laisse Tirpa rose",
+  "contentType": "IMAGE"
+ },
+ "ilaisseturquoise": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-turquoise.jpg",
+  "alt": "Aperçu : laisse Tirpa turquoise",
+  "contentType": "IMAGE"
+ },
+ "ilaissekaki": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/laisse-kaki.jpg",
+  "alt": "Aperçu : laisse Tirpa kaki",
+  "contentType": "IMAGE"
+ },
+ "dlaissetirpa": "<p>La laisse assortie au harnais Tirpa, dans les mêmes six couleurs. Elle mesure 1,50 m, avec une poignée et un mousqueton en métal.</p><p>Vous prenez aussi le harnais ? Le Pack Balade réunit le harnais, la laisse et deux plaques pour 54,90 €.</p>",
+ "slaissetirpa": {
+  "title": "Laisse chien assortie au harnais, 6 couleurs | Tirpa",
+  "description": "La laisse assortie au harnais Tirpa : 1,50 m, poignée et mousqueton en métal, six couleurs. Livraison comprise en France."
+ },
+ "iplaque": {
+  "originalSource": "https://raw.githubusercontent.com/mischkabrfss/caldera-bay-agent/5b08805c76e70941ba20f48cf97cf318071d1a78/tirpa/images-produits/plaque.jpg",
+  "alt": "Aperçu : plaque Tirpa au prénom du chien",
+  "contentType": "IMAGE"
+ },
+ "odefaulttitle": {
+  "optionName": "Title",
+  "name": "Default Title"
+ },
+ "dplaquetirpa": "<p>Une plaque de rechange pour le harnais Tirpa : un prénom, un numéro de téléphone ou un petit mot, 12 caractères au maximum.</p><p>Elle s’accroche en un geste et va sur toutes les tailles.</p>",
+ "splaquetirpa": {
+  "title": "Plaque personnalisée pour harnais de chien | Tirpa",
+  "description": "Une plaque au prénom de votre chien ou à votre numéro, à accrocher sur son harnais Tirpa. 12 caractères, toutes les tailles. Livraison comprise en France."
+ }
+}

@@ -374,6 +374,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier,t-meute,t-tailles{display:block}
 /* Ce qu'il fait, ce qu'il ne fait pas */
 .honnete{padding-bottom:var(--bande)}
 .honnete__photo{overflow:clip}
+.vue--nuit .plaque{width:auto!important;height:8.9%;opacity:.62}
 .honnete__photo img{width:100%}
 .honnete__cadre{margin-top:-7vw;position:relative}
 .honnete__texte{display:grid;gap:24px}
