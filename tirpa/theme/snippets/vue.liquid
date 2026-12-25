@@ -74,12 +74,13 @@
   endif
   assign grand = nom | append: '.webp' | asset_url
   assign petit = nom | append: '-s.webp' | asset_url
+  assign mini = nom | append: '-m.webp' | asset_url
 -%}
 <span class="vue vue--{% if photo %}photo{% else %}{{ type }}{% endif %}">
   {%- if perso != blank -%}
     <img src="{{ perso | image_url: width: 1500 }}" srcset="{{ perso | image_url: width: 760 }} 760w, {{ perso | image_url: width: 1500 }} 1500w" sizes="{{ sizes }}" width="{{ perso.width }}" height="{{ perso.height }}" alt="{{ alt | escape }}" {% if priorite %}fetchpriority="high"{% else %}loading="lazy"{% endif %} {% if fixe != true %}data-colore {% render 'vue-perso' %}{% endif %}>
   {%- else -%}
-    <img src="{{ grand }}" srcset="{{ petit }} {{ ls }}w, {{ grand }} {{ l }}w" sizes="{{ sizes }}" width="{{ l }}" height="{{ h }}" alt="{{ alt | escape }}" {% if priorite %}fetchpriority="high"{% else %}loading="lazy"{% endif %} {% if colore and fixe != true %}data-colore{% endif %} {% if type == 'harnais' and fixe != true %}{% render 'vue-perso' %}{% endif %}>
+    <img src="{{ grand }}" srcset="{% if type != 'chien' %}{{ mini }} 256w, {% endif %}{{ petit }} {{ ls }}w, {{ grand }} {{ l }}w" sizes="{{ sizes }}" width="{{ l }}" height="{{ h }}" alt="{{ alt | escape }}" {% if priorite %}fetchpriority="high"{% else %}loading="lazy"{% endif %} {% if colore and fixe != true %}data-colore{% endif %} {% if type == 'harnais' and fixe != true %}{% render 'vue-perso' %}{% endif %}>
   {%- endif -%}
   {%- case type -%}
     {%- when 'harnais' -%}

@@ -33,7 +33,8 @@
         -%}
         <li class="clip" {% if block.settings.saison %}data-du="{{ o[0] }}" data-au="{{ o[1] }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="clip__cadre">
-            <video muted loop playsinline preload="none" poster="{{ affiche }}" width="720" height="1280" aria-label="{{ block.settings.titre | escape }}">
+            <img class="clip__affiche" src="{{ affiche }}" width="720" height="1280" alt="" loading="lazy">
+            <video muted loop playsinline preload="none" width="720" height="1280" aria-label="{{ block.settings.titre | escape }}">
               {%- if block.settings.video != blank -%}
                 {%- for source in block.settings.video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}{%- endfor -%}
               {%- elsif nom != blank -%}

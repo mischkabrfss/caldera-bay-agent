@@ -80,7 +80,7 @@
         {%- elsif vues.size > 0 -%}
           {%- for vue in vues -%}
             {%- assign premier = forloop.first -%}
-            <li class="galerie__vue galerie__vue--{% if vue contains 'meute' %}photo{% else %}{{ vue }}{% endif %}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: premier %}</li>
+            <li class="galerie__vue galerie__vue--{% if vue contains 'meute' %}photo{% else %}{{ vue }}{% endif %}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 96vw', priorite: premier %}</li>
           {%- endfor -%}
         {%- else -%}
           <li class="galerie__vue">{{ 'product-1' | placeholder_svg_tag }}</li>

@@ -170,7 +170,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier,t-meute,t-tailles{display:block}
 .feux svg:nth-child(4){--x:56%;--y:21%;--t:1.2;--d:3.1s;--c:var(--encre);--c2:var(--harnais)}
 .feux svg:nth-child(5){--x:8%;--y:34%;--t:.7;--d:.7s;--c:#12A5B5;--c2:var(--pale)}
 @keyframes gerbe{0%{transform:scale(.04);opacity:0}5%{opacity:1}42%{transform:scale(1);opacity:1}72%,100%{transform:translateY(7%) scale(1.1);opacity:0}}
-.confettis{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.confettis{position:absolute;inset:0;overflow:clip;pointer-events:none;animation:voile .8s .6s both}
 .confettis i{position:absolute;inset:-520px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Crect x='40' y='60' width='10' height='10' rx='5' fill='%23FF6A1A' transform='rotate(24 40 60)'/%3E%3Crect x='196' y='22' width='14' height='7' rx='2' fill='%23EB2D83' transform='rotate(-38 196 22)'/%3E%3Crect x='372' y='96' width='14' height='7' rx='2' fill='%2312A5B5' transform='rotate(62 372 96)'/%3E%3Crect x='486' y='38' width='10' height='10' rx='5' fill='%23FFD23F' transform='rotate(12 486 38)'/%3E%3Crect x='118' y='190' width='14' height='7' rx='2' fill='%23D8232E' transform='rotate(-20 118 190)'/%3E%3Crect x='300' y='236' width='14' height='7' rx='2' fill='%237A3FF2' transform='rotate(48 300 236)'/%3E%3Crect x='452' y='214' width='10' height='10' rx='5' fill='%23FFF1D6' transform='rotate(-56 452 214)'/%3E%3Crect x='30' y='338' width='14' height='7' rx='2' fill='%2312A5B5' transform='rotate(70 30 338)'/%3E%3Crect x='214' y='372' width='14' height='7' rx='2' fill='%23FFD23F' transform='rotate(8 214 372)'/%3E%3Crect x='380' y='350' width='10' height='10' rx='5' fill='%23FF6A1A' transform='rotate(-30 380 350)'/%3E%3Crect x='500' y='420' width='14' height='7' rx='2' fill='%23EB2D83' transform='rotate(35 500 420)'/%3E%3Crect x='110' y='470' width='14' height='7' rx='2' fill='%237A3FF2' transform='rotate(-12 110 470)'/%3E%3Crect x='290' y='492' width='10' height='10' rx='5' fill='%23D8232E' transform='rotate(58 290 492)'/%3E%3C/svg%3E");animation:confettis 26s linear infinite}
 .confettis i+i{background-position:230px 180px;background-size:430px 520px;animation-duration:38s;opacity:.6}
 @keyframes confettis{to{transform:translateY(520px)}}
@@ -268,7 +268,7 @@ html:not([data-fete]) :is(.feux,.confettis){display:none}
 .clip{flex:0 0 min(74vw,312px);scroll-snap-align:center}
 .clip__cadre{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#2b3160;transition:box-shadow .3s}
 .clip.actif .clip__cadre{box-shadow:0 0 0 4px var(--monde)}
-.clip video{width:100%;height:100%;object-fit:cover}
+.clip video,.clip__affiche{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .clip__lecture{position:absolute;inset:0;color:var(--monde)}
 .clip__lecture .icone,.clip__son{position:absolute;bottom:18px;width:54px;height:54px;padding:15px;border-radius:15px;background:var(--encre);transition:background-color .15s}
 .clip__lecture .icone{left:14px}

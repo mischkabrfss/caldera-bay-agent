@@ -15,11 +15,19 @@
         assign cadeau = cadeau | plus: item.final_line_price
       endunless
       if qui == blank and item.properties['Prénom'] != blank
-        assign qui = item.properties['Prénom'] | downcase | capitalize | escape
+        assign bouts = item.properties['Prénom'] | downcase | split: '-'
+        for bout in bouts
+          assign grand = bout | capitalize
+          assign qui = qui | append: grand
+          unless forloop.last
+            assign qui = qui | append: '-'
+          endunless
+        endfor
+        assign qui = qui | escape
       endif
     endfor
     if qui == blank
-      assign qui = 'Votre chien'
+      assign qui = 'votre chien'
     endif
     assign remise = 0
     for r in cart.cart_level_discount_applications
@@ -55,7 +63,7 @@
           {%- when 0 -%}{%- assign reste = p1 | minus: cadeau -%}Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} s’assoit : une plaque offerte.
           {%- when 1 -%}{%- assign reste = p2 | minus: base -%}Assis, plaque offerte ! Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} donne la patte : −{% render 'prix', centimes: g2 %}.
           {%- when 2 -%}{%- assign reste = p3 | minus: base -%}Patte donnée ! Encore <b>{% render 'prix', centimes: reste %}</b> et {{ qui }} se roule par terre : −{% render 'prix', centimes: g3 %}.
-          {%- else -%}Roulade réussie ! {{ qui }} ne connaît pas de meilleur tour : −{% render 'prix', centimes: g3 %}.
+          {%- else -%}Roulade réussie, {{ qui }} ne connaît pas de meilleur tour : −{% render 'prix', centimes: g3 %}.
         {%- endcase -%}
       </p>
       <div class="palier__laisse" aria-hidden="true" style="--va:{{ va }}%"><i></i><span style="--ici:{{ i1 }}%" {% if rang > 0 %}class="fait"{% endif %}></span><span style="--ici:{{ i2 }}%" {% if rang > 1 %}class="fait"{% endif %}></span><span style="--ici:97%" {% if rang > 2 %}class="fait"{% endif %}></span></div>

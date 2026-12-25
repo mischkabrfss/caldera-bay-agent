@@ -3,4 +3,4 @@
   assign types = 'harnais,face,chien,pack,laisse,plaque-prenom,nuit,meute1,meute2,meute3,meute4,meute5,meute6,meute7,meute8' | split: ','
   assign teintes = 'orange,noir,rouge,rose,turquoise,kaki' | split: ','
 -%}
-<script type="application/json" id="visuels">{ {%- for type in types -%}{%- assign rang = forloop.index -%}{%- for teinte in teintes -%}{%- assign nom = type | append: '-' | append: teinte -%}"{{ nom }}":{{ nom | append: '.webp' | asset_url | json }},"{{ nom }}-s":{{ nom | append: '-s.webp' | asset_url | json }}{%- unless rang == types.size and forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endfor -%} }</script>
+<script type="application/json" id="visuels">{ {%- for type in types -%}{%- assign rang = forloop.index -%}{%- for teinte in teintes -%}{%- assign nom = type | append: '-' | append: teinte -%}"{{ nom }}":{{ nom | append: '.webp' | asset_url | json }},"{{ nom }}-s":{{ nom | append: '-s.webp' | asset_url | json }}{% if type != 'chien' %},"{{ nom }}-m":{{ nom | append: '-m.webp' | asset_url | json }}{% endif %}{%- unless rang == types.size and forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endfor -%} }</script>

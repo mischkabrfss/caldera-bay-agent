@@ -135,9 +135,9 @@ window.TirpaJeu = (() => {
   d.addEventListener('pointerdown', suit); d.addEventListener('pointermove', suit);
   d.addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && phase === 'jeu') { e.preventDefault(); touche = s; } });
   d.addEventListener('keyup', (e) => { if (/Arrow(Left|Right)/.test(e.key)) touche = 0; });
-  d.addEventListener('close', () => { vide(); phase = 'repos'; Chien.seul = null; Chien.reprend(); audio?.suspend(); });
+  d.addEventListener('close', () => { delete document.documentElement.dataset.jeu; vide(); phase = 'repos'; Chien.seul = null; Chien.reprend(); audio?.suspend(); });
   addEventListener('resize', () => { if (d.open) { mesure(); place(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) audio?.suspend(); else { avant = performance.now(); if (d.open && son) audio?.resume(); } });
   $('[data-jeu-son]').setAttribute('aria-pressed', son);
-  return () => { document.querySelectorAll('video').forEach((v) => v.pause()); debut(); };
+  return () => { document.documentElement.dataset.jeu = ''; document.querySelectorAll('video').forEach((v) => v.pause()); debut(); };
 })();

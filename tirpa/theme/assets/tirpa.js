@@ -36,7 +36,7 @@
   };
 
   /* Ce que le client a choisi : gardé 30 jours dans son navigateur, sauf le numéro, oublié à la fin de la visite */
-  const nettoie = (t) => t.normalize('NFC').replace(/[’‘`´]/g, "'").replace(/[‐‑–—]/g, '-').replace(/[^\p{Script=Latin}0-9 '\-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
+  const nettoie = (t) => t.normalize('NFC').replace(/[’‘`´]/g, "'").replace(/[‐‑–—]/g, '-').replace(/[^\p{Script=Latin}0-9 '\-]/gu, '').replace(/^[\s'\-]+/, '').replace(/\s{2,}/g, ' ').toLocaleUpperCase('fr').slice(0, 12);
   const nettoieTel = (t) => t.replace(/[^\d+ .]/g, '').slice(0, 17);
   const telBon = (t) => { const n = t.replace(/\D/g, ''); return /^\s*0[1-9]/.test(t) ? n.length === 10 : n.length > 7 && n.length < 16; };
   const params = new URLSearchParams(location.search);
@@ -72,7 +72,7 @@
   /* La couleur du harnais habille toute la page */
   const adresses = (img, c) => {
     const perso = (img.dataset.perso || '').split('|')[COULEURS.indexOf(c)];
-    const change = (s) => s.replace(/\S*\/([a-z-]+\d?)-(?:orange|noir|rouge|rose|turquoise|kaki)(-s)?\.webp\S*/g, (tout, type, petit = '') => VISUELS[`${type}-${c}${petit}`] || tout);
+    const change = (s) => s.replace(/\S*\/([a-z-]+\d?)-(?:orange|noir|rouge|rose|turquoise|kaki)(-[sm])?\.webp\S*/g, (tout, type, petit = '') => VISUELS[`${type}-${c}${petit}`] || tout);
     return perso ? [perso, ''] : [change(img.dataset.origine ||= img.getAttribute('src')), change(img.dataset.origines ||= img.srcset)];
   };
   const precharge = (img, c) => { const [src, srcset] = adresses(img, c), n = new Image(); n.sizes = img.sizes; n.srcset = srcset; n.src = src; return n.decode().catch(() => {}); };
@@ -597,6 +597,7 @@
     async ajoute(e) {
       e.preventDefault();
       const manque = [], groupe = (n) => $(`[data-groupe=${n}]`, this), prenom = $('[data-champ=prenom]', this), tel = $('[data-champ=tel]', this);
+      for (const c of [prenom, tel]) if (c) c.value = c.value.trim();
       if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (prenom && !prenom.value.trim()) { erreur(groupe('prenom'), 'Écrivez le texte de la plaque.'); manque.push(groupe('prenom')); }
       if (tel && !tel.disabled && !telBon(tel.value)) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }

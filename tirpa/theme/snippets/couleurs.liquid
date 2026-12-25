@@ -13,7 +13,7 @@
   {%- if photo -%}
     <label class="essai essai--{{ c }}">
       <input type="radio" name="{{ nom }}" value="{{ couleur | escape }}" data-champ="couleur" {% if c == 'orange' %}checked{% endif %}>
-      <span class="essai__photo"><img src="{{ 'harnais-' | append: c | append: '-s.webp' | asset_url }}" width="760" height="760" alt="" loading="lazy" sizes="(min-width: 990px) 90px, 15vw"></span>
+      <span class="essai__photo"><img src="{{ 'harnais-' | append: c | append: '-m.webp' | asset_url }}" width="256" height="256" alt="" loading="lazy"></span>
       {{ couleur | escape }}
     </label>
   {%- else -%}
