@@ -225,7 +225,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .tableau--clair{margin-top:28px}
 .tableau--clair table{min-width:min(100%,460px)}
 .tableau--tailles td{white-space:nowrap}
-.tableau--tailles th,.tableau--tailles td{padding-inline:12px}
+.tableau--tailles th,.tableau--tailles td{padding-inline:clamp(6px,2.4vw,12px)}
 .tableau--clair tr>:nth-child(2){background:none;font-weight:400}
 .tableau--clair thead tr>:nth-child(2){font-weight:750}
 
@@ -331,6 +331,8 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .notice img{border-radius:10px}
 .barre-achat{position:fixed;inset:auto 0 0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--marge) calc(10px + env(safe-area-inset-bottom));background:var(--encre);color:var(--blanc);animation:monte .35s var(--sortie)}
 .barre-achat__texte{display:grid;line-height:1.25;min-width:0}
+html:has(.barre-achat){scroll-padding-bottom:96px}
+html:has(.produit input:not([type=radio]):focus) .barre-achat{display:none}
 .barre-achat__texte strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .barre-achat .bouton{min-height:50px;padding-block:10px}
 @keyframes monte{from{transform:translateY(100%)}}
@@ -373,7 +375,7 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .total__ligne--grand{font-size:1.25rem}
 .total .bouton{margin-top:6px}
 .vide{margin:auto;padding:30px 24px 60px;display:grid;justify-items:center;gap:12px;text-align:center}
-.vide__plaque{width:230px;height:130px;overflow:hidden;display:grid;place-items:center}
+.vide__plaque{width:230px;height:130px;overflow:hidden;display:grid;place-items:center;align-content:center}
 .vide .bouton{margin-top:10px}
 .charge{opacity:.55;pointer-events:none;transition:opacity .15s}
 
@@ -411,6 +413,8 @@ t-hero,t-videos,t-attache,t-produit,t-panier{display:block}
 .perdu,.attente{overflow:clip;min-height:calc(100svh - 104px);display:grid}
 .perdu__cadre,.attente__cadre{padding-top:clamp(44px,7vw,90px);display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}
 .perdu .chapeau,.attente .chapeau{color:inherit;margin-top:0}
+.attente{min-height:100svh}
+.attente__cadre{grid-template-rows:repeat(4,auto) 1fr}
 .perdu .chapeau{max-width:30ch}
 .perdu__liens{display:flex;flex-wrap:wrap;gap:12px}
 .perdu__chien{width:min(100%,680px);margin-left:auto}

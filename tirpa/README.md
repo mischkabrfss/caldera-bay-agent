@@ -28,7 +28,7 @@ Marche à suivre quand on demande « installe Tirpa ». Vérifiée le 25 décemb
 4. Pages : `pageCreate`, contenu vide, avec les adresses `cgv`, `mentions-legales`, `confidentialite`, `livraison-retours`, `retractation`, `guide-des-tailles`. Le thème écrit leur contenu. La page `contact` existe déjà. Aucun menu à créer.
 5. Montrer l'accueil et la fiche du harnais, puis publier le thème seulement après un oui clair.
 
-Le connecteur n'a pas accès à la livraison, aux politiques, aux paiements ni aux informations légales : ces réglages se font à la main.
+Sur la boutique d'essai, le connecteur n'avait pas accès à la livraison, aux politiques ni aux paiements : ces réglages se font à la main. Les informations légales (nom, adresse, SIRET, médiateur) viennent du propriétaire, à saisir dans les paramètres du thème.
 
 ## Refaire le ZIP après une modification
 

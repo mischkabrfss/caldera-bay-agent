@@ -379,7 +379,7 @@
     const dit = () => `Je me rétracte du contrat portant sur la commande ${v('commande')}.\nArticles : ${v('articles') || 'toute la commande'}\nNom : ${v('nom')}\nAccusé de réception à : ${v('email')}`;
     const etape = (n) => { e1.hidden = n === 2; e2.hidden = n === 1; };
     suite.hidden = false; corrige.hidden = false; etape(1);
-    suite.addEventListener('click', () => { if (![...$$('input', e1)].every((c) => c.reportValidity())) return; bilan.textContent = dit(); bilan.hidden = false; etape(2); $('[type=submit]', e2).focus(); });
+    suite.addEventListener('click', () => { if (![...$$('input', e1)].every((c) => c.reportValidity())) return; bilan.textContent = dit(); bilan.hidden = false; etape(2); bilan.tabIndex = -1; bilan.focus({ preventScroll: true }); bilan.scrollIntoView({ block: 'center' }); });
     corrige.addEventListener('click', () => { etape(1); $('input', e1).focus(); });
     form.addEventListener('submit', () => {
       const quand = new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'medium' });
