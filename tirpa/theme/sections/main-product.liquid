@@ -74,12 +74,12 @@
       </ul>
       <div class="galerie__vignettes" data-vignettes>
         {%- if photos > 0 or vues.size == 0 and product.media.size > 0 -%}
-          {%- if perso and section.settings.apercu -%}<button type="button" data-va="harnais" aria-label="Aperçu avec le prénom">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '84px' %}</button>{%- endif -%}
+          {%- if perso and section.settings.apercu -%}<button type="button" data-va="harnais"><span class="cache">Aperçu avec le prénom</span>{% render 'vue', type: 'harnais', couleur: couleur, sizes: '84px' %}</button>{%- endif -%}
           {%- if photos > 1 or perso or photos == 0 and product.media.size > 1 -%}
-            {%- for media in product.media -%}{%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}<button type="button" data-va="{{ media.id }}" aria-label="Photo {{ forloop.index }}">{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
+            {%- for media in product.media -%}{%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}<button type="button" data-va="{{ media.id }}"><span class="cache">Photo {{ forloop.index }}</span>{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
           {%- endif -%}
         {%- elsif vues.size > 1 -%}
-          {%- for vue in vues -%}<button type="button" data-va="{{ vue }}" aria-label="Photo {{ forloop.index }}">{% render 'vue', type: vue, couleur: couleur, sizes: '84px' %}</button>{%- endfor -%}
+          {%- for vue in vues -%}<button type="button" data-va="{{ vue }}"><span class="cache">Photo {{ forloop.index }}</span>{% render 'vue', type: vue, couleur: couleur, sizes: '84px' %}</button>{%- endfor -%}
         {%- endif -%}
       </div>
     </div>

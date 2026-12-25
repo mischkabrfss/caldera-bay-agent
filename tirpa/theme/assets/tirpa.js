@@ -92,6 +92,10 @@
     });
   };
   const visible = (x) => { const r = x.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  // Pendant l'animation, la page ne reçoit plus les clics : un appui la coupe et le clic va à l'élément visé
+  let passage;
+  addEventListener('pointerdown', () => passage?.skipTransition(), true);
+  addEventListener('click', (e) => { if (e.target === page) document.elementFromPoint(e.clientX, e.clientY)?.closest('a,button,input,label,summary')?.click(); });
   const changeMonde = async (depuis) => {
     const c = etat.couleur; coche(); garde(); document.dispatchEvent(new Event('tirpa:couleur'));
     if (!document.startViewTransition || immobile()) return peintCouleur();
@@ -100,7 +104,7 @@
     if (etat.couleur !== c) return;
     const b = (depuis.closest('label') || depuis).getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const passage = document.startViewTransition(() => { peintCouleur(document, true); return Promise.race([Promise.all(vues.map((i) => i.decode().catch(() => {}))), attends(160)]); });
+    passage = document.startViewTransition(() => { peintCouleur(document, true); return Promise.race([Promise.all(vues.map((i) => i.decode().catch(() => {}))), attends(160)]); });
     passage.ready.then(() => page.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 720, easing: 'cubic-bezier(.4,.1,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   };
 
