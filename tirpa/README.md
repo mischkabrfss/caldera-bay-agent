@@ -23,7 +23,7 @@ Avant de vendre : remplacer les images d'aperçu par de vraies photos du produit
 Marche à suivre quand on demande « installe Tirpa ». Vérifiée le 25 décembre 2026 sur une boutique d'essai.
 
 1. Lire le nom de la boutique connectée et le confirmer avec son propriétaire avant d'écrire quoi que ce soit.
-2. Thème : `themeCreate` avec `role: UNPUBLISHED` et `source` = l'adresse `raw.githubusercontent.com` de `tirpa/tirpa-theme.zip`, au dernier commit de la branche. Attendre `processing: false`, compter 158 fichiers.
+2. Thème : `themeCreate` avec `role: UNPUBLISHED` et `source` = l'adresse `raw.githubusercontent.com` de `tirpa/tirpa-theme.zip`, au dernier commit de la branche. Attendre `processing: false`, compter 151 fichiers.
 3. Produits : `productSet` à partir du CSV, en gardant les adresses `harnais-tirpa`, `laisse-tirpa`, `plaque-tirpa` et l'ordre des options (Formule, Couleur, Taille). Donner un `handle` à chaque image. Publier sur la boutique en ligne.
 4. Pages : `pageCreate`, contenu vide, avec les adresses `cgv`, `mentions-legales`, `confidentialite`, `livraison-retours`, `retractation`, `guide-des-tailles`. Le thème écrit leur contenu. La page `contact` existe déjà. Aucun menu à créer.
 5. Montrer l'accueil et la fiche du harnais, puis publier le thème seulement après un oui clair.
