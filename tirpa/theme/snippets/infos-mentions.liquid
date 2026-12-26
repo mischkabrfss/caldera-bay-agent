@@ -1,22 +1,19 @@
 <div class="texte">
   <h2>Qui édite ce site</h2>
   <p>
-    <strong>{{ settings.societe | default: shop.name | escape }}</strong>{% if settings.forme != blank %}, {{ settings.forme | escape }}{% endif %}<br>
-    {%- if settings.adresse != blank -%}{{ settings.adresse | escape | newline_to_br }}<br>{%- endif -%}
-    {%- if settings.siret != blank -%}SIRET : {{ settings.siret | escape }}<br>{%- endif -%}
+    <strong>{{ settings.societe | escape | default: '<mark>Nom ou société à compléter</mark>' }}</strong>{% if settings.forme != blank %}, {{ settings.forme | escape }}{% endif %}<br>
+    {{ settings.adresse | escape | newline_to_br | default: '<mark>Adresse à compléter</mark>' }}<br>
+    SIRET : {{ settings.siret | escape | default: '<mark>à compléter</mark>' }}<br>
     {%- if settings.rne != blank -%}Inscription : {{ settings.rne | escape }}<br>{%- endif -%}
     {%- if settings.tva != blank -%}{{ settings.tva | escape }}<br>{%- endif -%}
-    {%- if settings.email != blank -%}E-mail : <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a><br>{%- endif -%}
-    {%- if settings.telephone != blank -%}Téléphone : {{ settings.telephone | escape }}{%- endif -%}
+    E-mail : {% if settings.email != blank %}<a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}<mark>à compléter</mark>{% endif %}<br>
+    Téléphone : {{ settings.telephone | escape | default: '<mark>à compléter</mark>' }}
   </p>
-  {%- if settings.directeur != blank or settings.societe != blank -%}<p>Directeur de la publication : {{ settings.directeur | default: settings.societe | escape }}.</p>{%- endif -%}
+  <p>Directeur de la publication : {{ settings.directeur | default: settings.societe | escape | default: '<mark>à compléter</mark>' }}.</p>
   <h2>Hébergeur</h2>
   <p>{{ settings.hebergeur | escape }}</p>
-  {%- if settings.mediateur != blank -%}
-    <h2>Médiateur de la consommation</h2>
-    <p>{{ settings.mediateur | escape }}{% if settings.mediateur_url != blank %} : <a href="{{ settings.mediateur_url }}">{{ settings.mediateur_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}. Son aide est gratuite pour vous. Écrivez-nous d’abord, nous cherchons toujours une solution.</p>
-  {%- endif -%}
+  <h2>Médiateur de la consommation</h2>
+  <p>{{ settings.mediateur | escape | default: '<mark>Nom et adresse à compléter</mark>' }}{% if settings.mediateur_url != blank %} : <a href="{{ settings.mediateur_url }}">{{ settings.mediateur_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}. Son aide est gratuite pour vous. Écrivez-nous d’abord, nous cherchons toujours une solution.</p>
   <h2>Contenus</h2>
   <p>Textes, images, vidéos et logo sont protégés. Demandez-nous avant de les reprendre.{% if settings.images_ia %} Les images et les vidéos d’ambiance ont été créées avec l’aide d’une intelligence artificielle.{% endif %}</p>
-  {%- if request.design_mode and settings.siret == blank -%}<p class="alerte">À compléter dans « Paramètres du thème », puis « Informations légales ». Ce message n’est visible que dans l’éditeur.</p>{%- endif -%}
 </div>

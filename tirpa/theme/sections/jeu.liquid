@@ -13,12 +13,12 @@
         <p class="chapeau">{{ o[6] | escape }} {{ section.settings.texte }}</p>
         {% render 'jeu-gains' %}
         <button class="bouton" type="button" data-ouvre-jeu>{{ section.settings.bouton | escape }}</button>
-        <p class="note">Gratuit, jusqu’au {{ o[8] }}. Valable dès {{ o[4] }} € d’achat : le Pack Balade suffit.</p>
+        <p class="note">Gratuit, jusqu’au {{ o[8] }}. Valable dès {{ o[4] }} € d’achat : le Pack Balade suffit.</p>
       </div>
     </div>
   </section>
 {%- elsif request.design_mode -%}
-  <p class="page alerte">Mini-jeu : cette bande apparaît toute seule quand une ligne JEU du calendrier des offres est en cours. Ce message n’est visible que dans l’éditeur.</p>
+  <p class="page alerte">Mini-jeu : cette bande apparaît toute seule quand une ligne JEU du calendrier des offres est en cours. Ce message n’est visible que dans l’éditeur.</p>
 {%- endif -%}
 {% schema %}
 {

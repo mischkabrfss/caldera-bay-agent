@@ -6,7 +6,7 @@
   </form>
   {%- if search.performed -%}
     {%- paginate search.results by 12 -%}
-      <p class="chapeau">{% if search.results_count == 0 %}Aucun résultat pour « {{ search.terms | escape }} ». Essayez « harnais » ou « laisse ».{% elsif search.results_count == 1 %}Un résultat pour « {{ search.terms | escape }} ».{% else %}{{ search.results_count }} résultats pour « {{ search.terms | escape }} ».{% endif %}</p>
+      <p class="chapeau">{% if search.results_count == 0 %}Aucun résultat pour « {{ search.terms | escape }} ». Essayez « harnais » ou « laisse ».{% elsif search.results_count == 1 %}Un résultat pour « {{ search.terms | escape }} ».{% else %}{{ search.results_count }} résultats pour « {{ search.terms | escape }} ».{% endif %}</p>
       <ul class="cartes" role="list">
         {%- for resultat in search.results -%}
           {%- if resultat.object_type == 'product' -%}

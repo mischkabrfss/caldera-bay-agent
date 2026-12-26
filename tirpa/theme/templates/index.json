@@ -38,7 +38,7 @@
         "clip3": {
           "type": "clip",
           "settings": {
-            "titre": "Bonne année, Nala !",
+            "titre": "Bonne année, Nala !",
             "texte": "Minuit, un feu d’artifice, et son prénom.",
             "fichier": "video-8",
             "saison": true

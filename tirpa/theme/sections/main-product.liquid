@@ -183,7 +183,7 @@
         <p class="erreur" role="alert" data-erreur-panier hidden></p>
       {%- endform -%}
       {%- if perso and o[2] == 'JEU' -%}
-        <button class="achat__jeu" type="button" data-ouvre-jeu data-du="{{ o[0] }}" data-au="{{ o[1] }}"><b data-dit-gain>{{ o[11] | escape }}</b><span data-dit>Jusqu’à {{ o[11] | escape }} sur le Pack Balade : jouez 12 secondes.</span>{% render 'icone', nom: 'suivant' %}</button>
+        <button class="achat__jeu" type="button" data-ouvre-jeu data-du="{{ o[0] }}" data-au="{{ o[1] }}"><b data-dit-gain>{{ o[11] | escape }}</b><span data-dit>Jusqu’à {{ o[11] | escape }} sur le Pack Balade : jouez 12 secondes.</span>{% render 'icone', nom: 'suivant' %}</button>
       {%- endif -%}
       <ul class="promesses" role="list">
         <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
@@ -212,7 +212,7 @@
         {%- if settings.producteur != blank -%}
           <details class="pli"><summary>Fabricant et sécurité{% render 'icone', nom: 'plus' %}</summary><div class="pli__corps texte"><p>{{ settings.producteur | escape | newline_to_br }}</p></div></details>
         {%- elsif request.design_mode -%}
-          <p class="alerte">À remplir avant d’ouvrir : « Fabricant et responsable dans l’UE », dans les paramètres du thème. Ce message n’est visible que dans l’éditeur.</p>
+          <p class="alerte">À remplir avant d’ouvrir : « Fabricant et responsable dans l’UE », dans les paramètres du thème. Ce message n’est visible que dans l’éditeur.</p>
         {%- endif -%}
       </div>
     </div>

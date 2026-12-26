@@ -15,7 +15,7 @@
     {%- endcapture -%}
     {%- assign manque = manque | strip -%}
     {%- if manque != blank -%}
-      <p class="page alerte"><strong>Avant d’ouvrir :</strong> dans « Paramètres du thème » puis « Informations légales », il manque {{ manque | append: '.' | replace: ',.', '.' }} Ce message n’est visible que dans l’éditeur.</p>
+      <p class="page alerte"><strong>Avant d’ouvrir :</strong> dans « Paramètres du thème » puis « Informations légales », il manque {{ manque | append: '.' | replace: ',.', '.' }} Ce message n’est visible que dans l’éditeur.</p>
     {%- endif -%}
   {%- endif -%}
   <div class="page">
@@ -28,7 +28,7 @@
         <input type="hidden" name="contact[tags]" value="nouvelles">
         {%- if form.posted_successfully? -%}
           <p role="status"><strong>Bienvenue dans la meute.</strong> Votre code : <b class="nom">{{ settings.bienvenue_code | escape }}</b></p>
-          <a class="bouton" href="/discount/{{ settings.bienvenue_code | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ settings.bienvenue_code | escape }}" data-gain="−{{ settings.bienvenue_montant }} €" data-des="{{ settings.bienvenue_des }}">Le prendre</a>
+          <a class="bouton" href="/discount/{{ settings.bienvenue_code | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ settings.bienvenue_code | escape }}" data-gain="−{{ settings.bienvenue_montant }} €" data-des="{{ settings.bienvenue_des }}">Le prendre</a>
         {%- else -%}
           <div class="demande__champ"><label class="champ__libelle" for="courriel-pied">Votre e-mail</label><input class="champ" id="courriel-pied" type="email" name="contact[email]" autocomplete="email" required placeholder="vous@exemple.fr"></div>
           <button class="bouton" type="submit">M’inscrire</button>
@@ -91,8 +91,8 @@
   "name": "Pied de page",
   "settings": [
     { "type": "text", "id": "phrase", "label": "Phrase", "default": "Le harnais qui porte son prénom." },
-    { "type": "text", "id": "titre_courrier", "label": "Lettre : titre", "default": "5 € pour faire connaissance" },
-    { "type": "inline_richtext", "id": "texte_courrier", "label": "Lettre : texte", "default": "Inscrivez-vous, le code s’affiche tout de suite. Valable dès 50 € d’achat, une fois." },
+    { "type": "text", "id": "titre_courrier", "label": "Lettre : titre", "default": "5 € pour faire connaissance" },
+    { "type": "inline_richtext", "id": "texte_courrier", "label": "Lettre : texte", "default": "Inscrivez-vous, le code s’affiche tout de suite. Valable dès 50 € d’achat, une fois." },
     { "type": "link_list", "id": "menu", "label": "Liens en plus" }
   ]
 }

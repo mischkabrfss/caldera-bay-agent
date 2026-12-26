@@ -2,7 +2,7 @@
 <div class="texte">
   <p>Version de {{ settings.cgv_date | escape }}. Ces conditions s’appliquent à toutes les commandes passées sur ce site par des particuliers.</p>
   <h2>1. Qui vend</h2>
-  <p>{{ settings.societe | default: shop.name | escape }}{% if settings.forme != blank %}, {{ settings.forme | escape }}{% endif %}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.siret != blank %}, SIRET {{ settings.siret | escape }}{% endif %}{% if settings.email != blank %}, e-mail : <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %}{% if settings.telephone != blank %}, téléphone : {{ settings.telephone | escape }}{% endif %}.</p>
+  <p>{{ settings.societe | escape | default: '<mark>Nom ou société à compléter</mark>' }}{% if settings.forme != blank %}, {{ settings.forme | escape }}{% endif %}, {% if settings.adresse != blank %}{{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% else %}<mark>adresse à compléter</mark>{% endif %}, SIRET {{ settings.siret | escape | default: '<mark>à compléter</mark>' }}, e-mail : {% if settings.email != blank %}<a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}<mark>à compléter</mark>{% endif %}, téléphone : {{ settings.telephone | escape | default: '<mark>à compléter</mark>' }}.</p>
   <h2>2. Les produits</h2>
   <p>Des harnais pour chien, des laisses et des plaques à accrocher. Les caractéristiques essentielles figurent sur chaque fiche. Les couleurs peuvent varier légèrement d’un écran à l’autre. L’aperçu du prénom montre la disposition du texte ; le rendu final peut différer un peu. Les offres valent tant qu’elles sont affichées sur le site.</p>
   <h2>3. Le prénom</h2>
@@ -40,20 +40,20 @@
     <p>Le consommateur n'a pas droit à la résolution de la vente si le défaut de conformité est mineur.</p>
     <p>Toute période d'immobilisation du bien en vue de sa réparation ou de son remplacement suspend la garantie qui restait à courir jusqu'à la délivrance du bien remis en état.</p>
     <p>Les droits mentionnés ci-dessus résultent de l'application des articles L. 217-1 à L. 217-32 du code de la consommation.</p>
-    <p>Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d'un montant maximal de 300 000 euros, qui peut être porté jusqu'à 10 % du chiffre d'affaires moyen annuel (article L. 241-5 du code de la consommation).</p>
+    <p>Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d'un montant maximal de 300 000 euros, qui peut être porté jusqu'à 10 % du chiffre d'affaires moyen annuel (article L. 241-5 du code de la consommation).</p>
     <p>Le consommateur bénéficie également de la garantie légale des vices cachés en application des articles 1641 à 1649 du code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le bien est conservé ou à un remboursement intégral contre restitution du bien.</p>
   </div>
   <p>Pour les faire jouer, écrivez-nous{% if settings.email != blank %} à <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %} avec votre numéro de commande et une photo du problème.</p>
   <h2>11. Bien utiliser le harnais</h2>
   <p>Choisissez la taille au tour de poitrine et vérifiez les boucles, les coutures et les anneaux avant chaque sortie. Le harnais sert à la promenade. Il ne remplace pas un système d’attache en voiture et n’est pas fait pour la traction sportive. La poignée sert à retenir le chien, pas à le soulever. Retirez le harnais quand le chien est sans surveillance.</p>
   <h2>12. Une réclamation, un litige</h2>
-  <p>Écrivez-nous d’abord, nous cherchons une solution avec vous.{% if settings.mediateur != blank %} Sans accord, vous pouvez saisir gratuitement notre médiateur de la consommation : {{ settings.mediateur | escape }}{% if settings.mediateur_url != blank %}, <a href="{{ settings.mediateur_url }}">{{ settings.mediateur_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}.{% endif %} Vous pouvez aussi saisir le tribunal compétent. Le droit français s’applique, sans vous priver de la protection des lois impératives de votre pays de résidence.</p>
+  <p>Écrivez-nous d’abord, nous cherchons une solution avec vous. Sans accord, vous pouvez saisir gratuitement notre médiateur de la consommation : {{ settings.mediateur | escape | default: '<mark>nom et adresse à compléter</mark>' }}{% if settings.mediateur_url != blank %}, <a href="{{ settings.mediateur_url }}">{{ settings.mediateur_url | remove: 'https://' | remove: 'http://' }}</a>{% endif %}. Vous pouvez aussi saisir le tribunal compétent. Le droit français s’applique, sans vous priver de la protection des lois impératives de votre pays de résidence.</p>
   <h2>13. Vos données</h2>
   <p>Leur usage est expliqué sur la page <a href="{% render 'lien-page', page: 'confidentialite' %}">Confidentialité</a>.</p>
   <h2>Modèle de formulaire de rétractation</h2>
   <div class="encadre">
     <p>(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</p>
-    <p>À l’attention de {{ settings.societe | default: shop.name | escape }}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.email != blank %}, {{ settings.email | escape }}{% endif %} :</p>
+    <p>À l’attention de {{ settings.societe | escape | default: '<mark>Nom ou société à compléter</mark>' }}, {% if settings.adresse != blank %}{{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% else %}<mark>adresse à compléter</mark>{% endif %}, {{ settings.email | escape | default: '<mark>e-mail à compléter</mark>' }} :</p>
     <p>Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de services (*) ci-dessous :</p>
     <p>Commandé le (*)/reçu le (*) :<br>Nom du (des) consommateur(s) :<br>Adresse du (des) consommateur(s) :<br>Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :<br>Date :</p>
     <p>(*) Rayez la mention inutile.</p>

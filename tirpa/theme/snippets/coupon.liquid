@@ -28,6 +28,6 @@
         <a class="bouton" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien }}" data-prendre-code="{{ o[2] | escape }}" data-gain="{{ o[11] | escape }}" data-des="{{ o[4] }}">Prendre le code</a>
       {%- endif -%}
     </div>
-    <p class="petit">Dès {{ o[4] }} € d’achat, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes{% if o[2] == 'JEU' %} de chaque code{% endif %}{% endif %}. {% if o[2] == 'JEU' %}Le code{% else %}Il{% endif %} s’applique tout seul dans votre panier. Il ne s’ajoute pas à la remise des paliers : la plus forte des deux est gardée.</p>
+    <p class="petit">Dès {{ o[4] }} € d’achat, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes{% if o[2] == 'JEU' %} de chaque code{% endif %}{% endif %}. {% if o[2] == 'JEU' %}Le code{% else %}Il{% endif %} s’applique tout seul dans votre panier. Il ne s’ajoute pas à la remise des paliers : la plus forte des deux est gardée.</p>
   </div>
 {%- endif -%}

@@ -31,5 +31,5 @@
 {%- endif -%}
 {%- if chiens == 1 and harnais.url != blank -%}
   {%- assign deux = base | plus: harnais.price_max -%}
-  <a class="copain" href="{{ harnais.url }}?formule=pack"><t-chien pose="saute" race="filou" nom="COPAIN" data-chapeau></t-chien><span><b>Et son copain ?</b> {% if settings.paliers_actifs and deux >= p2 and base < p2 %}Avec un deuxième pack, vous gagnez {{ settings.gain_2 }} €.{% else %}Un deuxième harnais, un seul colis.{% endif %}</span></a>
+  <a class="copain" href="{{ harnais.url }}?formule=pack"><t-chien pose="saute" race="filou" nom="COPAIN" data-chapeau></t-chien><span><b>Et son copain ?</b> {% if settings.paliers_actifs and deux >= p2 and base < p2 %}Avec un deuxième pack, vous gagnez {{ settings.gain_2 }} €.{% else %}Un deuxième harnais, un seul colis.{% endif %}</span></a>
 {%- endif -%}

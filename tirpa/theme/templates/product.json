@@ -23,7 +23,7 @@
           "type": "volet",
           "settings": {
             "titre": "Livraison, échange et retour",
-            "texte": "<p>Livraison comprise en France, avec un numéro de suivi. 30 jours pour changer de taille : vous renvoyez le harnais, le bon part à nos frais et la plaque reste à vous. 14 jours pour changer d’avis, même avec un prénom. Le retour est à votre charge.</p>",
+            "texte": "<p>Livraison comprise en France, avec un numéro de suivi. 30 jours pour changer de taille : vous payez le retour, nous payons l’envoi de la bonne taille et vous gardez la plaque. 14 jours pour changer d’avis, même avec un prénom. Le retour est à votre charge.</p>",
             "cible": "tous"
           }
         },
@@ -77,7 +77,7 @@
         "clip3": {
           "type": "clip",
           "settings": {
-            "titre": "Bonne année, Nala !",
+            "titre": "Bonne année, Nala !",
             "texte": "Minuit, un feu d’artifice, et son prénom.",
             "fichier": "video-8",
             "saison": true

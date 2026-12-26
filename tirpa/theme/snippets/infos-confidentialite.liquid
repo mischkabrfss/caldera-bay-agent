@@ -1,7 +1,7 @@
 <div class="texte">
   <p>Nous collectons ce qu’il faut pour préparer votre commande, vous livrer et vous répondre. Nous ne vendons aucune donnée.</p>
   <h2>Qui est responsable</h2>
-  <p>{{ settings.societe | default: shop.name | escape }}{% if settings.adresse != blank %}, {{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% endif %}{% if settings.email != blank %}, <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% endif %}.</p>
+  <p>{{ settings.societe | escape | default: '<mark>Nom ou société à compléter</mark>' }}, {% if settings.adresse != blank %}{{ settings.adresse | escape | newline_to_br | replace: '<br />', ', ' | strip_newlines }}{% else %}<mark>adresse à compléter</mark>{% endif %}, {% if settings.email != blank %}<a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}<mark>e-mail à compléter</mark>{% endif %}.</p>
   <h2>Ce que nous utilisons, et pourquoi</h2>
   <div class="tableau tableau--clair" tabindex="0" role="region" aria-label="Données utilisées">
     <table>
@@ -21,5 +21,5 @@
   <p>Vous pouvez demander à voir vos données, les corriger, les effacer, les récupérer, limiter leur usage ou vous y opposer. {% if settings.email != blank %}Écrivez à <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}Passez par la page <a href="{% render 'lien-page', page: 'contact' %}">Nous écrire</a>{% endif %} : nous répondons en un mois au plus. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
   <h2>Les cookies</h2>
   <p>Vos choix (prénom du chien, couleur, taille, code, score du jeu) restent 30 jours dans votre navigateur, pour vous les rendre à votre retour. Nous ne les recevons que si vous les mettez au panier. Le numéro de la deuxième plaque s’efface quand vous fermez l’onglet.</p>
-  <p>Les cookies du panier et du paiement sont indispensables. Les autres attendent votre accord, que vous pouvez retirer avec « Gérer les cookies », en bas de page.</p>
+  <p>Les cookies du panier et du paiement sont indispensables. Les autres attendent votre accord, que vous pouvez retirer avec « Gérer les cookies », en bas de page.</p>
 </div>

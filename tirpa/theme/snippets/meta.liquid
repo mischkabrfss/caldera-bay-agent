@@ -19,7 +19,7 @@
       assign resume = 'Une question sur la taille, le prénom ou une commande ? Écrivez à Tirpa.'
     else
       capture resume
-        echo product.description | default: page_title | replace: '</', ' </' | strip_html | strip | truncate: 155
+        echo product.description | default: page_title | split: '</p>' | first | strip_html | strip | truncatewords: 26, '…'
         if product == blank
           echo ' | '
           echo shop.name

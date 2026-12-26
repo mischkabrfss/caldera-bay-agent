@@ -3,6 +3,6 @@
   {%- assign lignes = settings.jeu_gains | newline_to_br | split: '<br />' -%}
   {%- for ligne in lignes -%}
     {%- assign g = ligne | strip | split: '|' -%}
-    {%- if g.size == 3 -%}{%- assign n = g[0] | strip -%}<li data-gain-de="{{ n | escape }}"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M14 4a9 9 0 0 1 9 9v2h14v-2a9 9 0 1 1 14 7.5a9 9 0 1 1-14 10.5v-2H23v2a9 9 0 1 1-14-10.5A9 9 0 0 1 14 4Z"/></svg><span>{{ n | escape }}<span class="cache"> friandises :</span></span><strong>−{{ g[1] | strip | escape }} %</strong></li>{%- endif -%}
+    {%- if g.size == 3 -%}{%- assign n = g[0] | strip -%}<li data-gain-de="{{ n | escape }}"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M14 4a9 9 0 0 1 9 9v2h14v-2a9 9 0 1 1 14 7.5a9 9 0 1 1-14 10.5v-2H23v2a9 9 0 1 1-14-10.5A9 9 0 0 1 14 4Z"/></svg><span>{{ n | escape }}<span class="cache"> friandises :</span></span><strong>−{{ g[1] | strip | escape }} %</strong></li>{%- endif -%}
   {%- endfor -%}
 </ul>

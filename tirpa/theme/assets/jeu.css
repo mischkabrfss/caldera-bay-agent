@@ -41,12 +41,12 @@ html[data-jeu] :is(.paysage,.rang,.confettis,.feux,.douze) *{animation-play-stat
 .jeu__carte>*{position:relative;z-index:1}
 .jeu__carte .bouton{width:100%;background:var(--encre);color:var(--creme)}
 .jeu__carte .bouton::before{border-color:rgb(255 241 214/.5)}
-.jeu__carte .pastilles{justify-content:space-between;gap:6px}
-.jeu__carte .pastille{width:44px;height:44px}
+.jeu__carte .pastilles{--cote:44px;justify-content:space-between;gap:5px}
 .jeu__carte .champ__compte{color:var(--doux)}
 .jeu__carte,.jeu__carte .champ{--foyer:var(--encre)}
 [data-ecran=fin]{align-content:safe start;padding-top:max(58px,9svh);gap:12px}
 [data-ecran=fin] .coupon__gain{color:var(--monde)}
 [data-ecran=fin] .bouton{width:min(100%,360px)}
 [data-ecran=fin] .bouton--clair{background:var(--nuit)}
+@media(max-height:620px){.jeu__ecran{gap:7px;padding-top:44px}.jeu__ecran .titre{font-size:1.7rem}.jeu__entree t-chien{flex-basis:84px}.jeu .gains li{padding:6px 4px 5px}.jeu__carte{gap:7px;padding:14px 16px 12px}}
 @media(max-height:640px) and (min-width:700px){.jeu__ecran{gap:8px;padding-top:12px}.jeu__chien{width:30%}}

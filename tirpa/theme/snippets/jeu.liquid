@@ -30,14 +30,14 @@
     <p>Suivez les friandises du doigt, à la souris ou avec les flèches. Au douzième coup, c’est fini.</p>
     {% render 'jeu-gains' %}
     <div class="jeu__carte feutre">
-      <div>{% render 'champ-prenom', id: 'prenom-jeu', libelle: 'Comment s’appelle votre chien ?' %}</div>
+      <div>{% render 'champ-prenom', id: 'prenom-jeu', libelle: 'Comment s’appelle votre chien ?' %}</div>
       <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur-jeu' %}</fieldset>
       <button class="bouton" type="button" data-jeu-joue autofocus><span data-jeu-dit>Jouer</span></button>
       <p class="hero__note" data-jeu-note></p>
     </div>
-    <button class="lien" type="button" data-jeu-prend="0">Prendre 5 % sans jouer</button>
-    <p class="petit">Gratuit, sans obligation d’achat. Code valable dès {{ o[4] }} € d’achat, jusqu’au {{ o[8] }}.</p>
-    <details class="jeu__regles"><summary>Les règles</summary><p class="petit">{{ settings.jeu_essais }} essais par jour, le meilleur score est gardé. Un code par commande, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes de chaque code{% endif %}. Il ne s’ajoute pas à la remise des paliers du panier : la plus forte des deux est gardée. La plaque offerte dès {{ settings.palier_1 }} € reste offerte.</p></details>
+    <button class="lien" type="button" data-jeu-prend="0">Prendre 5 % sans jouer</button>
+    <p class="petit">Gratuit, sans obligation d’achat. Code valable dès {{ o[4] }} € d’achat, jusqu’au {{ o[8] }}.</p>
+    <details class="jeu__regles"><summary>Les règles</summary><p class="petit">{{ settings.jeu_essais }} essais par jour, le meilleur score est gardé. Un code par commande, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes de chaque code{% endif %}. Il ne s’ajoute pas à la remise des paliers du panier : la plus forte des deux est gardée. La plaque offerte dès {{ settings.palier_1 }} € reste offerte.</p></details>
   </div>
   <div class="jeu__ecran" data-ecran="fin" hidden>
     <h2 class="titre" tabindex="-1" data-jeu-bilan></h2>
