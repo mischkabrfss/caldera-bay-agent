@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tirpa, la boutique à essayer</title>
+<meta name="claude:search" content="Aperçu navigable de la boutique Tirpa, harnais pour chien au prénom. On y visite toutes les pages, on choisit couleur, taille et prénom, on remplit le panier, on essaie les codes et on joue aux 12 coups de Tirpa. Une barre sombre en haut mène à chaque page et remet tout à zéro. Rien n’est vendu ni envoyé.">
+<style>
+@font-face{font-family:Anybody;src:url(a/anybody.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(a/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--encre:#14171A;--creme:#F6FCC9;--citron:#D9F24A;--orange:#FF6A1A}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--encre);color:var(--creme);font:16px/1.4 'Instrument Sans',system-ui,sans-serif;overflow:hidden}
+#cadre{position:fixed;inset:0;display:flex;flex-direction:column}
+.barre{position:relative;flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 6px;font-size:15px}
+.barre button,.barre select{height:44px;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.barre button{padding:0 10px}
+#retour{width:44px;padding:0}#retour svg{display:block;margin:auto}#retour:disabled{opacity:.35;cursor:default}
+.barre select{appearance:none;-webkit-appearance:none;flex:0 1 auto;min-width:0;max-width:52vw;padding:0 30px 0 8px;border-radius:0;font-size:16px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23F6FCC9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center}
+.barre option{background:var(--encre);color:var(--creme)}
+.barre p{flex:1;margin:0;text-align:center;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zero{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+.barre::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--citron);transform:scaleX(0);transform-origin:0 0}
+.charge .barre::after{transform:scaleX(.9);transition:transform 1.4s cubic-bezier(.1,.7,.3,1) .12s}
+#scene{position:relative;flex:1;min-height:0;background:var(--orange)}
+#scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--orange)}
+#scene iframe:not(:last-child){pointer-events:none}
+#attente{position:absolute;inset:44px 0 0;display:none;place-content:center;padding:24px;background:var(--orange);color:var(--encre);text-align:center}
+.ouvre #attente{display:grid}
+#attente p{margin:0;font:800 clamp(34px,9vw,64px)/1 Anybody,system-ui,sans-serif;font-stretch:78%;text-wrap:balance}
+:focus-visible{outline:3px solid var(--citron);outline-offset:-3px}
+dialog{width:min(460px,calc(100vw - 32px));max-height:calc(100% - 32px);padding:24px;border:0;border-radius:20px;background:var(--citron);color:var(--encre);overflow:auto}
+dialog::backdrop{background:rgb(20 23 26/.72)}
+dialog h2{margin:0 0 10px;font:800 30px/1.02 Anybody,system-ui,sans-serif;font-stretch:78%;text-wrap:balance}
+dialog h3{margin:18px 0 4px;font-size:16px}
+dialog p{margin:0}
+#commande{margin:0;padding:0;list-style:none}
+#commande li{display:grid;gap:2px;padding:10px 0;border-top:2px dashed rgb(20 23 26/.35)}
+#total{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;padding:10px 0 0;border-top:2px solid}
+#total dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}#total :nth-last-child(-n+2){font-weight:700;font-size:20px}
+dialog button{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:999px;background:var(--encre);color:var(--creme);font:inherit;font-weight:700;cursor:pointer}
+dialog :focus-visible{outline-color:var(--encre);outline-offset:3px}
+@media(max-width:560px){.barre p{display:none}}
+@media(prefers-reduced-motion:reduce){.barre::after{transition:none!important}}
+</style>
+</head>
+<body class="ouvre">
+<div id="cadre">
+  <header class="barre">
+    <button type="button" id="retour" aria-label="Page précédente" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+    <select id="pages" aria-label="Aller à une page"></select>
+    <p>Aperçu privé. Rien n’est vendu, rien n’est envoyé.</p>
+    <button type="button" id="zero">Remettre à zéro</button>
+  </header>
+  <main id="scene"></main>
+  <div id="attente"><p>La boutique s’ouvre…</p></div>
+</div>
+<dialog id="caisse" aria-labelledby="caisse-titre">
+  <h2 id="caisse-titre">Ici, Shopify prend le relais</h2>
+  <p>L’adresse et le paiement se font sur sa page sécurisée. Dans l’aperçu, rien n’est vendu.</p>
+  <h3>La commande que tu recevrais</h3>
+  <ul id="commande"></ul>
+  <dl id="total"></dl>
+  <form method="dialog"><button>Revenir à la boutique</button></form>
+</dialog>
+<script src="liquid.js"></script>
+<script src="apercu.js"></script>
+</body>
+</html>

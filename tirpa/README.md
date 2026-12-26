@@ -8,6 +8,7 @@
 | `videos/` | les 8 films verticaux, sans voix, pour TikTok, Reels et Shorts |
 | `images-produits/` | les images d'aperçu utilisées par le fichier produits |
 | `theme/` | les sources du thème (repères de design dans `DESIGN.md`) |
+| `apercu/` | fabrique la boutique à essayer dans le navigateur, sans Shopify : `node tirpa/apercu/fabrique.mjs <dossier>` |
 | `RAPPORT.md` | les essais faits, ce qui est simulé, ce qui reste à régler |
 
 Le dépôt doit rester public jusqu'à la fin de l'installation : Shopify y prend le thème et les images.
