@@ -40,8 +40,8 @@
   const minuscule = (s) => String(s ?? '').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''), vide = () => '';
   const filtres = {
     divided_by: (a, b) => (Number.isInteger(+a) && Number.isInteger(+b) ? Math.floor(a / b) : a / b),
-    asset_url: (n) => `${DOSSIER}a/${n.replace(/^(meute\d-[a-z]+)-s\./, '$1.')}`, handleize: minuscule, handle: minuscule, money: (c) => (c / 100).toFixed(2).replace('.', ',') + '€', t: () => 'Aller au contenu',
-    image_url: (i) => i?.src || i, image_tag: (u) => `<img src="${u}" alt="">`, preload_tag: vide, stylesheet_tag: () => `<style>${F['tirpa.css']}</style>`,
+    asset_url: (n) => `${DOSSIER}a/${n}`, handleize: minuscule, handle: minuscule, money: (c) => (c / 100).toFixed(2).replace('.', ',') + '€', t: () => 'Aller au contenu',
+    image_url: (i) => i?.src || i, image_tag: (u) => `<img src="${u}" alt="">`, preload_tag: vide, stylesheet_tag: (u) => (u.endsWith('/tirpa.css') ? `<style>${F['tirpa.css']}</style>` : `<link rel="stylesheet" href="${u}">`),
     structured_data: (o) => JSON.stringify({ '@context': 'http://schema.org', '@type': 'Product', name: o.title }),
     payment_type_svg_tag: (n) => `<svg viewBox="0 0 38 24" role="img" aria-label="${n}"><rect width="38" height="24" rx="3" fill="#fff"/><text x="19" y="15" font-size="7" text-anchor="middle" fill="#111">${n.slice(0, 6)}</text></svg>`,
     placeholder_svg_tag: vide, media_tag: vide, video_tag: vide, external_video_tag: vide,

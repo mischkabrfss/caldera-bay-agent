@@ -12,10 +12,6 @@
       "type": "jeu",
       "settings": {}
     },
-    "meute": {
-      "type": "meute",
-      "settings": {}
-    },
     "videos": {
       "type": "videos",
       "blocks": {
@@ -30,9 +26,9 @@
         "clip2": {
           "type": "clip",
           "settings": {
-            "titre": "Six prénoms, six couleurs",
-            "texte": "Le sien est le septième.",
-            "fichier": "video-2"
+            "titre": "Quelle taille ?",
+            "texte": "Un mètre ruban, trente secondes.",
+            "fichier": "video-5"
           }
         },
         "clip3": {
@@ -47,41 +43,41 @@
         "clip4": {
           "type": "clip",
           "settings": {
-            "titre": "Perdu, retrouvé",
-            "texte": "Un numéro sur la plaque, un coup de fil.",
-            "fichier": "video-3"
+            "titre": "C’est long à mettre ?",
+            "texte": "La tête, la boucle, dehors.",
+            "fichier": "video-7"
           }
         },
         "clip5": {
           "type": "clip",
           "settings": {
-            "titre": "Quelle taille ?",
-            "texte": "Un mètre ruban, trente secondes.",
-            "fichier": "video-5"
+            "titre": "On le voit la nuit ?",
+            "texte": "Le liseré renvoie la lumière des phares.",
+            "fichier": "video-4"
           }
         },
         "clip6": {
           "type": "clip",
           "settings": {
-            "titre": "Ding dong !",
-            "texte": "Ce qu’il y a dans le Pack Balade.",
-            "fichier": "video-6"
+            "titre": "Et s’il se perd ?",
+            "texte": "Un numéro sur la plaque, un coup de fil.",
+            "fichier": "video-3"
           }
         },
         "clip7": {
           "type": "clip",
           "settings": {
-            "titre": "La nuit, il brille",
-            "texte": "Le liseré renvoie la lumière des phares.",
-            "fichier": "video-4"
+            "titre": "Que reçoit-on ?",
+            "texte": "Voici le Pack Balade, du carton à la promenade.",
+            "fichier": "video-6"
           }
         },
         "clip8": {
           "type": "clip",
           "settings": {
-            "titre": "Trois gestes",
-            "texte": "La tête, la boucle, dehors.",
-            "fichier": "video-7"
+            "titre": "Quelles couleurs ?",
+            "texte": "Six, et son prénom sur chacune.",
+            "fichier": "video-2"
           }
         }
       },
@@ -101,95 +97,9 @@
       "type": "offre",
       "settings": {}
     },
-    "attache": {
-      "type": "attache",
-      "settings": {}
-    },
-    "mesure": {
-      "type": "mesure",
-      "settings": {}
-    },
-    "honnete": {
-      "type": "honnete",
-      "blocks": {
-        "oui1": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il réduit la traction quand la laisse est accrochée au poitrail."
-          }
-        },
-        "oui2": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il laisse le cou libre."
-          }
-        },
-        "oui3": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il se voit le soir grâce à son liseré réfléchissant."
-          }
-        },
-        "oui4": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il porte son prénom et, avec le Pack Balade, votre numéro."
-          }
-        },
-        "non1": {
-          "type": "non",
-          "settings": {
-            "texte": "Il n’éduque pas votre chien à votre place."
-          }
-        },
-        "non2": {
-          "type": "non",
-          "settings": {
-            "texte": "Il n’est pas prévu pour la voiture, le canicross ou le traîneau."
-          }
-        },
-        "non3": {
-          "type": "non",
-          "settings": {
-            "texte": "Sa poignée sert à retenir, pas à soulever."
-          }
-        },
-        "non4": {
-          "type": "non",
-          "settings": {
-            "texte": "Il se retire quand le chien est seul."
-          }
-        }
-      },
-      "block_order": [
-        "oui1",
-        "oui2",
-        "oui3",
-        "oui4",
-        "non1",
-        "non2",
-        "non3",
-        "non4"
-      ],
-      "settings": {}
-    },
     "faq": {
       "type": "faq",
       "blocks": {
-        "question1": {
-          "type": "question",
-          "settings": {
-            "question": "Il va vraiment arrêter de tirer ?",
-            "reponse": "<p>Il tirera moins dès que la laisse est accrochée au poitrail, parce que tirer le fait pivoter au lieu d’avancer. Pour qu’il apprenne à marcher à côté de vous, ajoutez quelques minutes d’exercice par jour et des récompenses.</p>"
-          }
-        },
-        "question2": {
-          "type": "question",
-          "settings": {
-            "question": "Comment choisir la taille ?",
-            "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>"
-          }
-        },
         "question3": {
           "type": "question",
           "settings": {
@@ -224,29 +134,15 @@
             "question": "Que peut-on écrire sur la plaque ?",
             "reponse": "<p>Douze caractères : lettres, accents, chiffres, espace, tiret et apostrophe. Avec le Pack Balade, la deuxième plaque porte votre numéro de téléphone.</p>"
           }
-        },
-        "question8": {
-          "type": "question",
-          "settings": {
-            "question": "Comment le laver ?",
-            "reponse": "<p>Retirez les plaques, lavez le harnais à la main à l’eau tiède avec un savon doux, puis laissez-le sécher à l’air libre.</p>"
-          }
         }
       },
       "block_order": [
-        "question1",
-        "question2",
         "question3",
         "question4",
         "question5",
         "question6",
-        "question7",
-        "question8"
+        "question7"
       ],
-      "settings": {}
-    },
-    "final": {
-      "type": "final",
       "settings": {}
     }
   },
@@ -254,13 +150,8 @@
     "hero",
     "rang",
     "jeu",
-    "meute",
     "videos",
-    "offre",
-    "attache",
-    "mesure",
-    "honnete",
     "faq",
-    "final"
+    "offre"
   ]
 }

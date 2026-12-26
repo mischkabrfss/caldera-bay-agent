@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tirpa, la boutique à essayer</title>
-<meta name="claude:search" content="Aperçu navigable de la boutique Tirpa, harnais pour chien au prénom. On y visite toutes les pages, on choisit couleur, taille et prénom, on remplit le panier, on essaie les codes et on joue aux 12 coups de Tirpa. Une barre sombre en haut mène à chaque page et remet tout à zéro. Rien n’est vendu ni envoyé.">
+<meta name="claude:search" content="Aperçu navigable de la boutique Tirpa, harnais pour chien au prénom. On y suit le chemin prénom, taille, mini-jeu, panier, on visite toutes les pages, on essaie les codes et on joue aux 12 coups de Tirpa. Une barre sombre en haut mène à chaque page et remet tout à zéro. Rien n’est vendu ni envoyé.">
 <style>
 @font-face{font-family:Anybody;src:url(a/anybody.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(a/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -15,11 +15,11 @@ html,body{height:100%;margin:0;background:var(--encre);color:var(--creme);font:1
 .barre{position:relative;flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 6px;font-size:15px}
 .barre button,.barre select{height:44px;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .barre button{padding:0 10px}
-#retour{width:44px;padding:0}#retour svg{display:block;margin:auto}#retour:disabled{opacity:.35;cursor:default}
+#retour{flex:none;width:44px;padding:0}#retour svg{display:block;margin:auto}#retour:disabled{opacity:.35;cursor:default}
 .barre select{appearance:none;-webkit-appearance:none;flex:0 1 auto;min-width:0;max-width:52vw;padding:0 30px 0 8px;border-radius:0;font-size:16px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23F6FCC9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center}
 .barre option{background:var(--encre);color:var(--creme)}
 .barre p{flex:1;margin:0;text-align:center;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#zero{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+#zero{flex:none;margin-left:auto;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
 .barre::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--citron);transform:scaleX(0);transform-origin:0 0}
 .charge .barre::after{transform:scaleX(.9);transition:transform 1.4s cubic-bezier(.1,.7,.3,1) .12s}
 #scene{position:relative;flex:1;min-height:0;background:var(--orange)}

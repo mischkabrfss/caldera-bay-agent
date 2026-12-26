@@ -24,27 +24,9 @@
             continue
           endif
           assign nom = block.settings.fichier | strip
-          assign affiche = nom | append: '.webp' | asset_url
-          if block.settings.affiche != blank
-            assign affiche = block.settings.affiche | image_url: width: 720
-          elsif block.settings.video != blank
-            assign affiche = block.settings.video.preview_image | image_url: width: 720
-          endif
         -%}
         <li class="clip" {% if block.settings.saison %}data-du="{{ o[0] }}" data-au="{{ o[1] }}"{% endif %} {{ block.shopify_attributes }}>
-          <div class="clip__cadre">
-            <img class="clip__affiche" src="{{ affiche }}" width="720" height="1280" alt="" loading="lazy">
-            <video muted loop playsinline preload="none" width="720" height="1280" aria-label="{{ block.settings.titre | escape }}">
-              {%- if block.settings.video != blank -%}
-                {%- for source in block.settings.video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}{%- endfor -%}
-              {%- elsif nom != blank -%}
-                <source src="{{ nom | append: '.mp4' | asset_url }}" type="video/mp4">
-              {%- endif -%}
-            </video>
-            <button class="clip__lecture" type="button" aria-label="Lire ou arrêter : {{ block.settings.titre | escape }}">{% render 'icone', nom: 'lecture' %}{% render 'icone', nom: 'pause' %}</button>
-            <button class="clip__son" type="button" aria-pressed="false">{% render 'icone', nom: 'muet' %}{% render 'icone', nom: 'son' %}<span>Son</span></button>
-            <span class="clip__fil" aria-hidden="true"><i></i></span>
-          </div>
+          {% render 'film', nom: nom, titre: block.settings.titre, affiche: block.settings.affiche, video: block.settings.video %}
           <h3 class="clip__titre">{{ block.settings.titre | escape }}</h3>
           {%- if block.settings.texte != blank -%}<p class="clip__texte">{{ block.settings.texte }}</p>{%- endif -%}
         </li>
@@ -60,7 +42,7 @@
 {
   "name": "Carrousel de vidéos",
   "settings": [
-    { "type": "text", "id": "titre", "label": "Titre", "default": "Le petit cinéma de Tirpa" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Une question, un film" },
     { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Pas une parole, que des aboiements. Montez le son." }
   ],
   "blocks": [

@@ -6,4 +6,6 @@ mutation ThemeEtPages {
   livraisonretours: pageCreate(page: {title: "Livraison et retours", handle: "livraison-retours", isPublished: true}) { page { id handle } userErrors { field message code } }
   retractation: pageCreate(page: {title: "Renoncer au contrat", handle: "retractation", isPublished: true}) { page { id handle } userErrors { field message code } }
   guidedestailles: pageCreate(page: {title: "Guide des tailles", handle: "guide-des-tailles", isPublished: true}) { page { id handle } userErrors { field message code } }
+  minijeu: pageCreate(page: {title: "Les 12 coups de Tirpa", handle: "mini-jeu", templateSuffix: "mini-jeu", isPublished: true}) { page { id handle } userErrors { field message code } }
+  commentcamarche: pageCreate(page: {title: "Comment ça marche", handle: "comment-ca-marche", templateSuffix: "comment-ca-marche", isPublished: true}) { page { id handle } userErrors { field message code } }
 }

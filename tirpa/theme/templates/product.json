@@ -27,176 +27,20 @@
             "cible": "tous"
           }
         },
-        "volet4": {
+        "volet5": {
           "type": "volet",
           "settings": {
-            "titre": "Bien l’utiliser",
-            "texte": "<p>Vérifiez les boucles, les coutures et les anneaux avant chaque sortie. Le harnais sert à la promenade : il ne remplace pas une attache en voiture et n’est pas fait pour la traction sportive. La poignée retient, elle ne soulève pas. Retirez-le quand votre chien est seul.</p>",
+            "titre": "Ce qu’il fait, ce qu’il ne fait pas",
+            "texte": "<p><strong>Il fait</strong></p><ul><li>Il réduit la traction quand la laisse est accrochée au poitrail.</li><li>Il laisse le cou libre.</li><li>Il se voit le soir grâce à son liseré réfléchissant.</li></ul><p><strong>Il ne fait pas</strong></p><ul><li>Il n’éduque pas votre chien à votre place.</li><li>Il n’est pas prévu pour la voiture, le canicross ou le traîneau.</li><li>Sa poignée sert à retenir, pas à soulever.</li></ul><p><strong>Avant chaque sortie</strong></p><p>Vérifiez les boucles, les coutures et les anneaux. Retirez-le quand votre chien est seul.</p>",
             "cible": "harnais"
           }
         }
       },
       "block_order": [
         "volet1",
+        "volet5",
         "volet2",
-        "volet3",
-        "volet4"
-      ],
-      "settings": {}
-    },
-    "meute": {
-      "type": "meute",
-      "settings": {
-        "titre": "La meute vous attend",
-        "texte": "Touchez une couleur pour la voir portée."
-      }
-    },
-    "attache": {
-      "type": "attache",
-      "settings": {}
-    },
-    "videos": {
-      "type": "videos",
-      "blocks": {
-        "clip1": {
-          "type": "clip",
-          "settings": {
-            "titre": "Il tire ?",
-            "texte": "Un anneau devant, et il revient vers vous.",
-            "fichier": "video-1"
-          }
-        },
-        "clip2": {
-          "type": "clip",
-          "settings": {
-            "titre": "Six prénoms, six couleurs",
-            "texte": "Le sien est le septième.",
-            "fichier": "video-2"
-          }
-        },
-        "clip3": {
-          "type": "clip",
-          "settings": {
-            "titre": "Bonne année, Nala !",
-            "texte": "Minuit, un feu d’artifice, et son prénom.",
-            "fichier": "video-8",
-            "saison": true
-          }
-        },
-        "clip4": {
-          "type": "clip",
-          "settings": {
-            "titre": "Perdu, retrouvé",
-            "texte": "Un numéro sur la plaque, un coup de fil.",
-            "fichier": "video-3"
-          }
-        },
-        "clip5": {
-          "type": "clip",
-          "settings": {
-            "titre": "Quelle taille ?",
-            "texte": "Un mètre ruban, trente secondes.",
-            "fichier": "video-5"
-          }
-        },
-        "clip6": {
-          "type": "clip",
-          "settings": {
-            "titre": "Ding dong !",
-            "texte": "Ce qu’il y a dans le Pack Balade.",
-            "fichier": "video-6"
-          }
-        },
-        "clip7": {
-          "type": "clip",
-          "settings": {
-            "titre": "La nuit, il brille",
-            "texte": "Le liseré renvoie la lumière des phares.",
-            "fichier": "video-4"
-          }
-        },
-        "clip8": {
-          "type": "clip",
-          "settings": {
-            "titre": "Trois gestes",
-            "texte": "La tête, la boucle, dehors.",
-            "fichier": "video-7"
-          }
-        }
-      },
-      "block_order": [
-        "clip1",
-        "clip2",
-        "clip3",
-        "clip4",
-        "clip5",
-        "clip6",
-        "clip7",
-        "clip8"
-      ],
-      "settings": {}
-    },
-    "honnete": {
-      "type": "honnete",
-      "blocks": {
-        "oui1": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il réduit la traction quand la laisse est accrochée au poitrail."
-          }
-        },
-        "oui2": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il laisse le cou libre."
-          }
-        },
-        "oui3": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il se voit le soir grâce à son liseré réfléchissant."
-          }
-        },
-        "oui4": {
-          "type": "oui",
-          "settings": {
-            "texte": "Il porte son prénom et, avec le Pack Balade, votre numéro."
-          }
-        },
-        "non1": {
-          "type": "non",
-          "settings": {
-            "texte": "Il n’éduque pas votre chien à votre place."
-          }
-        },
-        "non2": {
-          "type": "non",
-          "settings": {
-            "texte": "Il n’est pas prévu pour la voiture, le canicross ou le traîneau."
-          }
-        },
-        "non3": {
-          "type": "non",
-          "settings": {
-            "texte": "Sa poignée sert à retenir, pas à soulever."
-          }
-        },
-        "non4": {
-          "type": "non",
-          "settings": {
-            "texte": "Il se retire quand le chien est seul."
-          }
-        }
-      },
-      "block_order": [
-        "oui1",
-        "oui2",
-        "oui3",
-        "oui4",
-        "non1",
-        "non2",
-        "non3",
-        "non4"
+        "volet3"
       ],
       "settings": {}
     },
@@ -207,62 +51,71 @@
           "type": "question",
           "settings": {
             "question": "Il va vraiment arrêter de tirer ?",
-            "reponse": "<p>Il tirera moins dès que la laisse est accrochée au poitrail, parce que tirer le fait pivoter au lieu d’avancer. Pour qu’il apprenne à marcher à côté de vous, ajoutez quelques minutes d’exercice par jour et des récompenses.</p>"
+            "reponse": "<p>Il tirera moins dès que la laisse est accrochée au poitrail, parce que tirer le fait pivoter au lieu d’avancer. Pour qu’il apprenne à marcher à côté de vous, ajoutez quelques minutes d’exercice par jour et des récompenses.</p>",
+            "film": "video-1"
           }
         },
         "question2": {
           "type": "question",
           "settings": {
             "question": "Comment choisir la taille ?",
-            "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>"
+            "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>",
+            "film": "video-5"
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "question": "C’est long à mettre ?",
+            "reponse": "<p>Non : la tête, la boucle, et dehors. La première fois, réglez les sangles pour que deux doigts passent entre le harnais et le poil.</p>",
+            "film": "video-7"
           }
         },
         "question4": {
           "type": "question",
           "settings": {
-            "question": "D’où vient-il ?",
-            "reponse": "<p>De Chine, où notre atelier partenaire fabrique les harnais et personnalise les plaques à la commande. Nous préférons vous le dire : c’est ce qui explique le prix, et le délai.</p>"
+            "question": "On le voit la nuit ?",
+            "reponse": "<p>Oui, son liseré renvoie la lumière des phares et des lampes. Il ne brille pas tout seul : sans lumière, il reste discret.</p>",
+            "film": "video-4"
           }
         },
         "question5": {
           "type": "question",
           "settings": {
-            "question": "Et si la taille ne va pas ?",
-            "reponse": "<p>Vous avez 30 jours pour l’échanger. Renvoyez le harnais sans l’avoir porté en promenade, nous vous envoyons la bonne taille à nos frais. Gardez la plaque, elle va sur toutes les tailles.</p>"
+            "question": "Et s’il se perd ?",
+            "reponse": "<p>Avec le Pack Balade, votre numéro est écrit sur la deuxième plaque : celui qui le trouve vous appelle. La plaque ne remplace pas la puce ou le tatouage, obligatoires en France.</p>",
+            "film": "video-3"
           }
         },
         "question6": {
           "type": "question",
           "settings": {
-            "question": "Je peux le rendre même avec un prénom ?",
-            "reponse": "<p>Oui, pendant 14 jours après la réception. La loi permet de refuser les articles personnalisés, nous les reprenons quand même. Vous payez le retour, nous remboursons toute la commande.</p>"
+            "question": "Quand vais-je le recevoir ?",
+            "reponse": "<p>La fiche du harnais affiche deux dates, calculées le jour où vous commandez. Vous recevez ensuite un numéro de suivi par e-mail.</p>"
           }
         },
-        "question8": {
+        "question7": {
           "type": "question",
           "settings": {
-            "question": "Comment le laver ?",
-            "reponse": "<p>Retirez les plaques, lavez le harnais à la main à l’eau tiède avec un savon doux, puis laissez-le sécher à l’air libre.</p>"
+            "question": "D’où vient-il ?",
+            "reponse": "<p>De Chine, où notre atelier partenaire fabrique les harnais et personnalise les plaques à la commande. Nous préférons vous le dire : c’est ce qui explique le prix, et le délai.</p>"
           }
         }
       },
       "block_order": [
         "question1",
         "question2",
+        "question3",
         "question4",
         "question5",
         "question6",
-        "question8"
+        "question7"
       ],
       "settings": {}
     }
   },
   "order": [
     "produit",
-    "meute",
-    "attache",
-    "videos",
-    "honnete",
     "faq"
   ]
 }

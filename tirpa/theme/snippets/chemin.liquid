@@ -1,0 +1,19 @@
+{%- comment -%} Le chemin de l'achat, sur une ligne : prénom, taille, mini-jeu (pendant l'événement), panier. Le chien marche jusqu'à l'étape où l'on est. @param ici : prenom, taille, jeu ou panier ; @param offre {%- endcomment -%}
+{%- liquid
+  assign o = offre | strip | split: '|'
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign fiche = harnais.url | default: routes.all_products_collection_url
+  capture jeu
+    render 'lien-page', page: 'mini-jeu'
+  endcapture
+  assign etapes = 'prenom;Prénom;' | append: routes.root_url | append: '|taille;Taille;' | append: fiche | append: '|jeu;Mini-jeu;' | append: jeu | append: '|panier;Panier;' | append: routes.cart_url | split: '|'
+-%}
+<nav class="chemin" aria-label="Les étapes">
+  <ol class="chemin__pas" role="list">
+    {%- for etape in etapes -%}
+      {%- assign e = etape | split: ';' -%}
+      {%- if e[0] == 'jeu' and o[2] != 'JEU' -%}{%- continue -%}{%- endif -%}
+      <li data-etape="{{ e[0] }}" {% if e[0] == 'jeu' %}data-jeu-lien data-du="{{ o[0] }}" data-au="{{ o[1] }}"{% endif %}><a href="{{ e[2] }}" {% if e[0] == ici %}aria-current="step"{% endif %} {% if e[0] == 'panier' %}data-panier{% endif %}><i>{% if e[0] == ici %}<t-chien pose="marche" race="nala" nom="" data-vue="-222 -364 452 352" data-halte="4.06" data-chapeau></t-chien>{% endif %}</i><span {% if e[0] == 'jeu' %}data-dit-gain{% endif %}>{{ e[1] }}</span><span class="cache chemin__fait">, fait</span></a></li>
+    {%- endfor -%}
+  </ol>
+</nav>

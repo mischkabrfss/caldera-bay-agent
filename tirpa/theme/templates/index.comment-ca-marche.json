@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "infos": {
+      "type": "main-infos",
+      "settings": {
+        "page": "comment-ca-marche"
+      }
+    },
+    "attache": {
+      "type": "attache",
+      "settings": {}
+    },
+    "mesure": {
+      "type": "mesure",
+      "settings": {}
+    },
+    "meute": {
+      "type": "meute",
+      "settings": {}
+    },
+    "honnete": {
+      "type": "honnete",
+      "blocks": {
+        "oui1": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il réduit la traction quand la laisse est accrochée au poitrail."
+          }
+        },
+        "oui2": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il laisse le cou libre."
+          }
+        },
+        "oui3": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il se voit le soir grâce à son liseré réfléchissant."
+          }
+        },
+        "oui4": {
+          "type": "oui",
+          "settings": {
+            "texte": "Il porte son prénom et, avec le Pack Balade, votre numéro."
+          }
+        },
+        "non1": {
+          "type": "non",
+          "settings": {
+            "texte": "Il n’éduque pas votre chien à votre place."
+          }
+        },
+        "non2": {
+          "type": "non",
+          "settings": {
+            "texte": "Il n’est pas prévu pour la voiture, le canicross ou le traîneau."
+          }
+        },
+        "non3": {
+          "type": "non",
+          "settings": {
+            "texte": "Sa poignée sert à retenir, pas à soulever."
+          }
+        },
+        "non4": {
+          "type": "non",
+          "settings": {
+            "texte": "Il se retire quand le chien est seul."
+          }
+        }
+      },
+      "block_order": [
+        "oui1",
+        "oui2",
+        "oui3",
+        "oui4",
+        "non1",
+        "non2",
+        "non3",
+        "non4"
+      ],
+      "settings": {}
+    },
+    "final": {
+      "type": "final",
+      "settings": {}
+    }
+  },
+  "order": [
+    "infos",
+    "attache",
+    "mesure",
+    "meute",
+    "honnete",
+    "final"
+  ]
+}

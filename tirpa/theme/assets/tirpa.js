@@ -48,7 +48,9 @@
   if (!COULEURS.includes(etat.couleur)) etat.couleur = 'orange';
   if (params.get('formule')) etat.formule = params.get('formule').toLowerCase().includes('pack') ? 'pack' : 'harnais';
   if (params.get('taille')) etat.taille = params.get('taille').toUpperCase().slice(0, 4);
-  const garde = () => { const { tel, ...reste } = etat; range.ecrit('tirpa', { ...reste, quand: Date.now() }, 'localStorage'); range.ecrit('tirpa-tel', tel); };
+  const garde = () => { const { tel, ...reste } = etat; range.ecrit('tirpa', { ...reste, quand: Date.now() }, 'localStorage'); range.ecrit('tirpa-tel', tel); peintChemin(); };
+  /* Le chemin : une étape faite reçoit sa coche */
+  const peintChemin = () => $$('.chemin li').forEach((li) => li.classList.toggle('fait', !!{ prenom: etat.prenom.trim(), taille: etat.taille, jeu: lots.some((l) => l.code === etat.code) }[li.dataset.etape]));
 
   const ajuste = (t) => {
     const base = +t.dataset.base, max = +t.dataset.max;
@@ -322,7 +324,7 @@
     va(i) { const c = this.clips[borne(i, 0, this.clips.length - 1)]; this.vise = c; const m = innerWidth < 750 ? (this.piste.clientWidth - c.offsetWidth) / 2 : parseFloat(getComputedStyle(this.piste).scrollPaddingLeft) || 0; this.piste.scrollTo({ left: c.offsetLeft - m, behavior: immobile() ? 'instant' : 'smooth' }); clearTimeout(this.secours); this.secours = setTimeout(() => this.vise && this.proche(), 500); }
     active(clip) { this.actif = clip; this.clips.forEach((c) => { c.classList.toggle('actif', c === clip); if (c !== clip) $('video', c).pause(); }); this.dit?.(); }
     lit(clip) {
-      const v = $('video', clip); v.muted = !this.son;
+      const v = $('video', clip); v.muted = !this.son; $$('.clip.joue video').forEach((x) => x !== v && x.pause());
       $$('.clip__son', this).forEach((b) => b.setAttribute('aria-pressed', this.son && b.closest('.clip') === clip));
       v.play().catch(() => { v.muted = true; this.son = false; $('.clip__son', clip).setAttribute('aria-pressed', false); v.play().catch(() => {}); });
     }
@@ -449,10 +451,10 @@
   });
 
   /* Codes de réduction : un seul à la fois, gardé jusqu'à sa date de fin. Ceux du mini-jeu ne sont pas écrits en clair dans la page */
-  const jeu = $('#jeu'), lots = (jeu?.dataset.gains || '').split(';').filter(Boolean).map((l) => { const [n, p, c] = l.split(':'); return { n: +n, p: +p, gain: insecable(`−${p} %`), code: atob(c) }; }).sort((a, b) => a.n - b.n);
+  const jeu = $('#lots'), lots = (jeu?.dataset.gains || '').split(';').filter(Boolean).map((l) => { const [n, p, c] = l.split(':'); return { n: +n, p: +p, gain: insecable(`−${p} %`), code: atob(c) }; }).sort((a, b) => a.n - b.n);
   const connait = (code) => {
     const lot = lots.find((l) => l.code === code), b = $$('[data-prendre-code]').find((x) => x.dataset.prendreCode.toUpperCase() === code);
-    return lot ? { des: +jeu.dataset.des, gain: lot.gain, au: jeu.dataset.au } : b && { des: +b.dataset.des, gain: b.dataset.gain, au: b.closest('[data-au]')?.dataset.au || '' };
+    return lot ? { des: +jeu.dataset.des, gain: lot.gain, au: jeu.dataset.fin } : b && { des: +b.dataset.des, gain: b.dataset.gain, au: b.closest('[data-au]')?.dataset.au || '' };
   };
   const peintCode = (zone = document) => {
     $$('[data-prendre-code]', zone).forEach((b) => {
@@ -461,11 +463,10 @@
       if (dit) { dit.dataset.texte ||= dit.innerHTML; if (pris) dit.textContent = `Code gardé : ${b.dataset.gain} dès ${b.dataset.des} € d’achat avec`; else dit.innerHTML = dit.dataset.texte; }
     });
     const lot = lots.find((l) => l.code === etat.code);
-    $$('[data-ouvre-jeu]', zone).forEach((b) => {
+    $$('[data-jeu-lien]', zone).forEach((b) => {
       const pose = (s, t) => { const x = $(s, b); if (x) { x.dataset.texte ||= x.innerHTML; if (lot) x.textContent = insecable(t); else x.innerHTML = x.dataset.texte; } };
       pose('[data-dit]', `${etat.code} gardé : ${etat.gain} dès ${etat.des} €`); pose('[data-dit-code]', 'Rejouer'); pose('[data-dit-gain]', etat.gain);
     });
-    $$('[data-code-gagne]', zone).forEach((x) => { x.hidden = !lot; x.textContent = etat.code; });
     $$('[data-code]', zone).forEach((z) => {
       const etatCode = $('[data-code-etat]', z), propose = $('[data-code-propose]', z), c = etat.code, manque = etat.des * 100 - z.dataset.base, applique = !!c && z.dataset.applique.toUpperCase().split(',').includes(c);
       const texte = refus ? `${refus} ne s’applique pas à ce panier.` : !c ? '' : applique ? `${c} est appliqué.` : manque > 0 ? `${c} est gardé : encore ${prix(manque)} et il s’applique.` : z.dataset.auto === '1' ? `${c} est bon, mais votre palier fait mieux : on garde la plus forte remise.` : `${c} n’est plus disponible.`;
@@ -516,15 +517,8 @@
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
-  /* Le mini-jeu : son script et son habillage arrivent au premier appui, pas avant */
-  let pret;
-  const charge = () => (pret ||= Promise.all([['link', { rel: 'stylesheet', href: jeu.dataset.css }], ['script', { src: jeu.dataset.js }]].map(([nom, a]) => new Promise((ok, non) => document.head.append(Object.assign(document.createElement(nom), a, { onload: ok, onerror: non }))))).catch((e) => { pret = null; throw e; }));
-  document.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-ouvre-jeu]'); if (!b || !jeu || jeu.hidden) return;
-    b.setAttribute('aria-busy', 'true');
-    try { await charge(); ouvre('jeu'); window.TirpaJeu(); } catch { annonce('Le jeu ne se charge pas. Réessayez dans un instant.', true); }
-    b.removeAttribute('aria-busy');
-  });
+  /* Le mini-jeu a sa page : son script n'est chargé que là */
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-ouvre-jeu]')) { if (window.TirpaJeu) window.TirpaJeu(); else annonce('Le jeu ne se charge pas. Rechargez la page.', true); } });
   window.Tirpa = { etat, lots, range, jourParis, immobile, insecable, annonce, trace, ouvre, poseCode, efface: (c) => efface(c) };
 
   /* Ce qui bouge en boucle s'arrête dès qu'on ne le voit plus */
@@ -576,6 +570,9 @@
     }
     resume() {
       const r = $('[data-resume]', this), taille = $('input[name=option-taille]:checked', this)?.value, couleur = $('[data-champ=couleur]:checked', this)?.value;
+      const fait = { prenom: $('[data-champ=prenom]', this)?.value.trim(), tel: telBon($('[data-champ=tel]', this)?.value || '') }, G = $$('[data-groupe]', this).filter((g) => !g.hidden);
+      G.forEach((g) => { const n = g.dataset.groupe; g.classList.toggle('fait', !!(n in fait ? fait[n] : $('input:checked', g))); });
+      G.forEach((g, i) => g.classList.toggle('ici', i === G.findIndex((x) => !x.classList.contains('fait'))));
       if (!r) return;
       r.hidden = !(etat.prenom && taille); r.textContent = r.hidden ? '' : `Relisez\u00a0: ${etat.prenom.trim()}, ${couleur ? couleur.toLowerCase() + ', ' : ''}taille ${taille}.`;
     }
@@ -598,8 +595,8 @@
       e.preventDefault();
       const manque = [], groupe = (n) => $(`[data-groupe=${n}]`, this), prenom = $('[data-champ=prenom]', this), tel = $('[data-champ=tel]', this);
       for (const c of [prenom, tel]) if (c) c.value = c.value.trim();
-      if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (prenom && !prenom.value.trim()) { erreur(groupe('prenom'), 'Écrivez le texte de la plaque.'); manque.push(groupe('prenom')); }
+      if (!this.pret) { const g = groupe('taille') || $('[data-groupe]', this); erreur(g, groupe('taille') ? 'Choisissez sa taille.' : 'Choisissez une option.'); manque.push(g); }
       if (tel && !tel.disabled && !telBon(tel.value)) { erreur(groupe('tel'), 'Écrivez un numéro complet.'); manque.push(groupe('tel')); }
       if (manque.length) { const c = saisie(manque[0]); c.focus({ preventScroll: true }); manque[0].scrollIntoView({ block: 'center', behavior: immobile() ? 'auto' : 'smooth' }); return; }
       const bouton = $('[data-ajouter]', this), souci = $('[data-erreur-panier]', this); if (bouton.getAttribute('aria-busy')) return;

@@ -1,0 +1,17 @@
+{%- comment -%} Les récompenses du mini-jeu, lues par le script sur toutes les pages pour reconnaître un code gagné. Les codes ne sont pas écrits en clair. @param offre {%- endcomment -%}
+{%- liquid
+  assign o = offre | strip | split: '|'
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lignes = settings.jeu_gains | newline_to_br | split: '<br />'
+  assign gains = ''
+  for ligne in lignes
+    assign g = ligne | strip | split: '|'
+    if g.size == 3
+      assign n = g[0] | strip
+      assign p = g[1] | strip
+      assign c = g[2] | strip | upcase | base64_encode
+      assign gains = gains | append: n | append: ':' | append: p | append: ':' | append: c | append: ';'
+    endif
+  endfor
+-%}
+<div id="lots" hidden data-gains="{{ gains }}" data-debut="{{ o[0] }}" data-fin="{{ o[1] }}" data-des="{{ o[4] }}" data-essais="{{ settings.jeu_essais }}" data-fiche="{{ harnais.url | default: routes.all_products_collection_url }}"></div>

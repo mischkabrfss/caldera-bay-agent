@@ -2,6 +2,10 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien_harnais = harnais.url | default: routes.all_products_collection_url
   assign accueil = routes.root_url
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  assign o = offre | strip | split: '|'
 -%}
 {%- capture liens -%}
   {%- if section.settings.menu != blank -%}
@@ -10,23 +14,22 @@
     {%- endfor -%}
   {%- else -%}
     <li><a href="{{ lien_harnais }}" {% if harnais.url != blank and product.handle == harnais.handle %}aria-current="page"{% endif %}>Le harnais</a></li>
-    <li><a href="{{ accueil }}#meute">Les couleurs</a></li>
-    <li><a href="{{ accueil }}#formules">Les offres</a></li>
-    <li><a href="{% render 'lien-page', page: 'guide-des-tailles' %}" {% if template.suffix == 'guide-des-tailles' or page.handle == 'guide-des-tailles' %}aria-current="page"{% endif %}>Les tailles</a></li>
+    {%- if o[2] == 'JEU' -%}<li data-jeu-lien data-du="{{ o[0] }}" data-au="{{ o[1] }}"><a href="{% render 'lien-page', page: 'mini-jeu' %}" {% if template.suffix == 'mini-jeu' %}aria-current="page"{% endif %}>Le mini-jeu</a></li>{%- endif -%}
+    <li><a href="{% render 'lien-page', page: 'comment-ca-marche' %}" {% if template.suffix == 'comment-ca-marche' %}aria-current="page"{% endif %}>Comment ça marche</a></li>
     <li><a href="{{ accueil }}#questions">Questions</a></li>
     <li><a href="{% render 'lien-page', page: 'contact' %}" {% if template.suffix == 'contact' or page.handle == 'contact' %}aria-current="page"{% endif %}>Nous écrire</a></li>
   {%- endif -%}
 {%- endcapture -%}
-{%- capture offre -%}{% render 'offre-du-moment' %}{%- endcapture -%}
-{%- assign o = offre | strip | split: '|' -%}
-{%- if o.size > 9 -%}
+{%- if o.size > 9 and template.suffix != 'mini-jeu' -%}
+  <aside aria-label="Offre en cours">
   {%- if o[2] == 'JEU' -%}
-    <button class="annonce" type="button" data-ouvre-jeu data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’à <b>{{ o[11] | escape }}</b> en 12 secondes</span> <b class="nom" data-dit-code>Jouer</b></button>
+    <a class="annonce" href="{% render 'lien-page', page: 'mini-jeu' %}" data-jeu-lien data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Mini-jeu de réduction : jusqu’à <b>{{ o[11] | escape }}</b></span> <b class="nom" data-dit-code>Jouer</b></a>
   {%- else -%}
     <a class="annonce" href="/discount/{{ o[2] | url_encode }}?redirect={{ lien_harnais }}" data-prendre-code="{{ o[2] | escape }}" data-gain="{{ o[11] | escape }}" data-des="{{ o[4] }}" data-du="{{ o[0] }}" data-au="{{ o[1] }}"><span data-dit>Jusqu’au {{ o[8] }} : <b>{{ o[11] | escape }}</b> dès {{ o[4] | escape }} € avec</span> <b class="nom">{{ o[2] | escape }}</b></a>
   {%- endif -%}
+  </aside>
 {%- endif -%}
-{%- if section.settings.annonce != blank -%}
+{%- if section.settings.annonce != blank and template.suffix != 'mini-jeu' -%}
   <aside class="annonce" aria-label="Livraison et retour" {% if o.size > 9 %}hidden data-hors-offre{% endif %}>{{ section.settings.annonce | escape }}</aside>
 {%- endif -%}
 <header class="entete">

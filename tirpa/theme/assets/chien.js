@@ -122,7 +122,7 @@ const VUES={balade:'-350 -440 720 460',galop:'-300 -400 600 440',saute:'-230 -52
 const moi=window.Chien={prenom:'NALA',couleur:'orange',fete:false,seul:null,tous:new Set(),actualise(){this.tous.forEach(c=>c.dessine())},reprend(){cancelAnimationFrame(boucle);dernier=0;boucle=requestAnimationFrame(image)}};
 /* Le dessin prend au plus un septième du temps : un petit téléphone dessine moins souvent, la page reste fluide */
 let boucle=0,dernier=0,cout=0;
-const image=x=>{if(x-dernier>Math.max(39,cout*7)){const dt=Math.min(.12,(x-dernier)/1000),t0=performance.now();dernier=x;let n=0;moi.tous.forEach(c=>{if((moi.seul?c===moi.seul:c.vu)&&(c.vit||!('survol' in c.dataset))){c.t+=dt;c.dessine();n++}});cout+=(performance.now()-t0-cout)*.2;if(!n||fige())return void(boucle=0)}boucle=requestAnimationFrame(image)};
+const image=x=>{if(x-dernier>Math.max(39,cout*7)){const dt=Math.min(.12,(x-dernier)/1000),t0=performance.now();dernier=x;let n=0;moi.tous.forEach(c=>{const h=+c.dataset.halte||1/0;if((moi.seul?c===moi.seul:c.vu)&&(c.vit||!('survol' in c.dataset))&&c.t<h){c.t=Math.min(c.t+dt,h);c.dessine();n++}});cout+=(performance.now()-t0-cout)*.2;if(!n||fige())return void(boucle=0)}boucle=requestAnimationFrame(image)};
 customElements.define('t-chien',class extends HTMLElement{
  static observedAttributes=['pose'];
  connectedCallback(){this.t=+this.dataset.debut||1.3;if(!this.firstElementChild)this.innerHTML='<svg aria-hidden="true" focusable="false"></svg>';this.svg=this.firstElementChild;moi.tous.add(this);this.dessine();

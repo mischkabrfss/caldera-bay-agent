@@ -12,10 +12,6 @@
   assign p_separe = p_seul | plus: p_laisse | plus: p_plaque
   assign gain = p_separe | minus: p_pack
   assign palier_1 = settings.palier_1 | times: 100
-  assign palier_2 = settings.palier_2 | times: 100
-  assign palier_3 = settings.palier_3 | times: 100
-  assign gain_2 = settings.gain_2 | times: 100
-  assign gain_3 = settings.gain_3 | times: 100
 -%}
 <section class="offre sur-monde coupe bande" id="formules">
   <div class="page">
@@ -52,18 +48,6 @@
       </article>
     </div>
     {% render 'coupon' %}
-    {%- if settings.paliers_actifs -%}
-      <div class="tours">
-        <h3 class="sous-titre">{{ section.settings.titre_tours | escape }}</h3>
-        <p class="chapeau">{{ section.settings.texte_tours }}</p>
-        <ol class="tours__liste" role="list">
-          <li class="tour"><t-chien pose="assis" race="nala" data-chapeau></t-chien><b>Assis !</b><strong>Dès {% render 'prix', centimes: palier_1 %}, une plaque offerte</strong><span>Un deuxième mot à accrocher, au choix.</span></li>
-          <li class="tour"><t-chien pose="patte" race="max" data-chapeau></t-chien><b>Donne la patte !</b><strong>Dès {% render 'prix', centimes: palier_2 %}, −{% render 'prix', centimes: gain_2 %}</strong><span>Et la plaque offerte aussi.</span></li>
-          <li class="tour"><t-chien pose="roule" race="ruby"></t-chien><b>Roule-toi !</b><strong>Dès {% render 'prix', centimes: palier_3 %}, −{% render 'prix', centimes: gain_3 %}</strong><span>Et la plaque offerte aussi.</span></li>
-        </ol>
-        <p class="petit">Tout s’applique seul dans le panier. La plaque offerte demande {% render 'prix', centimes: palier_1 %} de harnais ou de laisse, une par commande. Les remises en euros ne s’ajoutent pas entre elles : la plus forte est gardée.</p>
-      </div>
-    {%- endif -%}
     <ul class="promesses promesses--rang" role="list">
       <li>{% render 'icone', nom: 'camion' %}<span>Livraison comprise en France</span></li>
       <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
@@ -72,17 +56,14 @@
     </ul>
   </div>
 </section>
-{% if request.design_mode and settings.paliers_actifs %}<p class="page alerte"><strong>Paliers affichés :</strong> les trois réductions automatiques doivent exister dans Shopify, sinon décochez « Afficher les paliers » dans les paramètres du thème. Les montants sont dans la notice. Ce message n’est visible que dans l’éditeur.</p>{% endif %}
 {% schema %}
 {
-  "name": "Formules et paliers",
+  "name": "Les deux formules",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Tout seul, ou prêt à partir ?" },
     { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le prix affiché est le prix payé, livraison comprise." },
-    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" },
-    { "type": "text", "id": "titre_tours", "label": "Titre des paliers", "default": "Trois tours, trois récompenses" },
-    { "type": "inline_richtext", "id": "texte_tours", "label": "Texte des paliers", "default": "Votre panier monte, il fait son tour, la récompense tombe toute seule." }
+    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" }
   ],
-  "presets": [{ "name": "Formules et paliers" }]
+  "presets": [{ "name": "Les deux formules" }]
 }
 {% endschema %}

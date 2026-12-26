@@ -1,4 +1,4 @@
-/* Les 12 coups de Tirpa : habillage du mini-jeu, chargé au premier appui */
+/* Les 12 coups de Tirpa : habillage du mini-jeu, chargé sur sa page seulement */
 .jeu{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;color:var(--creme);background:var(--nuit);background-image:radial-gradient(circle at 12% 18%,#fff8 0 1.5px,#0000 2px),radial-gradient(circle at 78% 9%,#fff9 0 2px,#0000 2.6px),radial-gradient(circle at 46% 31%,#fff6 0 1.2px,#0000 1.8px),radial-gradient(circle at 91% 44%,#fff7 0 1.6px,#0000 2.2px);background-size:420px 420px;animation:lever .3s var(--sortie)}
 .jeu::backdrop{background:var(--nuit)}
 @keyframes lever{from{opacity:0;transform:translateY(24px)}}
@@ -22,22 +22,21 @@ html[data-jeu] :is(.paysage,.rang,.confettis,.feux,.douze) *{animation-play-stat
 .jeu__horloge b{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(2.5rem,6.4svh,3.7rem)/1 var(--titre);font-stretch:86%;color:var(--encre);font-variant-numeric:tabular-nums}
 .jeu__tete .outil:last-child{grid-column:3}
 [data-phase=jeu] .jeu__horloge{display:block}
-[data-phase=debut] :is(.jeu__terrain,.jeu__sol){visibility:hidden}
+.jeu__aide{position:absolute;inset:51% 0 auto;z-index:3;margin:0;padding-inline:var(--marge);text-align:center;font-size:clamp(1.0625rem,.95rem + .6vw,1.5rem);font-weight:650;text-wrap:balance;pointer-events:none;animation:aide 4.4s both}
+[data-phase=fin] .jeu__aide{display:none}
+@keyframes aide{0%,60%{opacity:1}100%{opacity:0}}
 .jeu__compte{position:absolute;inset:30% 0 auto;z-index:3;text-align:center;pointer-events:none;font:900 clamp(4.6rem,22vw,10rem)/1 var(--titre);font-stretch:84%;letter-spacing:-.03em;color:var(--monde);opacity:0}
 .jeu__ecran{position:absolute;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:safe center;justify-items:center;gap:12px;padding:52px var(--marge) 20px;text-align:center}
 .jeu__ecran .titre{font-size:clamp(2rem,1.2rem + 3.6vw,3.7rem);max-width:15ch;outline:0}
 .jeu__ecran>p{max-width:42ch;text-wrap:balance}
 .jeu__ecran .petit{margin:0;max-width:64ch;color:#d9deeb}
-.jeu .gains{gap:8px}
-.jeu .gains li{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:5px 7px;padding:10px 4px 9px}
-.jeu .gains svg{width:26px}
-.jeu .gains strong{grid-column:1/-1}
-.jeu__entree{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
-.jeu__entree t-chien{flex:0 0 clamp(108px,17vw,190px);aspect-ratio:500/430;margin-block:-6px -2px}
-.jeu__entree .titre{max-width:9ch}
+.douze__jouer .gains{gap:8px}
+.douze__jouer .gains li{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 7px;padding:7px 4px 6px}
+.douze__jouer .gains svg{width:26px}
+.douze__jouer .gains strong{grid-column:1/-1}
 .jeu__regles{font-size:.875rem;max-width:460px}
 .jeu__regles summary{cursor:pointer;padding:8px 12px;text-decoration:underline;font-weight:600}
-.jeu__carte{display:grid;gap:12px;width:min(100%,460px);padding:20px 20px 16px;text-align:left}
+.jeu__carte{display:grid;gap:11px;width:min(100%,460px);padding:17px 20px 15px;text-align:left}
 .jeu__carte>*{position:relative;z-index:1}
 .jeu__carte .bouton{width:100%;background:var(--encre);color:var(--creme)}
 .jeu__carte .bouton::before{border-color:rgb(255 241 214/.5)}
@@ -48,5 +47,5 @@ html[data-jeu] :is(.paysage,.rang,.confettis,.feux,.douze) *{animation-play-stat
 [data-ecran=fin] .coupon__gain{color:var(--monde)}
 [data-ecran=fin] .bouton{width:min(100%,360px)}
 [data-ecran=fin] .bouton--clair{background:var(--nuit)}
-@media(max-height:620px){.jeu__ecran{gap:7px;padding-top:44px}.jeu__ecran .titre{font-size:1.7rem}.jeu__entree t-chien{flex-basis:84px}.jeu .gains li{padding:6px 4px 5px}.jeu__carte{gap:7px;padding:14px 16px 12px}}
+@media(max-height:620px){.jeu__ecran{gap:7px;padding-top:44px}.jeu__ecran .titre{font-size:1.7rem}}
 @media(max-height:640px) and (min-width:700px){.jeu__ecran{gap:8px;padding-top:12px}.jeu__chien{width:30%}}

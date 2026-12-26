@@ -1,0 +1,5 @@
+{%- comment -%} La porte du mini-jeu, sous le bouton d'achat et dans le panier. Rien hors de l'événement. @param offre ; @param texte ; @param propose : se retire dès qu'un code est gardé {%- endcomment -%}
+{%- assign o = offre | strip | split: '|' -%}
+{%- if o[2] == 'JEU' -%}
+  <a class="porte" href="{% render 'lien-page', page: 'mini-jeu' %}" data-jeu-lien data-du="{{ o[0] }}" data-au="{{ o[1] }}" {% if propose %}data-code-propose{% endif %}><b data-dit-gain>{{ o[11] | escape }}</b><span><strong>Mini-jeu de réduction</strong><span data-dit>{{ texte | escape }}</span></span>{% render 'icone', nom: 'suivant' %}</a>
+{%- endif -%}

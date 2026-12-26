@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "jeu": {
+      "type": "main-jeu",
+      "settings": {}
+    },
+    "paliers": {
+      "type": "paliers",
+      "settings": {}
+    }
+  },
+  "order": [
+    "jeu",
+    "paliers"
+  ]
+}

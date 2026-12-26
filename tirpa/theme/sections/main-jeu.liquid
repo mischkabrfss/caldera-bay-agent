@@ -1,0 +1,51 @@
+{%- liquid
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lien = harnais.url | default: routes.all_products_collection_url
+  capture offre
+    render 'offre-du-moment'
+  endcapture
+  assign o = offre | strip | split: '|'
+-%}
+{%- if o[2] == 'JEU' -%}
+  {{ 'jeu.css' | asset_url | stylesheet_tag }}
+  <section class="douze douze--page sur-nuit" data-jeu-page data-du="{{ o[0] }}" data-au="{{ o[1] }}">
+    {% render 'feux' %}
+    <div class="page douze__cadre">
+      {% render 'douze-coups' %}
+      <div class="douze__texte">
+        <h1 class="titre">{{ o[5] | escape }}</h1>
+        <p class="douze__quoi">{{ section.settings.quoi | escape }}</p>
+      </div>
+      <div class="douze__jouer">
+        <p class="douze__dit">{{ section.settings.texte }}</p>
+        {% render 'jeu-gains' %}
+        <div class="jeu__carte feutre">
+          <div>{% render 'champ-prenom', id: 'prenom-jeu', libelle: 'Comment s’appelle votre chien ?' %}</div>
+          <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur-jeu' %}</fieldset>
+          <button class="bouton" type="button" data-ouvre-jeu><span data-jeu-dit>Jouer</span></button>
+          <p class="hero__note" data-jeu-note>{{ settings.jeu_essais }} essais par jour.</p>
+        </div>
+        <button class="lien" type="button" data-jeu-prend="0">Prendre 5 % sans jouer</button>
+        <p class="petit">Gratuit, sans obligation d’achat. Code valable dès {{ o[4] }} € d’achat, jusqu’au {{ o[8] }} : le Pack Balade suffit.</p>
+        <details class="jeu__regles"><summary>Les règles</summary><p class="petit">{{ settings.jeu_essais }} essais par jour, le meilleur score est gardé. Un code par commande, une fois par personne{% if settings.offre_limite > 0 %}, pour les {{ settings.offre_limite }} premières commandes de chaque code{% endif %}. Il ne s’ajoute pas à la remise des paliers du panier : la plus forte des deux est gardée. La plaque offerte dès {{ settings.palier_1 }} € reste offerte.</p></details>
+        <noscript><p class="alerte">Le jeu a besoin de JavaScript. Activez-le dans votre navigateur, ou écrivez-nous.</p></noscript>
+      </div>
+    </div>
+  </section>
+  {% render 'jeu', titre: o[5] %}
+  <script src="{{ 'jeu.js' | asset_url }}" defer></script>
+{%- endif -%}
+<section class="sur-clair" {% if o[2] == 'JEU' %}hidden data-hors-offre{% endif %}><div class="page interieur interieur--texte">
+  <h1 class="titre">Le mini-jeu est terminé</h1>
+  <p class="chapeau">Il reviendra pour une prochaine fête. En attendant, votre panier fait toujours gagner des récompenses.</p>
+  <p class="article__suite"><a class="bouton" href="{{ lien }}">Créer son harnais</a></p>
+</div></section>
+{% schema %}
+{
+  "name": "Mini-jeu : la page",
+  "settings": [
+    { "type": "text", "id": "quoi", "label": "Sous le titre", "default": "Mini-jeu de réduction" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "12 secondes. Plus il attrape de friandises, moins vous payez." }
+  ]
+}
+{% endschema %}

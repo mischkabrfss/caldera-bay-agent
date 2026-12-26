@@ -1,0 +1,3 @@
+{%- comment -%} Un film tout seul, dans la galerie de la fiche ou dans une réponse. Il se lance quand on le voit. @param nom : video-1 à video-8 {%- endcomment -%}
+{%- capture titre -%}{% render 'film-titre', nom: nom %}{%- endcapture -%}
+<t-videos class="film-seul"><div class="defile__piste"><div class="clip">{% render 'film', nom: nom, titre: titre %}</div></div></t-videos>

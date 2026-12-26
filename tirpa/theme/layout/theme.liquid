@@ -13,6 +13,16 @@
     render 'offre-du-moment'
   endcapture
   assign o = offre | strip | split: '|'
+  assign ici = ''
+  if request.page_type == 'index' and template.suffix == blank
+    assign ici = 'prenom'
+  elsif request.page_type == 'product' and product.tags contains 'personnalisable'
+    assign ici = 'taille'
+  elsif template.suffix == 'mini-jeu' and o[2] == 'JEU'
+    assign ici = 'jeu'
+  elsif request.page_type == 'cart'
+    assign ici = 'panier'
+  endif
 -%}
 <!doctype html>
 <html lang="fr" data-monde="{{ monde }}" {% if choisie %}data-choisie="1"{% endif %} {% if offre contains '|feux|' %}data-fete="{{ o[1] }}"{% endif %}>
@@ -28,16 +38,17 @@
   <script src="{{ 'chien.js' | asset_url }}" defer></script>
   <script src="{{ 'tirpa.js' | asset_url }}" defer></script>
   {{ content_for_header }}
-  <noscript><style>.demo,.defile__bas,.videos .fleches,.clip__lecture,.clip__son,.clip__fil,.code,.offert,.fige-tout,.douze,[data-ouvre-jeu]{display:none}</style></noscript>
+  <noscript><style>.demo,.defile__bas,.videos .fleches,.clip__lecture,.clip__son,.clip__fil,.code,.offert,.fige-tout,.douze--porte,.jeu__carte,[data-jeu-lien],[data-jeu-prend]{display:none}</style></noscript>
 </head>
 <body class="page-{{ request.page_type | handleize }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>
   {% render 'fil' %}
   {% sections 'header-group' %}
+  {%- if ici != blank -%}{% render 'chemin', ici: ici, offre: offre %}{%- endif -%}
   <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
   {% sections 'footer-group' %}
   {% section 'cart-drawer' %}
-  {%- if o[2] == 'JEU' -%}{% render 'jeu', offre: offre %}{%- endif -%}
+  {%- if o[2] == 'JEU' -%}{% render 'jeu-lots', offre: offre %}{%- endif -%}
   <div class="cache" role="status"></div>
 </body>
 </html>

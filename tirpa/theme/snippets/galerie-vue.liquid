@@ -1,0 +1,11 @@
+{%- comment -%} Une vue de la galerie, photo ou film, en grand ou en vignette. @param vue ; @param couleur ; @param premier ; @param mini ; @param rang {%- endcomment -%}
+{%- assign film = vue | replace: 'film', 'video' -%}
+{%- if mini and film != vue -%}
+  <button class="film-mini" type="button" data-va="{{ vue }}"><span class="cache">Film : {% render 'film-titre', nom: film %}</span><img src="{{ film | append: '-m.webp' | asset_url }}" width="200" height="200" alt="" loading="lazy">{% render 'icone', nom: 'lecture' %}</button>
+{%- elsif mini -%}
+  <button type="button" data-va="{{ vue }}"><span class="cache">Photo {{ rang }}</span>{% render 'vue', type: vue, couleur: couleur, sizes: '84px' %}</button>
+{%- elsif film != vue -%}
+  <li class="galerie__vue galerie__vue--film" data-vue="{{ vue }}">{% render 'film-seul', nom: film %}</li>
+{%- else -%}
+  <li class="galerie__vue galerie__vue--{% if vue contains 'meute' %}photo{% else %}{{ vue }}{% endif %}" data-vue="{{ vue }}">{% render 'vue', type: vue, couleur: couleur, sizes: '(min-width: 990px) 52vw, 96vw', priorite: premier %}</li>
+{%- endif -%}

@@ -1,0 +1,23 @@
+{%- comment -%} Un film et ses commandes : lecture, son, avancement. À poser dans une balise de classe « clip ». @param nom : video-1 à video-8 ; @param titre ; @param affiche et @param video : ceux du marchand, à la place {%- endcomment -%}
+{%- liquid
+  if affiche != blank
+    assign image = affiche | image_url: width: 720
+  elsif video != blank
+    assign image = video.preview_image | image_url: width: 720
+  else
+    assign image = nom | append: '.webp' | asset_url
+  endif
+-%}
+<div class="clip__cadre">
+  <img class="clip__affiche" src="{{ image }}" width="720" height="1280" alt="" loading="lazy">
+  <video muted loop playsinline preload="none" width="720" height="1280" aria-label="{{ titre | escape }}">
+    {%- if video != blank -%}
+      {%- for source in video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}{%- endfor -%}
+    {%- elsif nom != blank -%}
+      <source src="{{ nom | append: '.mp4' | asset_url }}" type="video/mp4">
+    {%- endif -%}
+  </video>
+  <button class="clip__lecture" type="button" aria-label="Lire ou arrêter : {{ titre | escape }}">{% render 'icone', nom: 'lecture' %}{% render 'icone', nom: 'pause' %}</button>
+  <button class="clip__son" type="button" aria-pressed="false">{% render 'icone', nom: 'muet' %}{% render 'icone', nom: 'son' %}<span>Son</span></button>
+  <span class="clip__fil" aria-hidden="true"><i></i></span>
+</div>

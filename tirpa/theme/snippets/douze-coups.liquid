@@ -1,0 +1,5 @@
+{%- comment -%} La pendule des douze coups et le chien qui attend. {%- endcomment -%}
+<div class="douze__scene" aria-hidden="true">
+  <svg class="douze__horloge" viewBox="-200 -200 400 400"><circle class="h1" r="196"/><circle class="h2" r="172"/>{%- for i in (0..11) -%}{%- assign a = i | times: 30 -%}<g transform="rotate({{ a }}) translate(-15 -160) scale(1.25)"><path d="M12 11.2c3.2 0 6.3 3 6.3 6.1 0 2.3-1.7 3.2-3.3 3.2-1.2 0-2-.5-3-.5s-1.8.5-3 .5c-1.6 0-3.3-.9-3.3-3.2 0-3.1 3.1-6.1 6.3-6.1Z"/><ellipse cx="4.2" cy="11.6" rx="2.1" ry="2.9"/><ellipse cx="8.8" cy="6.4" rx="2.2" ry="3.2"/><ellipse cx="15.2" cy="6.4" rx="2.2" ry="3.2"/><ellipse cx="19.8" cy="11.6" rx="2.1" ry="2.9"/></g>{%- endfor -%}<path class="h3" d="M0 0V-92"/><path class="h4" d="M0 0L-14.4-116"/><circle class="h5" r="12"/></svg>
+  <t-chien pose="attend" race="nala" data-chapeau></t-chien>
+</div>

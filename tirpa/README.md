@@ -2,7 +2,7 @@
 
 | Fichier | À quoi il sert |
 | --- | --- |
-| `tirpa-theme.zip` | le thème complet, à importer tel quel : six couleurs, 48 portraits, huit films, événement et jeu du Nouvel An, paliers |
+| `tirpa-theme.zip` | le thème complet, à importer tel quel : six couleurs, 24 portraits, huit films, chemin d'achat en quatre étapes, mini-jeu du Nouvel An, paliers |
 | `tirpa-produits.csv` | les 3 produits et leurs 67 variantes |
 | `installation/` | les commandes Shopify déjà écrites et l'automatisme qui vérifie les prénoms |
 | `videos/` | les 8 films verticaux, sans voix, pour TikTok, Reels et Shorts |
@@ -25,12 +25,12 @@ Le dépôt doit rester public jusqu'à la fin de l'installation : Shopify y pren
 Marche à suivre quand on demande « installe Tirpa ». Les commandes de `installation/` sont vérifiées contre les schémas officiels 2026-10 et 2027-01.
 
 1. Envoyer `0-controle` et `0-livraison`, qui ne font que lire. Confirmer le nom de la boutique avec son propriétaire. Vérifier : euro, `Europe/Paris`, prix taxes comprises.
-2. Tout montrer en une fois : ce qui sera créé (un thème non publié, 3 produits, 13 réductions, 6 pages) et ce qui sera remplacé (les tarifs et les zones de livraison d'origine, cités un par un). Attendre un seul oui. Ne jamais recréer ce qui existe déjà.
-3. `1-theme-pages` : le thème, non publié, et les six pages. Le thème écrit leur contenu. La page `contact` existe déjà, aucun menu n'est à créer.
+2. Tout montrer en une fois : ce qui sera créé (un thème non publié, 3 produits, 13 réductions, 8 pages) et ce qui sera remplacé (les tarifs et les zones de livraison d'origine, cités un par un). Attendre un seul oui. Ne jamais recréer ce qui existe déjà.
+3. `1-theme-pages` : le thème, non publié, et les huit pages. Le thème écrit leur contenu. La page `contact` existe déjà, aucun menu n'est à créer.
 4. `2-produits`, avec les variables de `2-produits.json`. Si Shopify le juge trop lourd, envoyer les trois produits séparément.
 5. `3-vente` : mise en ligne et réductions. Il attend les identifiants des trois produits et `ou` = `[{"publicationId": "…"}]`, celui de la boutique en ligne.
 6. `4-livraison` : `france` est la zone qui contient la France, `anciensTarifs` ses tarifs d'origine, `autresZones` toutes les autres zones.
-7. Renvoyer `0-controle` : thème `processing: false`, 60 + 6 + 1 variantes, 13 réductions, 7 pages.
+7. Renvoyer `0-controle` : thème `processing: false`, 60 + 6 + 1 variantes, 13 réductions, 9 pages.
 8. Faire les essais de la partie 6 sur l'aperçu du thème, montrer l'accueil et la fiche, puis publier seulement après un oui clair.
 
 Si le connecteur n'a pas le droit de créer les réductions ou la livraison, les faire à la main avec les valeurs ci-dessous. Tant que les réductions manquent : Paramètres du thème, Offres et paliers, décocher « Afficher les paliers » et vider le calendrier. Le jeu disparaît avec lui.
@@ -39,7 +39,7 @@ Si le connecteur n'a pas le droit de créer les réductions ou la livraison, les
 
 1. Boutique en ligne, Thèmes, Importer un thème, Charger un fichier zip : `tirpa-theme.zip`. Ne pas publier tout de suite.
 2. Produits, Importer : `tirpa-produits.csv`.
-3. Boutique en ligne, Pages : créer six pages vides, avec ces adresses : `cgv` (Conditions générales de vente), `mentions-legales` (Mentions légales), `confidentialite` (Confidentialité), `livraison-retours` (Livraison et retours), `retractation` (Renoncer au contrat), `guide-des-tailles` (Guide des tailles).
+3. Boutique en ligne, Pages : créer six pages vides, avec ces adresses : `cgv` (Conditions générales de vente), `mentions-legales` (Mentions légales), `confidentialite` (Confidentialité), `livraison-retours` (Livraison et retours), `retractation` (Renoncer au contrat), `guide-des-tailles` (Guide des tailles). Le mini-jeu et « Comment ça marche » n'ont pas besoin d'être créés, le thème les affiche seul.
 4. Paramètres, Expédition et livraison, zone France : un seul tarif, « Livraison suivie offerte », à 0 €. Supprimer les autres tarifs et les autres zones.
 5. Réductions : créer les treize lignes du tableau.
 6. Faire les essais de la partie 6, puis publier le thème.
@@ -113,6 +113,8 @@ Le thème publie en plus `tirpa_prenom` (un prénom est écrit), `tirpa_code` (u
 4. Première commande : vérifier que les textes des plaques lui sont bien arrivés. Sinon, coller la fiche écrite dans la note de la commande.
 
 ## 6. Essais avant de publier
+
+D'abord, sur un téléphone, suivre le chemin du haut sans rien taper d'autre que le prénom : accueil, fiche, mini-jeu, panier. Puis :
 
 1. Fiche du harnais : prénom, Kaki, M, Pack Balade, numéro. Panier : 54,90 €, plaque offerte proposée. L'ajouter : sa ligne tombe à 0 €.
 2. Un deuxième pack : 109,80 € moins 10 €, soit 99,80 €.

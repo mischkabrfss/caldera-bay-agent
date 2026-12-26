@@ -1,10 +1,10 @@
-/* Les 12 coups de Tirpa : douze secondes, une pluie de friandises, trois récompenses. Chargé au premier appui sur « Jouer ».
+/* Les 12 coups de Tirpa : douze secondes, une pluie de friandises, trois récompenses. Chargé sur la page du jeu seulement.
    Rien n'est truqué : la même pluie pour tous, seul le score décide. Distances en largeurs de terrain, durées en secondes. */
 window.TirpaJeu = (() => {
-  const T = window.Tirpa, Chien = window.Chien, d = document.getElementById('jeu');
+  const T = window.Tirpa, Chien = window.Chien, d = document.getElementById('jeu'), page = document.querySelector('[data-jeu-page]'), R = document.getElementById('lots').dataset;
   const $ = (s) => d.querySelector(s), $$ = (s) => [...d.querySelectorAll(s)];
   const terrain = $('[data-terrain]'), chien = $('.jeu__chien'), coups = $$('[data-horloge] rect'), total = $('[data-score]'), compte = $('[data-compte-a-rebours]');
-  const DUREE = 12, VITE = 1, RAYON = .078, GX = .2, GY = .34, ESSAIS = +d.dataset.essais || 3;
+  const DUREE = 12, VITE = 1, RAYON = .078, GX = .2, GY = .34, ESSAIS = +R.essais || 3;
   const FRIANDISES = [
     ['0 0 60 44', '#FFF1D6', 'M14 4a9 9 0 0 1 9 9v2h14v-2a9 9 0 1 1 14 7.5a9 9 0 1 1-14 10.5v-2H23v2a9 9 0 1 1-14-10.5A9 9 0 0 1 14 4Z', ''],
     ['0 0 60 60', '#E9A45A', 'M30 4 37 14 49 11 48 23 58 30 48 37 49 49 37 46 30 56 23 46 11 49 12 37 2 30 12 23 11 11 23 14Z', '<circle cx="30" cy="30" r="9" fill="#14171A" opacity=".22"/>'],
@@ -15,7 +15,7 @@ window.TirpaJeu = (() => {
   const nom = () => T.etat.prenom.trim() || 'NALA';
 
   /* Essais du jour et meilleur score, gardés dans le navigateur */
-  const lis = () => { const e = T.range.lit('tirpa-jeu', 'localStorage'), ici = e?.du === d.dataset.du, jour = T.jourParis(); return { du: d.dataset.du, jour, mieux: ici ? e.mieux : 0, essais: ici && e.jour === jour ? e.essais : 0 }; };
+  const lis = () => { const e = T.range.lit('tirpa-jeu', 'localStorage'), ici = e?.du === R.debut, jour = T.jourParis(); return { du: R.debut, jour, mieux: ici ? e.mieux : 0, essais: ici && e.jour === jour ? e.essais : 0 }; };
   const ecris = (e) => T.range.ecrit('tirpa-jeu', e, 'localStorage');
 
   /* Sons fabriqués sur place : la cloche des douze coups, la friandise croquée, les gerbes */
@@ -39,7 +39,7 @@ window.TirpaJeu = (() => {
   const mesure = () => { W = terrain.clientWidth; H = terrain.clientHeight; large = chien.offsetWidth; const h = chien.offsetHeight; yBouche = chien.offsetTop + h * GY; ySol = chien.offsetTop + h * .95; };
   const place = () => { chien.style.transform = `translate3d(${(pos * W - large * (.5 + sens * GX)).toFixed(1)}px,0,0)`; };
   const tourne = (s) => { if (s !== sens) { sens = s; chien.dataset.dir = s; chien.dessine(); } };
-  const montre = (ecran) => { $$('[data-ecran]').forEach((x) => (x.hidden = x.dataset.ecran !== ecran)); d.dataset.phase = ecran || 'jeu'; Chien.seul = ecran === 'debut' ? $('.jeu__entree t-chien') : chien; Chien.reprend(); };
+  const montre = (ecran) => { $$('[data-ecran]').forEach((x) => (x.hidden = x.dataset.ecran !== ecran)); d.dataset.phase = ecran || 'jeu'; Chien.seul = chien; Chien.reprend(); };
   const crie = (texte, ms = 900) => { compte.textContent = T.insecable(`${texte}`); compte.animate({ opacity: [0, 1, 1, 0], transform: ['scale(.5)', 'scale(1.08)', 'scale(1)', 'scale(1.02)'], offset: [0, .18, .8, 1] }, { duration: ms, easing: 'cubic-bezier(.16,1,.3,1)' }); };
 
   /* La pluie : dix-huit ou dix-neuf friandises, l'une après l'autre, de plus en plus vite */
@@ -93,15 +93,16 @@ window.TirpaJeu = (() => {
     requestAnimationFrame(peint); for (let i = 0; i < n; i++) gerbe(i * .43);
   };
 
-  const debut = () => {
-    vide(); phase = 'repos'; const e = lis(), reste = ESSAIS - e.essais, m = lot(e.mieux) || T.lots[0], b = $('[data-ecran=debut] [data-jeu-joue]'), p = $('[data-ecran=debut] [data-jeu-prend]');
-    montre('debut'); sens = 0; pos = vise = .5; mesure(); tourne(1); chien.jeu = {}; place();
-    b.disabled = reste < 1; $('[data-jeu-dit]').textContent = reste < 1 ? 'À demain pour rejouer' : 'Jouer';
-    $('[data-jeu-note]').textContent = T.insecable(e.mieux ? `Meilleur score : ${pluriel(e.mieux, 'friandise')}. ${reste > 0 ? pluriel(reste, 'essai') + ' aujourd’hui.' : ''}` : `${pluriel(reste, 'essai')} par jour.`);
-    p.textContent = T.insecable(lot(e.mieux) ? `Prendre mes ${m.p} %` : `Prendre ${m.p} % sans jouer`); p.dataset.jeuPrend = m.n;
+  /* Le départ est sur la page : essais du jour, meilleur score */
+  const peint = () => {
+    const P = (s) => page.querySelector(s), e = lis(), reste = ESSAIS - e.essais, gagne = lot(e.mieux), m = gagne || T.lots[0], p = P('[data-jeu-prend]');
+    P('[data-ouvre-jeu]').disabled = reste < 1; P('[data-jeu-dit]').textContent = reste < 1 ? 'À demain pour rejouer' : e.essais ? 'Rejouer' : 'Jouer';
+    P('[data-jeu-note]').textContent = T.insecable(e.mieux ? `Meilleur score : ${pluriel(e.mieux, 'friandise')}. ${reste > 0 ? pluriel(reste, 'essai') + ' aujourd’hui.' : ''}` : `${pluriel(reste, 'essai')} par jour.`);
+    p.className = gagne ? 'bouton bouton--clair' : 'lien'; p.textContent = T.insecable(gagne ? `Prendre mes ${m.p} %` : `Prendre ${m.p} % sans jouer`); p.dataset.jeuPrend = m.n;
   };
   const joue = () => {
-    const e = lis(); if (e.essais >= ESSAIS) return debut();
+    const e = lis(); if (e.essais >= ESSAIS) { d.close(); return peint(); }
+    if (!d.open) { document.documentElement.dataset.jeu = ''; T.ouvre('jeu'); }
     ecris({ ...e, essais: e.essais + 1 }); vide(); montre(); phase = 'compte'; score = coup = 0; croque = touche = 0; temps = 0; pos = vise = .5; total.textContent = 0; coups.forEach((c) => c.classList.remove('sonne'));
     try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
     mesure(); sens = 0; tourne(1); chien.jeu = {}; place(); terrain.focus({ preventScroll: true }); T.trace('tirpa_jeu');
@@ -116,28 +117,28 @@ window.TirpaJeu = (() => {
     $('[data-jeu-phrase]').textContent = T.insecable(`${pluriel(score, 'friandise')} en douze coups. ${suivant ? `Encore ${suivant.n - score} et c’était ${suivant.p} %.` : 'C’est le maximum.'}`);
     const l = m || (reste < 1 ? T.lots[0] : null); prend.hidden = !l; if (l) { prend.dataset.jeuPrend = l.n; prend.textContent = T.insecable(m ? `Prendre mes ${l.p} %` : `Prendre ${l.p} % quand même`); }
     encore.hidden = reste < 1 || !suivant; encore.textContent = T.insecable(`Rejouer (${pluriel(reste, 'essai')})`);
-    $('[data-jeu-rappel]').textContent = T.insecable(`${avantage && m ? `Votre meilleur score reste ${pluriel(e.mieux, 'friandise')} : ${m.gain}. ` : ''}Dès ${d.dataset.des} € d’achat. Le Pack Balade suffit.`);
+    $('[data-jeu-rappel]').textContent = T.insecable(`${avantage && m ? `Votre meilleur score reste ${pluriel(e.mieux, 'friandise')} : ${m.gain}. ` : ''}Dès ${R.des} € d’achat. Le Pack Balade suffit.`);
     montre('fin'); sens = 0; pos = vise = .5; tourne(1); place(); h.focus({ preventScroll: true }); bouquet(gagne ? 5 + T.lots.indexOf(gagne) * 3 : 3); T.trace('tirpa_jeu_fini', { friandises: score });
   };
   const prend = async (b) => {
     const l = T.lots.find((x) => x.n === +b.dataset.jeuPrend); if (!l || b.getAttribute('aria-busy')) return;
     b.setAttribute('aria-busy', 'true'); const applique = await T.poseCode(l.code).catch(() => false); b.removeAttribute('aria-busy'); d.close();
-    if (applique || +document.querySelector('t-panier [data-panier-corps]')?.dataset.nombre) T.ouvre('panier');
-    else if (document.querySelector('t-produit [data-formule]')) T.annonce(`${l.code} est gardé : ${l.gain} dès ${d.dataset.des} € d’achat.`, true);
-    else location.assign(`${d.dataset.fiche}?formule=pack`);
+    if (applique || +document.querySelector('t-panier [data-panier-corps]')?.dataset.nombre) T.ouvre('panier'); else location.assign(`${R.fiche}?formule=pack`);
   };
 
   d.addEventListener('click', (e) => {
     const p = e.target.closest('[data-jeu-prend]'), s = e.target.closest('[data-jeu-son]');
-    if (e.target.closest('[data-jeu-joue]')) joue(); else if (p) prend(p); else if (s) { son = !son; s.setAttribute('aria-pressed', son); T.range.ecrit('tirpa-jeu-son', son, 'localStorage'); if (audio) audio[son ? 'resume' : 'suspend'](); }
+    if (e.target.closest('[data-jeu-encore]')) joue(); else if (p) prend(p); else if (s) { son = !son; s.setAttribute('aria-pressed', son); T.range.ecrit('tirpa-jeu-son', son, 'localStorage'); if (audio) audio[son ? 'resume' : 'suspend'](); }
   });
+  page.addEventListener('click', (e) => { const p = e.target.closest('[data-jeu-prend]'); if (p) prend(p); });
+  page.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-champ=prenom]')) { e.preventDefault(); joue(); } });
   const suit = (e) => { if (phase === 'jeu' || phase === 'compte') { const r = terrain.getBoundingClientRect(); touche = 0; vise = borne((e.clientX - r.left) / r.width, .05, .95); } };
   d.addEventListener('pointerdown', suit); d.addEventListener('pointermove', suit);
   d.addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && phase === 'jeu') { e.preventDefault(); touche = s; } });
   d.addEventListener('keyup', (e) => { if (/Arrow(Left|Right)/.test(e.key)) touche = 0; });
-  d.addEventListener('close', () => { delete document.documentElement.dataset.jeu; vide(); phase = 'repos'; Chien.seul = null; Chien.reprend(); audio?.suspend(); });
+  d.addEventListener('close', () => { delete document.documentElement.dataset.jeu; vide(); phase = 'repos'; Chien.seul = null; Chien.reprend(); audio?.suspend(); peint(); });
   addEventListener('resize', () => { if (d.open) { mesure(); place(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) audio?.suspend(); else { avant = performance.now(); if (d.open && son) audio?.resume(); } });
   $('[data-jeu-son]').setAttribute('aria-pressed', son);
-  return () => { document.documentElement.dataset.jeu = ''; document.querySelectorAll('video').forEach((v) => v.pause()); debut(); };
+  peint(); return joue;
 })();

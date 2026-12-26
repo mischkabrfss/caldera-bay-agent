@@ -1,0 +1,32 @@
+{%- if settings.paliers_actifs -%}
+  {%- liquid
+    assign palier_1 = settings.palier_1 | times: 100
+    assign palier_2 = settings.palier_2 | times: 100
+    assign palier_3 = settings.palier_3 | times: 100
+    assign gain_2 = settings.gain_2 | times: 100
+    assign gain_3 = settings.gain_3 | times: 100
+  -%}
+  <section class="tours sur-monde coupe bande" id="recompenses">
+    <div class="page">
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <p class="chapeau">{{ section.settings.texte }}</p>
+      <ol class="tours__liste" role="list">
+        <li class="tour"><t-chien pose="assis" race="nala" data-chapeau></t-chien><b>Assis !</b><strong>Dès {% render 'prix', centimes: palier_1 %}, une plaque offerte</strong><span>Un deuxième mot à accrocher, au choix.</span></li>
+        <li class="tour"><t-chien pose="patte" race="max" data-chapeau></t-chien><b>Donne la patte !</b><strong>Dès {% render 'prix', centimes: palier_2 %}, −{% render 'prix', centimes: gain_2 %}</strong><span>Et la plaque offerte aussi.</span></li>
+        <li class="tour"><t-chien pose="roule" race="ruby"></t-chien><b>Roule-toi !</b><strong>Dès {% render 'prix', centimes: palier_3 %}, −{% render 'prix', centimes: gain_3 %}</strong><span>Et la plaque offerte aussi.</span></li>
+      </ol>
+      <p class="petit">Tout s’applique seul dans le panier. La plaque offerte demande {% render 'prix', centimes: palier_1 %} de harnais ou de laisse, une par commande. Les remises en euros ne s’ajoutent pas entre elles : la plus forte est gardée.</p>
+    </div>
+  </section>
+  {%- if request.design_mode -%}<p class="page alerte"><strong>Paliers affichés :</strong> les trois réductions automatiques doivent exister dans Shopify, sinon décochez « Afficher les paliers » dans les paramètres du thème. Les montants sont dans la notice. Ce message n’est visible que dans l’éditeur.</p>{%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Paliers du panier",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Sans jouer : trois tours, trois récompenses" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Votre panier monte, il fait son tour, la récompense tombe toute seule." }
+  ],
+  "presets": [{ "name": "Paliers du panier" }]
+}
+{% endschema %}
