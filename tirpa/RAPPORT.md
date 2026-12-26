@@ -2,7 +2,7 @@
 
 Nuit du 25 au 26 décembre 2026. Rien n'a été publié, rien n'a été acheté.
 
-**Comment j'ai testé.** Je n'ai pas encore votre boutique. J'ai donc reproduit localement les pages, le panier, les remises et les formulaires de Shopify, puis j'ai cliqué partout avec un vrai navigateur : Chrome en téléphone et en ordinateur, et le moteur de Safari. Tout ce qui se passe dans la page est vérifié pour de bon. Ce que Shopify calcule de son côté est simulé, et reste à confirmer une fois la boutique ouverte.
+**Comment j'ai testé.** Je n'ai pas encore votre boutique. J'ai donc reproduit localement les pages, le panier, les remises et les formulaires de Shopify, puis j'ai cliqué partout avec un vrai navigateur : Chrome en téléphone et en ordinateur, et le moteur de Safari. Ce que la page affiche, demande et envoie est vérifié pour de bon. Ce que Shopify calcule de son côté, comme les remises, est imité d'après sa documentation : à confirmer une fois la boutique ouverte.
 
 ## 1. Ce qui fonctionne
 
@@ -15,15 +15,16 @@ Nuit du 25 au 26 décembre 2026. Rien n'a été publié, rien n'a été acheté.
 | Prénoms et numéros | 18 prénoms difficiles (accents, espaces, traits d'union, apostrophes, Œ), 5 saisies vides, 9 numéros | 32 sur 32, Chrome et moteur de Safari |
 | Commande incomplète | fiche, panier et bouton de paiement | bloquée à chaque fois, 24 contrôles sur 24 |
 | Parcours d'achat | de l'accueil au bouton de paiement | 52 sur 52, Chrome et moteur de Safari |
-| Personnalisation gardée | prénom, couleur, taille et formule après actualisation | oui |
-| Paliers à 50, 85 et 120 € | 19 paniers différents, avec et sans code | 19 sur 19 |
-| Codes | bon, faux, trop tôt, trop tard, épuisé, retiré, cumulé | 26 sur 26 sur téléphone et sur ordinateur |
+| Personnalisation gardée | prénom, numéro, couleur, taille et formule, après actualisation puis après un détour par l'accueil | 12 sur 12, Chrome et moteur de Safari |
+| Paliers à 50, 85 et 120 € | 15 paniers avec et sans code, puis le code du jeu la veille, le premier jour, le dernier et le lendemain ; calcul imité | 19 sur 19 |
+| Codes | bon, faux, épuisé, retiré, battu par un palier, repris sur un autre panier ; calcul imité | 26 sur 26 sur téléphone et sur ordinateur |
 | Rupture de stock | une taille, une couleur, une formule, tout un produit | 15 sur 15 |
 | Jeu « Les 12 coups de Tirpa » | clavier, souris, doigt, trois récompenses, limite de trois essais par jour, feux d'artifice | 31 sur 31 sur téléphone, 31 sur 31 sur ordinateur |
 | Arrêt de l'événement | dates simulées du 25 décembre au printemps, page restée ouverte à minuit | 10 sur 10 : le 11 janvier, la boutique est redevenue classique |
 | Six univers colorés | 16 pages dans chaque couleur, lisibilité et accessibilité | 8 844 contrôles, 0 défaut |
 | Tous les écrans | de 320 à 2 560 pixels de large | 149 sur 149, rien ne dépasse |
-| Pannes | réseau coupé, réponse vide, panier qui ne répond pas | 15 sur 15, message clair |
+| Pannes | réseau coupé, réponse vide ou incomplète, touche Entrée au mauvais moment, photos des six couleurs | 15 sur 15 |
+| Cas particuliers | sans JavaScript, au clavier seul, sur tablette, menu du téléphone | 16 sur 16 |
 | Orthographe | 681 textes au correcteur, puis relus | corrigés |
 | Automatisme des plaques | son code, nourri par un panier rempli à l'écran puis par des commandes abîmées | 16 sur 16 |
 
@@ -38,7 +39,7 @@ Nuit du 25 au 26 décembre 2026. Rien n'a été publié, rien n'a été acheté.
 
 Notes Lighthouse. Accessibilité, bonnes pratiques et référencement : 100 partout. Les scripts que Shopify ajoute lui-même ne sont pas comptés : prévoyez quelques points de moins en ligne, à remesurer.
 
-Sur un téléphone six fois plus lent, le jeu et le défilement restent à 57 images par seconde ou plus. Les 275 images sont en WebP. Les films ne se chargent que lorsqu'ils approchent de l'écran.
+Avec un processeur bridé six fois, l'accueil tourne à 52 images par seconde, le défilement à 57 et le jeu à 60. Les 275 photos et dessins sont en WebP. AVIF serait plus léger, mais il faudrait garder chaque image en double pour les anciens téléphones : je l'ai écarté. Les films ne se chargent que lorsqu'ils approchent de l'écran.
 
 ## 2. Ce que j'ai corrigé pendant l'audit
 
@@ -56,7 +57,7 @@ Sur un téléphone six fois plus lent, le jeu et le défilement restent à 57 im
 - L'import de cette version du thème et du fichier produits.
 - Le vrai panier, la caisse, le paiement et les e-mails.
 - L'application des 13 réductions et leurs limites (100 utilisations, une fois par personne).
-- L'automatisme des plaques dans Shopify Flow.
+- L'automatisme des plaques dans Shopify Flow. Il rattrape les liens qui sautent le panier et mènent droit à la caisse.
 - La transmission du prénom au fournisseur. C'est le point le plus important : à prouver avec une première commande. En secours, la fiche écrite dans la note de chaque commande se copie telle quelle.
 - Un vrai iPhone : j'ai testé son moteur, pas l'appareil.
 
