@@ -559,10 +559,10 @@
       const formule = $('[data-formule]:checked', this)?.value || '', pack = /pack/i.test(formule);
       const nb = Math.max(0, ...this.radios.map((r) => +r.dataset.option)), choix = Array.from({ length: nb }, (_, i) => this.valeur(i + 1));
       const va = (v, sauf) => v[1].every((x, i) => i === sauf || !choix[i] || x === choix[i]);
-      if (nb) {
-        const p = +($('input[name=option-taille]', this)?.dataset.option || 0) - 1;
-        $$('input[name=option-taille]', this).forEach((r) => { r.disabled = !this.variantes.some((v) => v[3] && v[1][p] === r.value && va(v, p)); if (r.disabled && r.checked) { r.checked = false; choix[p] = null; } });
-      }
+      const p = +($('input[name=option-taille]', this)?.dataset.option || 0) - 1, reste = this.variantes.some((v) => v[3] && va(v, p)), souci = $('[data-erreur-panier]', this);
+      $$('input[name=option-taille]', this).forEach((r) => { r.disabled = !this.variantes.some((v) => v[3] && v[1][p] === r.value && va(v, p)); if (r.disabled && r.checked) { r.checked = false; choix[p] = null; } });
+      $$('[type=submit][form],[data-ajouter]', this).forEach((b) => (b.disabled = !reste)); $('[data-ajouter] span', this).textContent = reste ? 'Ajouter au panier' : 'Épuisé';
+      souci.hidden = reste; if (!reste) souci.textContent = nb ? 'Ce choix est épuisé pour l’instant. Essayez une autre couleur.' : 'Épuisé pour l’instant.';
       const complet = choix.every(Boolean), v = this.variantes.find((x) => va(x)) || this.variantes[0];
       this.pret = complet;
       if (complet && v) { $('[data-id]', this).value = v[0]; if (nb && champ) history.replaceState({}, '', `${this.dataset.url || location.pathname}?variant=${v[0]}`); }
