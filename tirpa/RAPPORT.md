@@ -19,6 +19,14 @@ Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un ch
 
 Ces montants sortent du calcul de commande de Shopify, sans commande passée.
 
+Une commande brouillon a aussi été créée puis effacée : un pack kaki M, un harnais orange M et une plaque.
+
+- Total : 79,80 € au lieu de 96,70 €, avec −10 € et la plaque offerte. `CROQUETTE` valait moins, le palier l'a emporté.
+- « ANAÏS-ZOÉ », « L’ÉCLAIR », « J’ADORE MAMIE » et le numéro sont gardés au caractère près.
+- L'automatisme des prénoms (`installation/5-flow-prenoms.js`), lancé hors de Shopify sur ces données, écrit la bonne fiche. Un second brouillon sans prénom ressort en « MANQUE : Prénom ».
+
+Le paiement ne se simule pas depuis le connecteur : il faut le mode test de Shopify Payments, ouvert une fois l'offre choisie.
+
 Le thème est en ligne depuis ce soir-là, derrière le mot de passe de la boutique : le public ne voit rien.
 
 Trois défauts trouvés et corrigés ce jour-là :
