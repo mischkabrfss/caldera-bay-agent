@@ -1,0 +1,3 @@
+mutation LivraisonMarche($marche: ID!, $anciensTarifs: [ID!]!, $lieu: ID!) {
+  marketUpdate(id: $marche, input: {delivery: {shipping: {isEnabled: true, optionDefinitionsToDelete: $anciensTarifs, optionDefinitionsToCreate: [{flatRate: {name: "Livraison suivie offerte", currency: EUR, isActive: true, rateGroups: [{conditions: {originLocationsToAdd: [$lieu]}, rate: {price: {amount: "0.00", currencyCode: EUR}, transitTimeMinSeconds: 691200, transitTimeMaxSeconds: 1555200}}]}}]}}}) { market { name } userErrors { field message } }
+}

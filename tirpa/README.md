@@ -29,11 +29,14 @@ Marche à suivre quand on demande « installe Tirpa ». Les commandes de `instal
 3. `1-theme-pages` : le thème, non publié, et les huit pages. Le thème écrit leur contenu. La page `contact` existe déjà, aucun menu n'est à créer.
 4. `2-produits`, avec les variables de `2-produits.json`. Si Shopify le juge trop lourd, envoyer les trois produits séparément.
 5. `3-vente` : mise en ligne et réductions. Il attend les identifiants des trois produits et `ou` = `[{"publicationId": "…"}]`, celui de la boutique en ligne.
-6. `4-livraison` : `france` est la zone qui contient la France, `anciensTarifs` ses tarifs d'origine, `autresZones` toutes les autres zones.
+6. `4-livraison` : `france` est la zone qui contient la France, `anciensTarifs` ses tarifs d'origine, `autresZones` toutes les autres zones. Si la réponse signale `MARKET_DRIVEN_SHIPPING_ACTIVE`, ce sont les marchés qui commandent : envoyer aussi `4-livraison-marche`, avec le marché France, ses tarifs d'origine et le lieu d'expédition. Sans ce lieu, la caisse ne propose aucune livraison.
 7. Renvoyer `0-controle` : thème `processing: false`, 60 + 6 + 1 variantes, 13 réductions, 9 pages.
-8. Faire les essais de la partie 6 sur l'aperçu du thème, montrer l'accueil et la fiche, puis publier seulement après un oui clair.
+8. Vérifier la caisse sans rien vendre : `draftOrderAvailableDeliveryOptions` doit rendre « Livraison suivie offerte » à 0 € pour la France et rien pour la Belgique, `draftOrderCalculate` une taxe à 0.
+9. Faire les essais de la partie 6 sur l'aperçu du thème, montrer l'accueil et la fiche, puis publier seulement après un oui clair.
 
 Si le connecteur n'a pas le droit de créer les réductions ou la livraison, les faire à la main avec les valeurs ci-dessous. Tant que les réductions manquent : Paramètres du thème, Offres et paliers, décocher « Afficher les paliers » et vider le calendrier. Le jeu disparaît avec lui.
+
+Les articles sont réglés sans taxe, comme le veut la franchise de TVA (« TVA non applicable, article 293 B du CGI »). Le jour où la TVA s'applique, la réactiver sur les 67 variantes.
 
 ## 3. Installer à la main
 

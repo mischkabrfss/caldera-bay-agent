@@ -2,7 +2,34 @@
 
 Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un chemin, et tous les essais ont été refaits. Rien n'a été publié, rien n'a été acheté.
 
-**Comment j'ai testé.** Je n'ai pas encore votre boutique. J'ai donc reproduit localement les pages, le panier, les remises et les formulaires de Shopify, puis j'ai cliqué partout avec un vrai navigateur : Chrome en téléphone et en ordinateur, et le moteur de Safari. Ce que la page affiche, demande et envoie est vérifié pour de bon. Ce que Shopify calcule de son côté, comme les remises, est imité d'après sa documentation : à confirmer une fois la boutique ouverte.
+## 28 décembre 2026 : installé sur la vraie boutique
+
+| Vérifié sur Shopify | Résultat |
+| --- | --- |
+| Thème, 9 pages, 3 produits, 67 variantes, 13 réductions | en place |
+| Accueil, fiche en kaki, mini-jeu, « Comment ça marche » sur téléphone | même rendu que l'aperçu |
+| Pack Balade et sa plaque | 54,90 €, plaque offerte |
+| Deux packs | 99,80 € |
+| Un pack avec `CROQUETTE` | 49,41 € |
+| Deux packs avec `CROQUETTE` | 98,82 € |
+| Deux packs et une laisse | 114,70 €, soit −20 € |
+| Harnais seul avec `CROQUETTE` | refusé, il faut 50 € d'achat |
+| Livraison | 0 € en France, aucune en Belgique |
+| TVA | aucune ajoutée |
+
+Ces montants sortent du calcul de commande de Shopify, sans commande passée.
+
+Trois défauts trouvés et corrigés ce jour-là :
+
+- Un titre de réglage trop long faisait refuser trois fichiers à l'import, dont « Comment ça marche ». Le contrôle officiel des thèmes ne le voyait pas. Le ZIP est corrigé.
+- Une boutique neuve règle la livraison par marché : sans lieu d'expédition sur le tarif, la caisse n'en proposait aucune.
+- Shopify calculait 20 % de TVA sur les articles, contraire à la franchise annoncée.
+
+Pas encore essayés en vrai : le paiement, les e-mails, Shopify Flow, l'application du fournisseur, un iPhone.
+
+Tout ce qui suit a été écrit avant l'installation.
+
+**Comment j'ai testé.** Je n'avais pas encore votre boutique. J'ai donc reproduit localement les pages, le panier, les remises et les formulaires de Shopify, puis j'ai cliqué partout avec un vrai navigateur : Chrome en téléphone et en ordinateur, et le moteur de Safari. Ce que la page affiche, demande et envoie est vérifié pour de bon. Ce que Shopify calcule de son côté, comme les remises, est imité d'après sa documentation : à confirmer une fois la boutique ouverte.
 
 ## Le nouveau parcours
 
@@ -76,11 +103,10 @@ Et le soir du 26, sur le nouveau parcours :
 - Après la fin de l'événement, la page du jeu était vide : elle dit maintenant que le jeu est terminé et mène au harnais.
 - Les questions sur le harnais s'affichaient aussi sur la laisse et la plaque.
 
-## 3. Ce qui est simulé, donc à confirmer sur la vraie boutique
+## 3. Ce qui était simulé et reste à confirmer
 
-- L'import de cette version du thème et du fichier produits.
-- Le vrai panier, la caisse, le paiement et les e-mails.
-- L'application des 13 réductions et leurs limites (100 utilisations, une fois par personne).
+- Le vrai panier, le paiement et les e-mails.
+- Les limites des codes (100 utilisations, une fois par personne). Les montants, eux, sont confirmés.
 - L'automatisme des plaques dans Shopify Flow. Il rattrape les liens qui sautent le panier et mènent droit à la caisse.
 - La transmission du prénom au fournisseur. C'est le point le plus important : à prouver avec une première commande. En secours, la fiche écrite dans la note de chaque commande se copie telle quelle.
 - Un vrai iPhone : j'ai testé son moteur, pas l'appareil.
@@ -89,7 +115,7 @@ Et le soir du 26, sur le nouveau parcours :
 
 | Quoi | Où |
 | --- | --- |
-| Fuseau de Paris, paiements, bannière de cookies | Paramètres Shopify |
+| Paiements, bannière de cookies | Paramètres Shopify |
 | Nom, adresse, SIRET, e-mail, téléphone, médiateur | réglages du thème ; tout manque est surligné en jaune sur les pages légales |
 | Fabricant et responsable dans l'Union européenne | à obtenir du fournisseur |
 | Fournisseur : anneau du poitrail prouvé, prix livré, délais, provenance, douane comprise | sa réponse, puis un échantillon |
