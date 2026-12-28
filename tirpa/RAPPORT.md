@@ -1,6 +1,6 @@
 # Tirpa, rapport d'essais
 
-Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un chemin, et tous les essais ont été refaits. Rien n'a été publié, rien n'a été acheté.
+Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un chemin, et tous les essais ont été refaits. Rien n'a été acheté.
 
 ## 28 décembre 2026 : installé sur la vraie boutique
 
@@ -18,6 +18,8 @@ Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un ch
 | TVA | aucune ajoutée |
 
 Ces montants sortent du calcul de commande de Shopify, sans commande passée.
+
+Le thème est en ligne depuis ce soir-là, derrière le mot de passe de la boutique : le public ne voit rien.
 
 Trois défauts trouvés et corrigés ce jour-là :
 
