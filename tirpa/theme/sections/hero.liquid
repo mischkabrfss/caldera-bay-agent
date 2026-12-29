@@ -2,21 +2,14 @@
   assign harnais = settings.harnais | default: all_products['harnais-tirpa']
   assign lien = harnais.url | default: routes.all_products_collection_url
   assign prix = harnais.price_min | default: 3490
-  assign feux = false
-  capture offre
-    render 'offre-du-moment'
-  endcapture
-  if offre contains '|feux|'
-    assign feux = true
-  endif
 -%}
 <t-hero class="hero">
-  {% render 'paysage', gens: true, feux: feux %}
+  {% render 'paysage' %}
   {% render 'fige' %}
   <div class="page hero__cadre">
     <h1 class="hero__titre">
       <span class="hero__tire"><span data-tire>{{ section.settings.titre_1 | escape }}</span></span>
-      <span class="hero__nom">{{ section.settings.titre_2 | escape }}</span>
+      <span class="hero__nom">{{ section.settings.titre_2 | escape | replace: 'anti-traction', '<span>anti-traction</span>' }}</span>
     </h1>
     <svg class="laisse laisse--tendue" aria-hidden="true" focusable="false"><path/><path/></svg>
     <div class="hero__scene">
@@ -27,13 +20,11 @@
       {%- endif -%}
     </div>
     <svg class="laisse laisse--souple" aria-hidden="true" focusable="false"><path/><path/><circle r="0"/></svg>
-    <form class="hero__carte feutre" action="{{ lien }}" method="get">
+    <div class="hero__carte feutre">
       <p class="hero__sous">{{ section.settings.texte }}</p>
-      <div>{% render 'champ-prenom', id: 'prenom-hero', libelle: section.settings.libelle %}</div>
-      <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur' %}</fieldset>
-      <button class="bouton" type="submit"><span>{{ section.settings.bouton | escape }}</span><span>{% render 'prix', centimes: prix %}</span></button>
+      <a class="bouton" href="{{ lien }}"><span>{{ section.settings.bouton | escape }}</span><span>{% render 'prix', centimes: prix %}</span></a>
       <p class="hero__note">{{ section.settings.note | escape }}</p>
-    </form>
+    </div>
   </div>
 </t-hero>
 <div class="barre-achat" data-barre=".hero__carte,.offre__grille,.parc__carte" hidden>
@@ -45,11 +36,10 @@
   "name": "Haut de page",
   "settings": [
     { "type": "text", "id": "titre_1", "label": "Titre, ligne qui s’étire", "default": "Il tire ?" },
-    { "type": "text", "id": "titre_2", "label": "Titre, réponse", "default": "Tirpa." },
-    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le harnais qui le fait pivoter vers vous quand il tire. Avec son prénom dessus." },
-    { "type": "text", "id": "libelle", "label": "Question au-dessus du champ", "default": "Comment s’appelle votre chien ?" },
-    { "type": "text", "id": "bouton", "label": "Bouton", "default": "Créer son harnais" },
-    { "type": "text", "id": "note", "label": "Sous le bouton", "default": "Livraison comprise en France. 14 jours pour changer d’avis." },
+    { "type": "text", "id": "titre_2", "label": "Titre, ce que vous vendez", "default": "Harnais anti-traction, à son prénom." },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "La laisse s’accroche devant : quand il tire, il revient vers vous. Et son prénom est écrit en grand sur le côté." },
+    { "type": "text", "id": "bouton", "label": "Bouton", "default": "Choisir son harnais" },
+    { "type": "text", "id": "note", "label": "Sous le bouton", "default": "Livraison comprise en France. Mauvaise taille ? On l’échange." },
     { "type": "image_picker", "id": "image", "label": "Autre photo de chien", "info": "Fond transparent. Le prénom en direct n’apparaît que sur la photo du thème." }
   ],
   "presets": [{ "name": "Haut de page" }]

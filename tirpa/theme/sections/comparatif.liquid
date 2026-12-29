@@ -1,0 +1,19 @@
+{%- assign montre = true -%}
+{%- if product != blank -%}{%- unless product.tags contains 'personnalisable' -%}{%- assign montre = false -%}{%- endunless -%}{%- endif -%}
+{%- if montre -%}
+<section class="comparatif encre coupe bande" id="comparer">
+  <div class="page">
+    <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+    {% render 'tableau-face' %}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Comparaison",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Collier, harnais classique ou Tirpa ?" }
+  ],
+  "presets": [{ "name": "Comparaison" }]
+}
+{% endschema %}

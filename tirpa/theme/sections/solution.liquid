@@ -1,0 +1,45 @@
+{%- liquid
+  assign harnais = settings.harnais | default: all_products['harnais-tirpa']
+  assign lien = harnais.url | default: routes.all_products_collection_url
+  assign montre = true
+  if product != blank
+    unless product.tags contains 'personnalisable'
+      assign montre = false
+    endunless
+  endif
+-%}
+{%- if montre -%}
+<section class="solution {% if section.settings.film == blank %}solution--texte {% endif %}{% if product != blank %}sur-monde{% else %}sur-clair{% endif %} coupe bande" id="anti-traction">
+  <div class="page solution__grille">
+    {%- if section.settings.film != blank -%}{% render 'film-seul', nom: section.settings.film %}{%- endif -%}
+    <div class="solution__texte">
+      <h2 class="titre">{{ section.settings.titre | escape }}</h2>
+      <ul class="solution__points" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><h3>{{ block.settings.titre | escape }}</h3><p>{{ block.settings.texte }}</p></li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.franc != blank -%}<p class="note">{{ section.settings.franc }}</p>{%- endif -%}
+      {%- if product == blank -%}<a class="bouton" href="{{ lien }}">{{ section.settings.bouton | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Pourquoi il tire moins",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Quand il tire, il revient vers vous" },
+    { "type": "text", "id": "film", "label": "Film", "default": "video-1", "info": "De video-1 à video-8. Laissez vide pour n’afficher que le texte." },
+    { "type": "inline_richtext", "id": "franc", "label": "La phrase franche", "default": "Le harnais aide dès la première sortie. L’éducation fait le reste : quelques minutes par jour, et une récompense." },
+    { "type": "text", "id": "bouton", "label": "Bouton", "default": "Choisir son harnais" }
+  ],
+  "blocks": [
+    { "type": "raison", "name": "Raison", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre", "default": "Une raison" },
+      { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Votre texte." }
+    ] }
+  ],
+  "presets": [{ "name": "Pourquoi il tire moins", "blocks": [{ "type": "raison" }, { "type": "raison" }, { "type": "raison" }] }]
+}
+{% endschema %}

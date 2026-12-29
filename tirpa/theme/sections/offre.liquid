@@ -17,6 +17,10 @@
   <div class="page">
     <h2 class="titre">{{ section.settings.titre | escape }}</h2>
     <p class="chapeau">{{ section.settings.texte }}</p>
+    <div class="offre__essai">
+      <div>{% render 'champ-prenom', id: 'prenom-offre', libelle: section.settings.libelle %}</div>
+      <fieldset class="pastilles"><legend class="cache">Sa couleur</legend>{% render 'couleurs', nom: 'couleur' %}</fieldset>
+    </div>
     <div class="offre__grille">
       <t-chien class="offre__balade" pose="balade" race="filou" data-gens="maman" data-chapeau></t-chien>
       <article class="formule">
@@ -28,7 +32,7 @@
             <li>{% render 'icone', nom: 'coche' %}<span>Le harnais, dans la couleur de votre choix</span></li>
             <li>{% render 'icone', nom: 'coche' %}<span>Une plaque à son prénom</span></li>
           </ul>
-          <a class="bouton bouton--clair" href="{{ lien }}?formule=harnais">Choisir le harnais seul</a>
+          <a class="bouton bouton--clair" href="{{ lien }}?formule=harnais">Prendre le harnais seul</a>
         </div>
       </article>
       <article class="formule formule--pack encre">
@@ -43,7 +47,7 @@
             <li>{% render 'icone', nom: 'coche' %}<span>Une plaque avec votre numéro, {% render 'prix', centimes: p_plaque %} seule</span></li>
             {%- if settings.paliers_actifs and p_pack >= palier_1 -%}<li>{% render 'icone', nom: 'coche' %}<span><strong>Offerte en plus :</strong> une plaque avec le mot de votre choix</span></li>{%- endif -%}
           </ul>
-          <a class="bouton" href="{{ lien }}?formule=pack">Choisir le Pack Balade</a>
+          <a class="bouton" href="{{ lien }}?formule=pack">Prendre le Pack Balade</a>
         </div>
       </article>
     </div>
@@ -60,9 +64,10 @@
 {
   "name": "Les deux formules",
   "settings": [
-    { "type": "text", "id": "titre", "label": "Titre", "default": "Tout seul, ou prêt à partir ?" },
-    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Le prix affiché est le prix payé, livraison comprise." },
-    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Notre conseil" }
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Le harnais seul, ou le pack complet" },
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Écrivez son prénom : il s’affiche sur le harnais. Le prix comprend la livraison." },
+    { "type": "text", "id": "libelle", "label": "Au-dessus du champ", "default": "Comment s’appelle votre chien ?" },
+    { "type": "text", "id": "conseil", "label": "Mention sur le pack", "default": "Le plus complet" }
   ],
   "presets": [{ "name": "Les deux formules" }]
 }

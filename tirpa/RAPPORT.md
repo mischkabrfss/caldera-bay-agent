@@ -2,6 +2,22 @@
 
 Nuit du 25 au 26 décembre 2026, puis soir du 26 : la boutique est devenue un chemin, et tous les essais ont été refaits. Rien n'a été acheté.
 
+## 29 décembre 2026 : refonte après un avis extérieur
+
+Un streamer a regardé la boutique en direct. Son avis : trop « application », structure de la fiche à revoir, textes et offre à reprendre, on ne sait pas ce qui est vendu, trop de photos. Prix, remises, couleurs et dessins n'ont pas bougé.
+
+| Remarque | Avant | Maintenant |
+| --- | --- | --- |
+| On ne sait pas ce que tu vends | titre « Il tire ? Tirpa. », le mot harnais en petit | « Il tire ? Harnais anti-traction, à son prénom. », prix et bouton sur le premier écran |
+| Trop application | barre de quatre étapes, formulaire dès l'entrée, cases à cocher | barre éteinte, un seul bouton, choix sans cases |
+| Trop de photos | 12 vues sur la fiche, 8 films sur l'accueil | 5 vues, 1 film ; quatre films sur « Comment ça marche » |
+| Structure de la fiche | choix, puis questions | trois raisons d'acheter, choix, pourquoi il tire moins, comparaison avec le collier et le harnais classique, questions |
+| Offre | « Tout seul, ou prêt à partir ? » | « Le harnais seul, ou le pack complet », formules montrées en image |
+
+Le produit s'appelle maintenant « Harnais anti-traction au prénom de votre chien ». « Liseré » est devenu « coutures réfléchissantes » partout. Achat du harnais seul et du pack refait en entier sur l'aperçu, téléphone et ordinateur : prénom, couleur, formule, erreurs et panier corrects, aucune erreur de page, rien qui déborde. Fiche plus longue sur téléphone (7,7 écrans au lieu de 5,7) à cause de la comparaison ; le bouton d'achat y reste toujours visible.
+
+Restent à remplacer avant l'ouverture à tous : les images du harnais, par de vraies photos du modèle vendu.
+
 ## 28 décembre 2026 : installé sur la vraie boutique
 
 | Vérifié sur Shopify | Résultat |
@@ -41,7 +57,7 @@ Tout ce qui suit a été écrit avant l'installation.
 
 **Comment j'ai testé.** Je n'avais pas encore votre boutique. J'ai donc reproduit localement les pages, le panier, les remises et les formulaires de Shopify, puis j'ai cliqué partout avec un vrai navigateur : Chrome en téléphone et en ordinateur, et le moteur de Safari. Ce que la page affiche, demande et envoie est vérifié pour de bon. Ce que Shopify calcule de son côté, comme les remises, est imité d'après sa documentation : à confirmer une fois la boutique ouverte.
 
-## Le nouveau parcours
+## Le parcours du 26 décembre, revu depuis (voir le 29)
 
 En haut de chaque page, quatre étapes : prénom, taille, mini-jeu, panier. Un gros bouton par page, qui mène à la suivante.
 

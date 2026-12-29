@@ -33,7 +33,7 @@
   assign petits = 'moka;-446 -884 940 900|ruby;-390 -734 783 750|gina;-281 -609 653 625|max;-281 -544 585 560|oslo;-180 -434 470 450' | split: '|'
   assign palier_1 = settings.palier_1 | times: 100
   if perso
-    assign vues = 'harnais,film-1,face,plaque-prenom,film-7,meute1,film-4,meute2,film-3,pack,film-6,film-5'
+    assign vues = 'harnais,face,meute1,film-1,pack'
   elsif plaque_seule
     assign vues = 'plaque,plaque-prenom,film-3'
   elsif product.tags contains 'laisse'
@@ -96,9 +96,13 @@
       </div>
     </div>
     <div class="achat">
-      <h1 class="achat__titre">{{ product.title | escape }}</h1>
+      <h1 class="achat__titre">{{ product.title | escape | replace: 'anti-traction', '<span>anti-traction</span>' }}</h1>
       <p class="achat__prix"><strong data-prix>{% render 'prix', centimes: premiere.price %}</strong>{% if premiere.compare_at_price > premiere.price %} <s>{% render 'prix', centimes: premiere.compare_at_price %}</s>{% endif %} <span>{{ section.settings.note_prix | escape }}</span></p>
-      {%- if product.metafields.descriptions.subtitle != blank -%}<p class="achat__sous">{{ product.metafields.descriptions.subtitle | escape }}</p>{%- elsif perso -%}<p class="achat__sous">{{ section.settings.resume }}</p>{%- endif -%}
+      {%- if product.metafields.descriptions.subtitle != blank -%}<p class="achat__sous">{{ product.metafields.descriptions.subtitle | escape }}</p>{%- elsif perso -%}
+        <ul class="liste achat__atouts" role="list">
+          {%- for i in (1..3) -%}{%- assign atout = 'atout_' | append: i -%}{%- if section.settings[atout] != blank -%}<li>{% render 'icone', nom: 'coche' %}<span>{{ section.settings[atout] }}</span></li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
       {%- form 'product', product, id: 'achat', class: 'achat__formulaire' -%}
         <input type="hidden" name="id" value="{{ premiere.id }}" data-id>
         {%- unless product.has_only_default_variant -%}
@@ -117,11 +121,11 @@
                     {%- endfor -%}
                   </div>
                 {%- elsif cle == 'formule' -%}
-                  <legend>{{ option.name }}</legend>
+                  <legend>Le harnais seul, ou le pack ?</legend>
                   <div class="formules">
                     {%- for valeur in option.values -%}
                       {%- assign v = product.variants | where: 'option1', valeur | first -%}
-                      <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span><strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small>{% if valeur contains 'Pack' %}<span class="formule-choix__plus">{% if gain_pack > 0 %}<em>{% render 'prix', centimes: gain_pack %} de moins qu’à l’unité</em>{% endif %}{% if settings.paliers_actifs and v.price >= palier_1 %}<em>3e plaque offerte, mot au choix</em>{% endif %}</span>{% endif %}</span></label>
+                      <label class="formule-choix"><input type="radio" name="option-formule" value="{{ valeur | escape }}" data-option="{{ position }}" data-formule {% if option.selected_value == valeur %}checked{% endif %}><span>{% if perso %}{%- assign vue_formule = 'harnais' -%}{%- if valeur contains 'Pack' -%}{%- assign vue_formule = 'pack' -%}{%- endif -%}<i>{% render 'vue', type: vue_formule, couleur: couleur, sizes: '84px' %}</i>{% endif %}<strong>{{ valeur }}</strong><b>{% render 'prix', centimes: v.price %}</b><small>{% if valeur contains 'Pack' %}Harnais, laisse assortie et plaque avec votre numéro{% else %}Harnais et plaque à son prénom{% endif %}</small>{% if valeur contains 'Pack' %}<span class="formule-choix__plus">{% if gain_pack > 0 %}<em>{% render 'prix', centimes: gain_pack %} de moins qu’à l’unité</em>{% endif %}{% if settings.paliers_actifs and v.price >= palier_1 %}<em>3e plaque offerte, mot au choix</em>{% endif %}</span>{% endif %}</span></label>
                     {%- endfor -%}
                   </div>
                 {%- elsif cle == 'taille' -%}
@@ -226,7 +230,9 @@
   "name": "Fiche produit",
   "settings": [
     { "type": "text", "id": "note_prix", "label": "Après le prix", "default": "Livraison comprise en France" },
-    { "type": "inline_richtext", "id": "resume", "label": "Résumé du harnais", "default": "Attache sur le poitrail et dans le dos, liseré réfléchissant, poignée, plaque à son prénom." },
+    { "type": "inline_richtext", "id": "atout_1", "label": "Première raison", "default": "<strong>Il tire moins :</strong> la laisse s’accroche devant et le ramène vers vous" },
+    { "type": "inline_richtext", "id": "atout_2", "label": "Deuxième raison", "default": "<strong>Son prénom en grand</strong> sur le côté, jusqu’à 12 caractères" },
+    { "type": "inline_richtext", "id": "atout_3", "label": "Troisième raison", "default": "<strong>Une poignée dans le dos</strong> pour le retenir, et le cou libre" },
     { "type": "checkbox", "id": "apercu", "label": "Garder l’aperçu du prénom en première image", "default": true, "info": "Même quand vous ajoutez vos propres photos au produit." }
   ],
   "blocks": [

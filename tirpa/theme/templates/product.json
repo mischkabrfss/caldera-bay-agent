@@ -15,7 +15,7 @@
           "type": "volet",
           "settings": {
             "titre": "Matière et entretien",
-            "texte": "<p>Maille respirante rembourrée, sangles en nylon, boucles en plastique, anneaux en métal, liseré réfléchissant. Lavage à la main, séchage à l’air libre, plaques retirées.</p>",
+            "texte": "<p>Sangles en nylon, dos rembourré en maille respirante, coutures réfléchissantes, anneaux en métal, boucles en plastique. Lavage à la main, séchage à l’air libre, plaques retirées.</p>",
             "cible": "harnais"
           }
         },
@@ -31,7 +31,7 @@
           "type": "volet",
           "settings": {
             "titre": "Ce qu’il fait, ce qu’il ne fait pas",
-            "texte": "<p><strong>Il fait</strong></p><ul><li>Il réduit la traction quand la laisse est accrochée au poitrail.</li><li>Il laisse le cou libre.</li><li>Il se voit le soir grâce à son liseré réfléchissant.</li></ul><p><strong>Il ne fait pas</strong></p><ul><li>Il n’éduque pas votre chien à votre place.</li><li>Il n’est pas prévu pour la voiture, le canicross ou le traîneau.</li><li>Sa poignée sert à retenir, pas à soulever.</li></ul><p><strong>Avant chaque sortie</strong></p><p>Vérifiez les boucles, les coutures et les anneaux. Retirez-le quand votre chien est seul.</p>",
+            "texte": "<p><strong>Il fait</strong></p><ul><li>Il réduit la traction quand la laisse est accrochée au poitrail.</li><li>Il laisse le cou libre.</li><li>Ses coutures réfléchissantes renvoient la lumière le soir.</li></ul><p><strong>Il ne fait pas</strong></p><ul><li>Il n’éduque pas votre chien à votre place.</li><li>Il n’est pas prévu pour la voiture, le canicross ou le traîneau.</li><li>Sa poignée sert à retenir, pas à soulever.</li></ul><p><strong>Avant chaque sortie</strong></p><p>Vérifiez les boucles, les coutures et les anneaux. Retirez-le quand votre chien est seul.</p>",
             "cible": "harnais"
           }
         }
@@ -44,6 +44,44 @@
       ],
       "settings": {}
     },
+    "solution": {
+      "type": "solution",
+      "blocks": {
+        "raison1": {
+          "type": "raison",
+          "settings": {
+            "titre": "La laisse s’accroche devant",
+            "texte": "Dans le dos, elle lui donne un appui pour tirer. Sur le poitrail, elle le fait tourner vers vous : tirer ne l’aide plus à avancer."
+          }
+        },
+        "raison2": {
+          "type": "raison",
+          "settings": {
+            "titre": "Rien ne serre son cou",
+            "texte": "Le harnais s’appuie sur le poitrail et le dos. Quand il tire, son cou reste libre."
+          }
+        },
+        "raison3": {
+          "type": "raison",
+          "settings": {
+            "titre": "Son prénom se lit de loin",
+            "texte": "Une plaque sur le côté, avec les accents. Elle s’accroche, se retire, et vous la gardez si vous changez de taille."
+          }
+        }
+      },
+      "block_order": [
+        "raison1",
+        "raison2",
+        "raison3"
+      ],
+      "settings": {
+        "film": ""
+      }
+    },
+    "comparatif": {
+      "type": "comparatif",
+      "settings": {}
+    },
     "faq": {
       "type": "faq",
       "blocks": {
@@ -52,7 +90,7 @@
           "settings": {
             "question": "Il va vraiment arrêter de tirer ?",
             "reponse": "<p>Il tirera moins dès que la laisse est accrochée au poitrail, parce que tirer le fait pivoter au lieu d’avancer. Pour qu’il apprenne à marcher à côté de vous, ajoutez quelques minutes d’exercice par jour et des récompenses.</p>",
-            "film": "video-1"
+            "harnais": true
           }
         },
         "question2": {
@@ -60,7 +98,8 @@
           "settings": {
             "question": "Comment choisir la taille ?",
             "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>",
-            "film": "video-5"
+            "film": "video-5",
+            "harnais": true
           }
         },
         "question3": {
@@ -68,15 +107,15 @@
           "settings": {
             "question": "C’est long à mettre ?",
             "reponse": "<p>Non : la tête, la boucle, et dehors. La première fois, réglez les sangles pour que deux doigts passent entre le harnais et le poil.</p>",
-            "film": "video-7"
+            "harnais": true
           }
         },
         "question4": {
           "type": "question",
           "settings": {
-            "question": "On le voit la nuit ?",
-            "reponse": "<p>Oui, son liseré renvoie la lumière des phares et des lampes. Il ne brille pas tout seul : sans lumière, il reste discret.</p>",
-            "film": "video-4"
+            "question": "Que peut-on écrire sur la plaque ?",
+            "reponse": "<p>Douze caractères : lettres, accents, chiffres, espace, tiret et apostrophe. Avec le Pack Balade, la deuxième plaque porte votre numéro de téléphone.</p>",
+            "harnais": true
           }
         },
         "question5": {
@@ -84,7 +123,8 @@
           "settings": {
             "question": "Et s’il se perd ?",
             "reponse": "<p>Avec le Pack Balade, votre numéro est écrit sur la deuxième plaque : celui qui le trouve vous appelle. La plaque ne remplace pas la puce ou le tatouage, obligatoires en France.</p>",
-            "film": "video-3"
+            "film": "video-3",
+            "harnais": true
           }
         },
         "question6": {
@@ -116,6 +156,8 @@
   },
   "order": [
     "produit",
+    "solution",
+    "comparatif",
     "faq"
   ]
 }

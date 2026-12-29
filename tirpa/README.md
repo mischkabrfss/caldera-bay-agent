@@ -2,7 +2,7 @@
 
 | Fichier | À quoi il sert |
 | --- | --- |
-| `tirpa-theme.zip` | le thème complet, à importer tel quel : six couleurs, 24 portraits, huit films, chemin d'achat en quatre étapes, mini-jeu du Nouvel An, paliers |
+| `tirpa-theme.zip` | le thème complet, à importer tel quel : six couleurs, 24 portraits, huit films, mini-jeu du Nouvel An, paliers |
 | `tirpa-produits.csv` | les 3 produits et leurs 67 variantes |
 | `installation/` | les commandes Shopify déjà écrites et l'automatisme qui vérifie les prénoms |
 | `videos/` | les 8 films verticaux, sans voix, pour TikTok, Reels et Shorts |
@@ -117,7 +117,7 @@ Le thème publie en plus `tirpa_prenom` (un prénom est écrit), `tirpa_code` (u
 
 ## 6. Essais avant de publier
 
-D'abord, sur un téléphone, suivre le chemin du haut sans rien taper d'autre que le prénom : accueil, fiche, mini-jeu, panier. Puis :
+D'abord, sur un téléphone, aller au panier sans rien taper d'autre que le prénom : accueil, fiche, panier, puis par le mini-jeu. Puis :
 
 1. Fiche du harnais : prénom, Kaki, M, Pack Balade, numéro. Panier : 54,90 €, plaque offerte proposée. L'ajouter : sa ligne tombe à 0 €.
 2. Un deuxième pack : 109,80 € moins 10 €, soit 99,80 €.

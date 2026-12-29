@@ -154,7 +154,7 @@
     const s = $('[data-suite]', aide), n = noms.length === 1 ? noms[0] : '';
     $('[data-reponse]', aide).textContent = insecable(texte);
     $$('[data-taille-de]').forEach((x) => x.classList.toggle('choisi', noms.includes(x.dataset.tailleDe)));
-    if (s.dataset.lien) { s.href = s.dataset.lien + (n ? `?taille=${encodeURIComponent(n)}` : ''); s.textContent = n ? `Créer son harnais en ${n}` : 'Créer son harnais'; }
+    if (s.dataset.lien) { s.href = s.dataset.lien + (n ? `?taille=${encodeURIComponent(n)}` : ''); s.textContent = n ? `Choisir son harnais en ${n}` : 'Choisir son harnais'; }
     else { s.hidden = !n || mesure; s.textContent = `Prendre le ${n}`; s.dataset.taille = n; }
   };
   const race = (champ) => {

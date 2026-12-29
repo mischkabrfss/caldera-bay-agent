@@ -12,8 +12,49 @@
       "type": "mesure",
       "settings": {}
     },
-    "meute": {
-      "type": "meute",
+    "videos": {
+      "type": "videos",
+      "blocks": {
+        "clip2": {
+          "type": "clip",
+          "settings": {
+            "titre": "Quelle taille ?",
+            "texte": "Un mètre ruban, trente secondes.",
+            "fichier": "video-5"
+          }
+        },
+        "clip6": {
+          "type": "clip",
+          "settings": {
+            "titre": "Et s’il se perd ?",
+            "texte": "Un numéro sur la plaque, un coup de fil.",
+            "fichier": "video-3"
+          }
+        },
+        "clip8": {
+          "type": "clip",
+          "settings": {
+            "titre": "Quelles couleurs ?",
+            "texte": "Six, et son prénom sur chacune.",
+            "fichier": "video-2"
+          }
+        },
+        "clip3": {
+          "type": "clip",
+          "settings": {
+            "titre": "Bonne année, Nala !",
+            "texte": "Minuit, un feu d’artifice, et son prénom.",
+            "fichier": "video-8",
+            "saison": true
+          }
+        }
+      },
+      "block_order": [
+        "clip2",
+        "clip6",
+        "clip8",
+        "clip3"
+      ],
       "settings": {}
     },
     "honnete": {
@@ -34,7 +75,7 @@
         "oui3": {
           "type": "oui",
           "settings": {
-            "texte": "Il se voit le soir grâce à son liseré réfléchissant."
+            "texte": "Ses coutures réfléchissantes renvoient la lumière le soir."
           }
         },
         "oui4": {
@@ -89,7 +130,7 @@
     "infos",
     "attache",
     "mesure",
-    "meute",
+    "videos",
     "honnete",
     "final"
   ]

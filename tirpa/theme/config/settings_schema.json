@@ -25,6 +25,18 @@
     ]
   },
   {
+    "name": "Navigation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "chemin",
+        "label": "Afficher les étapes de l’achat en haut des pages",
+        "default": false,
+        "info": "Prénom, taille, mini-jeu, panier, avec le chien qui avance."
+      }
+    ]
+  },
+  {
     "name": "Produits",
     "settings": [
       {
@@ -63,7 +75,7 @@
         "type": "textarea",
         "id": "offres",
         "label": "Une offre par ligne : début | fin | code | remise | dès € | titre | phrase | décor",
-        "default": "2026-12-26 | 2027-01-10 | JEU | 15 % | 50 | Les 12 coups de Tirpa | Douze secondes, une pluie de friandises, et votre chien au milieu. | feux\n2027-02-01 | 2027-02-14 | COEUR | 5 | 50 | Le grand amour a quatre pattes | Celui qui vous attend derrière la porte mérite un cadeau. |\n2027-07-01 | 2027-07-31 | VACANCES | 5 | 50 | Il part avec vous | Son prénom sur le dos, votre numéro à côté : prêt pour la route. |\n2027-08-24 | 2027-08-28 | JOURNEEDUCHIEN | 5 | 50 | C’est sa journée | Le 26 août, on fête les chiens. Le vôtre d’abord. |\n2027-10-25 | 2027-10-31 | OUAF | 5 | 50 | Même pas peur du noir | Son liseré brille dans les phares. Lui, il n’a rien remarqué. |\n2027-11-26 | 2027-11-29 | NOIR | 5 | 50 | Le week-end des promeneurs | Quatre jours, un code, rien à calculer. |\n2027-12-01 | 2027-12-24 | HIVER | 5 | 50 | Il fait froid, il est content | Un manteau pour vous, un harnais pour lui. |",
+        "default": "2026-12-26 | 2027-01-10 | JEU | 15 % | 50 | Les 12 coups de Tirpa | Douze secondes, une pluie de friandises, et votre chien au milieu. | feux\n2027-02-01 | 2027-02-14 | COEUR | 5 | 50 | Le grand amour a quatre pattes | Celui qui vous attend derrière la porte mérite un cadeau. |\n2027-07-01 | 2027-07-31 | VACANCES | 5 | 50 | Il part avec vous | Son prénom sur le dos, votre numéro à côté : prêt pour la route. |\n2027-08-24 | 2027-08-28 | JOURNEEDUCHIEN | 5 | 50 | C’est sa journée | Le 26 août, on fête les chiens. Le vôtre d’abord. |\n2027-10-25 | 2027-10-31 | OUAF | 5 | 50 | Même pas peur du noir | Ses coutures brillent dans les phares. Lui, il n’a rien remarqué. |\n2027-11-26 | 2027-11-29 | NOIR | 5 | 50 | Le week-end des promeneurs | Quatre jours, un code, rien à calculer. |\n2027-12-01 | 2027-12-24 | HIVER | 5 | 50 | Il fait froid, il est content | Un manteau pour vous, un harnais pour lui. |",
         "info": "Dates en AAAA-MM-JJ, fin comprise. Hors des dates, l’offre et son décor disparaissent tout seuls. Remise : 5 pour 5 €, 10 % pour un pourcentage. Code JEU : lance le mini-jeu. Décor : feux, ou rien."
       },
       {

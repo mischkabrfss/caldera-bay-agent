@@ -1,4 +1,4 @@
-{%- comment -%} Sur la laisse et la plaque, les questions à film, qui parlent du harnais, ne sortent pas {%- endcomment -%}
+{%- comment -%} Sur la laisse et la plaque, les questions qui ne parlent que du harnais ne sortent pas {%- endcomment -%}
 {%- assign autre = false -%}
 {%- if product != blank -%}{%- unless product.tags contains 'personnalisable' -%}{%- assign autre = true -%}{%- endunless -%}{%- endif -%}
 {%- assign suite = false -%}
@@ -12,7 +12,7 @@
     <div class="faq__liste">
       {%- for block in section.blocks -%}
         {%- assign film = block.settings.film | strip -%}
-        {%- if autre and film != blank -%}{%- continue -%}{%- endif -%}
+        {%- if autre and film != blank or autre and block.settings.harnais -%}{%- continue -%}{%- endif -%}
         <details class="pli" name="faq-{{ section.id }}" {{ block.shopify_attributes }}>
           <summary>{{ block.settings.question | escape }}{% render 'icone', nom: 'plus' %}</summary>
           {%- if film != blank -%}
@@ -25,7 +25,7 @@
     </div>
   </div>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{%- if autre and block.settings.film != blank -%}{%- continue -%}{%- endif -%}{%- if suite -%},{%- endif -%}{%- assign suite = true -%}{"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.reponse | strip_html | json }}}}{%- endfor -%}]}
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{%- if autre and block.settings.film != blank or autre and block.settings.harnais -%}{%- continue -%}{%- endif -%}{%- if suite -%},{%- endif -%}{%- assign suite = true -%}{"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.reponse | strip_html | json }}}}{%- endfor -%}]}
   </script>
 </section>
 {% schema %}
@@ -39,7 +39,8 @@
     { "type": "question", "name": "Question", "settings": [
       { "type": "text", "id": "question", "label": "Question", "default": "Votre question" },
       { "type": "richtext", "id": "reponse", "label": "Réponse", "default": "<p>Votre réponse.</p>" },
-      { "type": "text", "id": "film", "label": "Film dans la réponse", "info": "De video-1 à video-8. Laissez vide pour ne rien montrer." }
+      { "type": "text", "id": "film", "label": "Film dans la réponse", "info": "De video-1 à video-8. Laissez vide pour ne rien montrer." },
+      { "type": "checkbox", "id": "harnais", "label": "Ne parle que du harnais", "default": false, "info": "Cachée sur la fiche de la laisse et de la plaque." }
     ] }
   ],
   "presets": [{ "name": "Questions", "blocks": [{ "type": "question" }, { "type": "question" }] }]

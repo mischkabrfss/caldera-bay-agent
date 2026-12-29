@@ -44,7 +44,7 @@
   <a class="evitement" href="#contenu">Aller au contenu</a>
   {% render 'fil' %}
   {% sections 'header-group' %}
-  {%- if ici != blank -%}{% render 'chemin', ici: ici, offre: offre %}{%- endif -%}
+  {%- if settings.chemin and ici != blank -%}{% render 'chemin', ici: ici, offre: offre %}{%- endif -%}
   <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
   {% sections 'footer-group' %}
   {% section 'cart-drawer' %}
