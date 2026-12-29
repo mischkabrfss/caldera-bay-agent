@@ -44,38 +44,52 @@
       ],
       "settings": {}
     },
-    "solution": {
-      "type": "solution",
+    "films": {
+      "type": "videos",
       "blocks": {
-        "raison1": {
-          "type": "raison",
+        "film1": {
+          "type": "clip",
           "settings": {
-            "titre": "La laisse s’accroche devant",
-            "texte": "Dans le dos, elle lui donne un appui pour tirer. Sur le poitrail, elle le fait tourner vers vous : tirer ne l’aide plus à avancer."
+            "titre": "Il tire ? Il revient vers vous",
+            "texte": "Accrochée devant, la laisse le fait tourner. Tirer ne l’aide plus à avancer.",
+            "fichier": "video-1"
           }
         },
-        "raison2": {
-          "type": "raison",
+        "film2": {
+          "type": "clip",
           "settings": {
-            "titre": "Rien ne serre son cou",
-            "texte": "Le harnais s’appuie sur le poitrail et le dos. Quand il tire, son cou reste libre."
+            "titre": "Sa taille en une minute",
+            "texte": "Un mètre ruban derrière les pattes avant. Entre deux tailles, la plus grande.",
+            "fichier": "video-5"
           }
         },
-        "raison3": {
-          "type": "raison",
+        "film3": {
+          "type": "clip",
           "settings": {
-            "titre": "Son prénom se lit de loin",
-            "texte": "Une plaque sur le côté, avec les accents. Elle s’accroche, se retire, et vous la gardez si vous changez de taille."
+            "titre": "Perdu ? On vous appelle",
+            "texte": "Dans le Pack Balade, la deuxième plaque porte votre numéro.",
+            "fichier": "video-3"
+          }
+        },
+        "film4": {
+          "type": "clip",
+          "settings": {
+            "titre": "Six couleurs, un prénom",
+            "texte": "La plaque se retire : vous la gardez si vous changez de taille.",
+            "fichier": "video-2"
           }
         }
       },
       "block_order": [
-        "raison1",
-        "raison2",
-        "raison3"
+        "film1",
+        "film2",
+        "film3",
+        "film4"
       ],
       "settings": {
-        "film": ""
+        "titre": "Regardez comme c’est simple",
+        "texte": "Quatre petits films, une question chacun.",
+        "fond": "sur-monde"
       }
     },
     "comparatif": {
@@ -98,7 +112,6 @@
           "settings": {
             "question": "Comment choisir la taille ?",
             "reponse": "<p>Mesurez son tour de poitrine derrière les pattes avant. Entrez le chiffre sur la fiche du harnais : la taille se choisit toute seule. Entre deux, prenez la plus grande.</p>",
-            "film": "video-5",
             "harnais": true
           }
         },
@@ -123,7 +136,6 @@
           "settings": {
             "question": "Et s’il se perd ?",
             "reponse": "<p>Avec le Pack Balade, votre numéro est écrit sur la deuxième plaque : celui qui le trouve vous appelle. La plaque ne remplace pas la puce ou le tatouage, obligatoires en France.</p>",
-            "film": "video-3",
             "harnais": true
           }
         },
@@ -156,7 +168,7 @@
   },
   "order": [
     "produit",
-    "solution",
+    "films",
     "comparatif",
     "faq"
   ]

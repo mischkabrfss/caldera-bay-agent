@@ -18,6 +18,21 @@ Le produit s'appelle maintenant « Harnais anti-traction au prénom de votre chi
 
 Restent à remplacer avant l'ouverture à tous : les images du harnais, par de vraies photos du modèle vendu.
 
+## 29 décembre 2026, plus tard : la page produit
+
+Demande : un meilleur carrousel, sans mélanger photos et films, en gardant notre patte.
+
+| Quoi | Maintenant |
+| --- | --- |
+| Photos | cinq, sans film au milieu, chacune avec sa légende ; toutes visibles d'un coup sur ordinateur, à glisser sur téléphone |
+| Films | leur propre section sous l'achat, quatre films, une question chacun |
+| Prénom | on le tape sur la plaque elle-même : sur téléphone, la photo n'était plus à l'écran au moment d'écrire |
+| Taille | chiens plus grands et à la même échelle, debout sur leur taille ; le tour de poitrine et le poids s'écrivent au choix |
+| Barre d'achat du téléphone | elle rappelle le prénom, la couleur et la taille |
+| Mini-jeu | après les volets, plus juste sous le bouton d'achat |
+
+Vérifié sur l'aperçu : achat du harnais et du pack sur téléphone et ordinateur, prénom de douze lettres, aide à la taille par la race, films, six couleurs, fiches laisse et plaque, écrans de 320 à 1920 pixels. Aucune erreur, rien qui déborde. Fiche : 8,2 écrans sur téléphone, 6,9 sur ordinateur.
+
 ## 28 décembre 2026 : installé sur la vraie boutique
 
 | Vérifié sur Shopify | Résultat |

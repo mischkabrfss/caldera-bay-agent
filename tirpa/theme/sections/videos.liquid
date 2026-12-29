@@ -7,8 +7,15 @@
   if offre contains '|feux|'
     assign feux = true
   endif
+  assign montre = true
+  if product != blank
+    unless product.tags contains 'personnalisable'
+      assign montre = false
+    endunless
+  endif
 -%}
-<t-videos class="videos sur-nuit coupe bande" id="videos">
+{%- if montre -%}
+<t-videos class="videos {{ section.settings.fond }} coupe bande" id="videos">
   <div class="page videos__tete">
     <div>
       <h2 class="titre">{{ section.settings.titre | escape }}</h2>
@@ -38,12 +45,14 @@
     <div class="fleches"><button class="rond" type="button" data-pas="-1">{% render 'icone', nom: 'precedent' %}<span class="cache">Vidéo précédente</span></button><button class="rond" type="button" data-pas="1">{% render 'icone', nom: 'suivant' %}<span class="cache">Vidéo suivante</span></button></div>
   </div>
 </t-videos>
+{%- endif -%}
 {% schema %}
 {
   "name": "Carrousel de vidéos",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Une question, un film" },
-    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Pas une parole, que des aboiements. Montez le son." }
+    { "type": "inline_richtext", "id": "texte", "label": "Texte", "default": "Pas une parole, que des aboiements. Montez le son." },
+    { "type": "select", "id": "fond", "label": "Fond", "options": [{ "value": "sur-nuit", "label": "Nuit" }, { "value": "sur-monde", "label": "Couleur choisie" }, { "value": "sur-clair", "label": "Couleur claire" }], "default": "sur-nuit" }
   ],
   "blocks": [
     { "type": "clip", "name": "Vidéo", "settings": [

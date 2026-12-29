@@ -66,7 +66,7 @@
     if (Chien.prenom !== nom) { Chien.prenom = nom; Chien.actualise(); }
     $$('[data-champ=prenom]', zone).forEach((c) => {
       if (c !== document.activeElement && c.value !== etat.prenom) c.value = etat.prenom;
-      const n = c.parentNode.querySelector('[data-compte]'); if (n) n.textContent = c.value.length;
+      const n = c.parentNode.querySelector('[data-compte]'); if (n) n.textContent = c.value.length; c.style.setProperty('--n', Math.max(c.value.length, 5));
     });
     $$('[data-champ=tel]', zone).forEach((c) => { if (c !== document.activeElement && c.value !== etat.tel) c.value = etat.tel; });
   };
@@ -565,7 +565,7 @@
       if (zone) { zone.hidden = !pack; const t = $('input', zone); t.disabled = !pack; t.required = pack; }
       if (champ?.dataset.formule !== undefined) { etat.formule = pack ? 'pack' : 'harnais'; garde(); this.va(pack ? 'pack' : 'harnais'); }
       if (champ?.name === 'option-taille') { etat.taille = champ.value; garde(); }
-      if (champ?.dataset.champ === 'couleur' && !/harnais|face|pack|laisse|meute/.test(this.vue || 'harnais')) this.va('harnais');
+      if (champ?.dataset.champ === 'couleur' && !/harnais|face|chien|plaque|pack|laisse/.test(this.vue || 'harnais')) this.va('harnais');
       this.resume();
     }
     resume() {
@@ -573,18 +573,22 @@
       const fait = { prenom: $('[data-champ=prenom]', this)?.value.trim(), tel: telBon($('[data-champ=tel]', this)?.value || '') }, G = $$('[data-groupe]', this).filter((g) => !g.hidden);
       G.forEach((g) => { const n = g.dataset.groupe; g.classList.toggle('fait', !!(n in fait ? fait[n] : $('input:checked', g))); });
       G.forEach((g, i) => g.classList.toggle('ici', i === G.findIndex((x) => !x.classList.contains('fait'))));
+      const nom = etat.prenom.trim(), barre = $('[data-barre-nom]', this), dit = $('[data-taille-dit]', this);
+      if (barre && $('[data-champ=prenom]', this)) { barre.dataset.nom ||= barre.textContent; barre.textContent = nom || taille ? [nom, couleur?.toLowerCase(), taille].filter(Boolean).join(', ') : barre.dataset.nom; }
+      if (dit) { dit.dataset.nom ||= dit.textContent; dit.textContent = $('input[name=option-taille]:checked', this)?.dataset.dit || dit.dataset.nom; }
       if (!r) return;
       r.hidden = !(etat.prenom && taille); r.textContent = r.hidden ? '' : `Relisez\u00a0: ${etat.prenom.trim()}, ${couleur ? couleur.toLowerCase() + ', ' : ''}taille ${taille}.`;
     }
     galerie() {
-      const piste = $('.galerie__piste', this), boutons = $$('[data-va]', this);
-      this.piste = piste; if (!piste) return;
-      const marque = (v) => { this.vue = v; boutons.forEach((b) => { const ici = b.dataset.va === v, r = b.parentNode; b.setAttribute('aria-current', ici); if (ici && r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: immobile() ? 'instant' : 'smooth' }); }); };
-      const guette = new IntersectionObserver((L) => L.forEach((x) => { if (x.isIntersecting) marque(x.target.dataset.vue); }), { root: piste, threshold: .6 });
-      $$('[data-vue]', piste).forEach((v) => guette.observe(v));
-      boutons.forEach((b) => b.addEventListener('click', () => this.va(b.dataset.va)));
+      const piste = this.piste = $('.galerie__piste', this), bas = $('[data-galerie-bas]', this); if (!piste) return;
+      const vues = [...piste.children];
+      const dit = () => {
+        const i = piste.scrollLeft > piste.scrollWidth - piste.clientWidth - 6 && piste.scrollLeft > 0 ? vues.length - 1 : vues.reduce((m, v, k) => (Math.abs(v.offsetLeft - vues[0].offsetLeft - piste.scrollLeft) < Math.abs(vues[m].offsetLeft - vues[0].offsetLeft - piste.scrollLeft) ? k : m), 0);
+        this.vue = vues[i].dataset.vue; $('i', bas).style.transform = `scaleX(${(i + 1) / vues.length})`; $('b', bas).textContent = `${i + 1} sur ${vues.length}`;
+      };
+      bas.hidden = vues.length < 2; piste.addEventListener('scroll', dit, { passive: true }); dit();
     }
-    va(nom, behavior = immobile() ? 'instant' : 'smooth') { const v = $(`[data-vue="${nom}"]`, this.piste); if (v) this.piste.scrollTo({ left: v.offsetLeft - this.piste.offsetLeft, behavior }); }
+    va(nom, behavior = immobile() ? 'instant' : 'smooth') { const v = $(`[data-vue="${nom}"]`, this.piste); if (v) this.piste.scrollTo({ left: v.offsetLeft - this.piste.firstElementChild.offsetLeft, behavior }); }
     delai() {
       const d = $('[data-delai]', this); if (!d) return;
       const jour = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x; }, a = jour(+d.dataset.min), b = jour(+d.dataset.max), dit = (x, o) => x.toLocaleDateString('fr-FR', o).replace(/^1(?= |$)/, '1er');

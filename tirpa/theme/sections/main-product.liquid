@@ -30,12 +30,12 @@
     endif
   endif
   assign lignes = settings.tailles | newline_to_br | split: '<br />'
-  assign petits = 'moka;-446 -884 940 900|ruby;-390 -734 783 750|gina;-281 -609 653 625|max;-281 -544 585 560|oslo;-180 -434 470 450' | split: '|'
+  assign gabarits = 'moka;-192 -341 432 357;1.21;30|ruby;-261 -347 524 363;1.443;44|gina;-150 -376 391 392;.997;46|max;-274 -392 570 407;1.4;80|oslo;-166 -425 442 441;1.002;82' | split: '|'
   assign palier_1 = settings.palier_1 | times: 100
   if perso
-    assign vues = 'harnais,face,meute1,film-1,pack'
+    assign vues = 'harnais,face,chien,plaque-prenom,pack'
   elsif plaque_seule
-    assign vues = 'plaque,plaque-prenom,film-3'
+    assign vues = 'plaque,plaque-prenom'
   elsif product.tags contains 'laisse'
     assign vues = 'laisse,pack'
   else
@@ -55,18 +55,16 @@
 -%}
 <t-produit class="produit" data-url="{{ product.url }}">
   <div class="page produit__grille">
-    <div class="galerie" data-galerie>
-      <ul class="galerie__piste" role="list" tabindex="0" aria-label="Photos et films du produit">
+    <div class="galerie">
+      <ul class="galerie__piste" role="list" tabindex="0" aria-label="Photos du produit">
         {%- if photos > 0 or vues.size == 0 and product.media.size > 0 -%}
-          {%- if perso and section.settings.apercu -%}
-            <li class="galerie__vue" data-vue="harnais">{% render 'vue', type: 'harnais', couleur: couleur, sizes: '(min-width: 990px) 52vw, 100vw', priorite: true %}</li>
-          {%- endif -%}
+          {%- if perso and section.settings.apercu -%}{% render 'galerie-vue', vue: 'harnais', couleur: couleur, premier: true, champ: 'prenom-achat' %}{%- endif -%}
           {%- for media in product.media -%}
             {%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}
-            <li class="galerie__vue" data-vue="{{ media.id }}">
+            <li class="galerie__vue galerie__vue--photo" data-vue="{{ media.id }}">
               {%- case media.media_type -%}
                 {%- when 'image' -%}
-                  {{ media | image_url: width: 1500 | image_tag: widths: '480, 760, 1080, 1500', sizes: '(min-width: 990px) 52vw, 100vw', loading: 'lazy' }}
+                  {{ media | image_url: width: 1500 | image_tag: widths: '480, 760, 1080, 1500', sizes: '(min-width: 990px) 52vw, 96vw', loading: 'lazy' }}
                 {%- when 'external_video' -%}
                   {{ media | external_video_tag }}
                 {%- when 'video' -%}
@@ -76,24 +74,17 @@
               {%- endcase -%}
             </li>
           {%- endfor -%}
-          {%- if perso -%}{%- for vue in vues -%}{%- if vue contains 'film' -%}{% render 'galerie-vue', vue: vue %}{%- endif -%}{%- endfor -%}{%- endif -%}
         {%- elsif vues.size > 0 -%}
-          {%- for vue in vues -%}{%- assign premier = forloop.first -%}{% render 'galerie-vue', vue: vue, couleur: couleur, premier: premier %}{%- endfor -%}
+          {%- for vue in vues -%}
+            {%- assign premier = forloop.first -%}{%- assign champ = '' -%}
+            {%- if premier and perso -%}{%- assign champ = 'prenom-achat' -%}{%- endif -%}
+            {% render 'galerie-vue', vue: vue, couleur: couleur, premier: premier, champ: champ %}
+          {%- endfor -%}
         {%- else -%}
           <li class="galerie__vue">{{ 'product-1' | placeholder_svg_tag }}</li>
         {%- endif -%}
       </ul>
-      <div class="galerie__vignettes" data-vignettes>
-        {%- if photos > 0 or vues.size == 0 and product.media.size > 0 -%}
-          {%- if perso and section.settings.apercu -%}<button type="button" data-va="harnais"><span class="cache">Aperçu avec le prénom</span>{% render 'vue', type: 'harnais', couleur: couleur, sizes: '84px' %}</button>{%- endif -%}
-          {%- if photos > 1 or perso or photos == 0 and product.media.size > 1 -%}
-            {%- for media in product.media -%}{%- if photos > 0 and media.alt contains 'Aperçu' -%}{%- continue -%}{%- endif -%}<button type="button" data-va="{{ media.id }}"><span class="cache">Photo {{ forloop.index }}</span>{{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy' }}</button>{%- endfor -%}
-          {%- endif -%}
-          {%- if perso -%}{%- for vue in vues -%}{%- if vue contains 'film' -%}{% render 'galerie-vue', vue: vue, mini: true %}{%- endif -%}{%- endfor -%}{%- endif -%}
-        {%- elsif vues.size > 1 -%}
-          {%- for vue in vues -%}{%- assign rang = forloop.index -%}{% render 'galerie-vue', vue: vue, couleur: couleur, mini: true, rang: rang %}{%- endfor -%}
-        {%- endif -%}
-      </div>
+      <div class="galerie__bas" data-galerie-bas aria-hidden="true"><span class="fil-laisse"><i></i></span><b></b></div>
     </div>
     <div class="achat">
       <h1 class="achat__titre">{{ product.title | escape | replace: 'anti-traction', '<span>anti-traction</span>' }}</h1>
@@ -129,16 +120,18 @@
                     {%- endfor -%}
                   </div>
                 {%- elsif cle == 'taille' -%}
-                  <legend>{{ option.name }} <span>(tour de poitrine en cm)</span></legend>
-                  <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Trouver sa taille</button>
-                  <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
-                  <div class="tailles">
+                  <legend>{% if perso %}Sa taille : lequel lui ressemble ?{% else %}{{ option.name }}{% endif %}</legend>
+                  <div class="tailles{% if perso %} tailles--chiens{% endif %}">
                     {%- for valeur in option.values -%}
-                      {%- assign plage = '' -%}
-                      {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
-                      <label class="taille" data-reveille><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}><span>{% if perso and forloop.index <= petits.size %}{%- assign p = petits[forloop.index0] | split: ';' -%}<t-chien race="{{ p[0] }}" pose="debout" nom="{{ valeur | escape }}" data-vue="{{ p[1] }}" data-survol></t-chien>{% endif %}<strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
+                      {%- assign plage = '' -%}{%- assign dit = '' -%}
+                      {%- for ligne in lignes -%}{%- assign t = ligne | strip | split: '|' -%}{%- assign n = t[0] | strip -%}{%- if n == valeur -%}{%- capture plage -%}{{ t[1] | strip }}–{{ t[2] | strip }}{%- endcapture -%}{%- capture dit -%}Taille {{ n }} : {{ t[1] | strip }} à {{ t[2] | strip }} cm de tour de poitrine{% if t.size > 3 %}, souvent un chien de {{ t[3] | strip }}{% endif %}.{%- endcapture -%}{%- endif -%}{%- endfor -%}
+                      {%- assign g = '' -%}{%- if perso and forloop.index <= gabarits.size -%}{%- assign g = gabarits[forloop.index0] | split: ';' -%}{%- endif -%}
+                      <label class="taille" data-reveille {% if g.size > 3 %}style="--f:{{ g[3] }};--a:{{ g[2] }}"{% endif %}><input type="radio" name="option-taille" value="{{ valeur | escape }}" data-option="{{ position }}" data-dit="{{ dit | escape }}" required {% if choisie != blank and option.selected_value == valeur %}checked{% endif %}>{% if g.size > 3 %}<t-chien race="{{ g[0] }}" pose="debout" nom="{{ valeur | escape }}" data-vue="{{ g[1] }}" data-survol></t-chien>{% endif %}<span><strong>{{ valeur }}</strong>{% if plage != blank %}<small>{{ plage }}</small>{% endif %}</span></label>
                     {%- endfor -%}
                   </div>
+                  <p class="tailles__dit" role="status" data-taille-dit>Le chiffre sous la lettre, c’est son tour de poitrine en cm.</p>
+                  <button class="lien choix__aide" type="button" aria-expanded="false" aria-controls="aide-taille" data-deplie>{% render 'icone', nom: 'regle' %}Vérifier avec sa race ou un mètre ruban</button>
+                  <div class="aide__volet" id="aide-taille" hidden>{% render 'taille-aide', id: 'tour-produit' %}</div>
                 {%- else -%}
                   <legend>{{ option.name }}</legend>
                   <div class="tailles tailles--libre">
@@ -160,12 +153,12 @@
         {%- endunless -%}
         {{ c_couleur }}
         {%- if perso -%}
-          <div class="saisie" data-groupe="prenom">
-            {% render 'champ-prenom', id: 'prenom-achat', nom: 'properties[Prénom]', libelle: 'Son prénom, tel qu’il sera écrit', obligatoire: true %}
+          <div class="saisie saisie--plaque" data-groupe="prenom">
+            {% render 'champ-prenom', id: 'prenom-achat', nom: 'properties[Prénom]', libelle: 'Son prénom, sur la plaque', obligatoire: true %}
             <p class="erreur" data-erreur hidden></p>
           </div>
         {%- elsif plaque_seule -%}
-          <div class="saisie" data-groupe="prenom">
+          <div class="saisie saisie--plaque" data-groupe="prenom">
             {% render 'champ-prenom', id: 'texte-achat', nom: 'properties[Texte]', libelle: 'Texte de la plaque', obligatoire: true %}
             <p class="erreur" data-erreur hidden></p>
           </div>
@@ -185,7 +178,6 @@
         <button class="bouton bouton--large" type="submit" name="add" {% unless product.available %}disabled{% endunless %} data-ajouter><span>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</span><span data-prix-bouton>{% render 'prix', centimes: premiere.price %}</span></button>
         <p class="erreur" role="alert" data-erreur-panier hidden></p>
       {%- endform -%}
-      {%- if perso -%}{% render 'jeu-lien', offre: offre, texte: 'À gagner en 12 secondes, valable sur le Pack Balade.' %}{%- endif -%}
       <ul class="promesses" role="list">
         <li>{% render 'icone', nom: 'camion' %}<span data-delai data-min="{{ settings.delai_min }}" data-max="{{ settings.delai_max }}">Chez vous {{ settings.delai_min }} à {{ settings.delai_max }} jours après la commande</span></li>
         <li>{% render 'icone', nom: 'retour' %}<span>14 jours pour changer d’avis, même avec un prénom</span></li>
@@ -216,10 +208,11 @@
           <p class="alerte">À remplir avant d’ouvrir : « Fabricant et responsable dans l’UE », dans les paramètres du thème. Ce message n’est visible que dans l’éditeur.</p>
         {%- endif -%}
       </div>
+      {%- if perso -%}{% render 'jeu-lien', offre: offre, texte: 'À gagner en 12 secondes, valable sur le Pack Balade.' %}{%- endif -%}
     </div>
   </div>
   <div class="barre-achat" data-barre="[data-ajouter]" hidden>
-    <span class="barre-achat__texte"><strong>{{ product.title | escape }}</strong><span data-prix>{% render 'prix', centimes: premiere.price %}</span></span>
+    <span class="barre-achat__texte"><strong data-barre-nom>{% if perso %}Harnais à son prénom{% else %}{{ product.title | escape }}{% endif %}</strong><span data-prix>{% render 'prix', centimes: premiere.price %}</span></span>
     <button class="bouton" type="submit" form="achat" {% unless product.available %}disabled{% endunless %}>Ajouter</button>
   </div>
   <script type="application/json" data-variantes>[{%- for v in product.variants -%}[{{ v.id }},{{ v.options | json }},{{ v.price }},{% if v.available %}1{% else %}0{% endif %}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
